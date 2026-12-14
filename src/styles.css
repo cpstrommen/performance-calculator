@@ -1385,7 +1385,12 @@ input[type="checkbox"] {
   }
 }
 
-.theme-toggle {
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1395,10 +1400,19 @@ input[type="checkbox"] {
   flex-shrink: 0;
   white-space: nowrap;
 }
-.theme-toggle svg {
+.icon-button svg,
+.github-mark {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+}
+.github-link {
+  text-decoration: none;
+}
+.github-mark {
+  display: block;
+  background: currentColor;
+  mask: url("./assets/github-mark.svg") center / contain no-repeat;
 }
 .chart .chart-marker-label,
 .position-diagram .chart-marker-label {
@@ -1416,21 +1430,23 @@ input[type="checkbox"] {
     white-space: nowrap;
   }
 }
-@media (max-width: 360px) {
-  .hero-stats .metric-value > span {
-    display: block;
-    margin: 3px 0;
-  }
+@media (max-width: 420px) {
   .header-actions {
     display: grid;
     grid-template-columns: auto auto;
   }
-  .header-actions > .button:not(.theme-toggle) {
+  .header-actions > .button {
     grid-row: 2;
   }
-  .header-actions > .theme-toggle {
-    grid-column: 2;
+  .header-icons {
+    grid-column: 1 / -1;
     grid-row: 1;
     justify-self: end;
+  }
+}
+@media (max-width: 360px) {
+  .hero-stats .metric-value > span {
+    display: block;
+    margin: 3px 0;
   }
 }
