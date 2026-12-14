@@ -164,15 +164,15 @@ export function Chart({
                 x2={px(marker.x)}
                 y1={top}
                 y2={H - bottom}
-                stroke="#e6c792"
+                stroke="var(--chart-marker)"
                 strokeDasharray="3 4"
               />
               <circle
                 cx={px(marker.x)}
                 cy={py(marker.y)}
                 r="6"
-                fill="#e6c792"
-                stroke="white"
+                fill="var(--chart-marker)"
+                stroke="var(--text)"
                 strokeWidth="3"
               />
             </g>
@@ -182,7 +182,7 @@ export function Chart({
           <text
             x={Math.min(W - 110, Math.max(left + 6, px(marker.x) + 9))}
             y={top + 10}
-            fill="#e6c792"
+            className="chart-marker-label"
           >
             {marker.label}
           </text>

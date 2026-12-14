@@ -202,7 +202,7 @@ export function WeightView({
           series={[
             {
               name: "Forward CG limit",
-              color: "#959595",
+              color: "var(--chart-reference)",
               points: envelope.map((v) => ({
                 x: v.forwardM / u.arm,
                 y: v.massKg / u.mass,
@@ -210,7 +210,7 @@ export function WeightView({
             },
             {
               name: "Aft CG limit",
-              color: "#959595",
+              color: "var(--chart-reference)",
               points: envelope.map((v) => ({
                 x: v.aftM / u.arm,
                 y: v.massKg / u.mass,
@@ -218,13 +218,13 @@ export function WeightView({
             },
             {
               name: "Maximum takeoff weight",
-              color: "#959595",
+              color: "var(--chart-reference)",
               points: [
                 { x: maximumBounds.forwardM / u.arm, y: a.maxMassKg / u.mass },
                 { x: maximumBounds.aftM / u.arm, y: a.maxMassKg / u.mass },
               ],
             },
-            { name: "Fuel-burn trace", color: "#d5e4fa", points: trace },
+            { name: "Fuel-burn trace", color: "var(--accent)", points: trace },
           ]}
           xLabel={`CG aft of datum (${u.armName})`}
           yLabel={`Weight (${u.massName})`}
@@ -494,24 +494,30 @@ function PositionDiagram({
         role="img"
         aria-label="Original and replacement assembly CG positions relative to the aircraft datum"
       >
-        <path d="M30 135H720" stroke="#cdd5c9" />
+        <path d="M30 135H720" stroke="var(--diagram-base)" />
         <path
           d="m35 135 90-48h260l100 30h130l60-55h14l-12 73"
-          fill="#edf0e7"
-          stroke="#c9d1c1"
+          fill="var(--diagram-fill)"
+          stroke="var(--diagram-line)"
         />
         <line
           x1={x(0)}
           x2={x(0)}
           y1="24"
           y2="151"
-          stroke="#9aa899"
+          stroke="var(--diagram-datum)"
           strokeDasharray="4 4"
         />
         <text x={x(0)} y="172" textAnchor="middle">
           Datum
         </text>
-        <line x1={x(target)} x2={x(target)} y1="24" y2="150" stroke="#d5e4fa" />
+        <line
+          x1={x(target)}
+          x2={x(target)}
+          y1="24"
+          y2="150"
+          stroke="var(--accent)"
+        />
         <text x={x(target)} y="18" textAnchor="middle">
           Target empty CG
         </text>
@@ -519,22 +525,22 @@ function PositionDiagram({
           cx={x(oldArm)}
           cy="104"
           r="10"
-          fill="white"
-          stroke="#a4af91"
+          fill="var(--text)"
+          stroke="var(--diagram-original)"
           strokeWidth="3"
         />
         <circle
           cx={x(newArm)}
           cy="76"
           r="10"
-          fill="#e6c792"
-          stroke="white"
+          fill="var(--chart-marker)"
+          stroke="var(--text)"
           strokeWidth="3"
         />
         <text x={x(oldArm) + 16} y="109">
           Original · {fmt(oldArm / u.arm, 1)} {u.armName}
         </text>
-        <text x={x(newArm) + 16} y="78" fill="#e6c792">
+        <text x={x(newArm) + 16} y="78" className="chart-marker-label">
           New · {fmt(newArm / u.arm, 1)} {u.armName}
         </text>
         <text x="25" y="183">

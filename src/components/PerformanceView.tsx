@@ -84,12 +84,16 @@ export function PerformanceView({
         }
       const limit = speedLimit(a, r.at);
       return [
-        { name: "TAS at requested power", color: "#d5e4fa", points: data },
+        {
+          name: "TAS at requested power",
+          color: "var(--accent)",
+          points: data,
+        },
         ...(Number.isFinite(limit)
           ? [
               {
                 name: "VNE reference",
-                color: "#b9a17c",
+                color: "var(--chart-limit)",
                 dashed: true,
                 points: [
                   { x: 20, y: limit / u.speed },
@@ -116,7 +120,11 @@ export function PerformanceView({
       }
     }
     return [
-      { name: "TAS at selected controls", color: "#d5e4fa", points: data },
+      {
+        name: "TAS at selected controls",
+        color: "var(--accent)",
+        points: data,
+      },
     ];
   }, [r, a, engine, s, chartMode, u.speed, u.altitude]);
   const climb =
@@ -544,7 +552,7 @@ export function MissionView({
           series={[
             {
               name: "Mission altitude",
-              color: "#d5e4fa",
+              color: "var(--accent)",
               fill: true,
               points: result.points.map((p) => ({
                 x: p.timeSeconds / 60,

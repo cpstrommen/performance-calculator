@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/aerfec.png" alt="AERFEC" width="560" />
+</p>
+
 # AERFEC
 
 **Aircraft Efficiency, Range, and Flight Envelope Calculator**
@@ -10,7 +14,7 @@ The catalog contains **212 airframes, 114 engines and 29 propeller configuration
 
 The main chart plots TAS against **requested power from 20–100% rated**, with actual delivered power shown separately. RPM, pitch stops and altitude may limit delivery. A calculated speed above a known VNE is retained and marked Above VNE; a speed limit is no longer reported as “no solution.” The altitude plot uses the same selected controls and requested power.
 
-The compact dark interface uses strommen.ch's palette, Geologica font, the header image [public/aerfec.png](public/aerfec.png), with its full expansion as a subtitle, and a separate [favicon.ico](public/favicon.ico). Its source repository was read only. The footer links to strommen.ch. Experimental V-speed reference means and their samples are stored in [owner-speeds.json](data/owner-speeds.json); published structural limits are retained.
+The compact interface uses strommen.ch's palette, Geologica font, light/dark modes, the header image [public/aerfec.png](public/aerfec.png), with its full expansion as a subtitle, and a separate [favicon.ico](public/favicon.ico). Its source repository was read only. The footer links to strommen.ch. Experimental V-speed reference means and their samples are stored in [owner-speeds.json](data/owner-speeds.json); published structural limits are retained.
 
 Weather comes from user-entered conditions and standard-atmosphere presets. Calculations run in the browser; no weather service or calculation backend is required.
 
