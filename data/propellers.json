@@ -1,0 +1,554 @@
+[
+  {
+    "id": "hartzell-f7497",
+    "name": "Hartzell F7497 · 2 blades",
+    "blades": 2,
+    "diameterM": 1.8796,
+    "control": "constant-speed",
+    "pitchDeg": 25,
+    "chordRatio": 0.055,
+    "engines": [
+      "io360-a1a",
+      "o360-a1a"
+    ],
+    "aircraft": [
+      "m20c",
+      "m20e"
+    ],
+    "sources": [
+      "MOONEY_E_POH"
+    ]
+  },
+  {
+    "id": "hartzell-blended",
+    "name": "Hartzell blended airfoil · 2 blades",
+    "blades": 2,
+    "diameterM": 1.8288,
+    "control": "constant-speed",
+    "pitchDeg": 27,
+    "chordRatio": 0.055,
+    "engines": [
+      "io360-a1a",
+      "o360-a1a",
+      "io390-exp119"
+    ],
+    "aircraft": [
+      "rv-7",
+      "rv-7a",
+      "rv-14a"
+    ],
+    "sources": [
+      "HARTZELL193"
+    ]
+  },
+  {
+    "id": "whirlwind300-72",
+    "name": "WhirlWind 300 · 3 blades / 72 in",
+    "blades": 3,
+    "diameterM": 1.8288,
+    "control": "constant-speed",
+    "pitchDeg": 27,
+    "chordRatio": 0.045,
+    "engines": [
+      "io360-a1a",
+      "o360-a1a",
+      "io390-exp119"
+    ],
+    "aircraft": [
+      "rv-7",
+      "rv-7a",
+      "rv-14a"
+    ],
+    "sources": [
+      "WW300_MANUAL"
+    ]
+  },
+  {
+    "id": "whirlwind300-77",
+    "name": "WhirlWind 300 · 3 blades / 77 in",
+    "blades": 3,
+    "diameterM": 1.9558,
+    "control": "constant-speed",
+    "pitchDeg": 26,
+    "chordRatio": 0.05,
+    "engines": [
+      "io540-reference"
+    ],
+    "aircraft": [
+      "rv-10"
+    ],
+    "sources": [
+      "WW300_MANUAL"
+    ]
+  },
+  {
+    "id": "sensenich-70-78",
+    "name": "Sensenich 70CM · 70 × 78",
+    "blades": 2,
+    "diameterM": 1.778,
+    "control": "fixed",
+    "pitchDeg": 25.3,
+    "chordRatio": 0.09,
+    "engines": [
+      "o320-b2b"
+    ],
+    "aircraft": [
+      "rv-9",
+      "rv-9a",
+      "rv-4"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ]
+  },
+  {
+    "id": "sensenich-71-85",
+    "name": "Sensenich 72FM · 71 × 85",
+    "blades": 2,
+    "diameterM": 1.8034,
+    "control": "fixed",
+    "pitchDeg": 26.9,
+    "chordRatio": 0.055,
+    "engines": [
+      "o360-a1a"
+    ],
+    "aircraft": [
+      "rv-7",
+      "rv-7a"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ]
+  },
+  {
+    "id": "mccauley-76-60",
+    "name": "McCauley 1A170 · 76 × 60",
+    "blades": 2,
+    "diameterM": 1.9304,
+    "control": "fixed",
+    "pitchDeg": 18.5,
+    "chordRatio": 0.085,
+    "engines": [
+      "io360-l2a"
+    ],
+    "aircraft": [
+      "c172s"
+    ],
+    "sources": [
+      "CESSNA_172_POH"
+    ]
+  },
+  {
+    "id": "sensenich-72-52",
+    "name": "Sensenich 72CK · 72 × 52",
+    "blades": 2,
+    "diameterM": 1.8288,
+    "control": "fixed",
+    "pitchDeg": 17,
+    "chordRatio": 0.05,
+    "engines": [],
+    "aircraft": [],
+    "sources": [
+      "SENSENICH_APP"
+    ]
+  },
+  {
+    "id": "sensenich-73-56",
+    "name": "Sensenich 74DM · 73 × 56",
+    "blades": 2,
+    "diameterM": 1.8541999999999998,
+    "control": "fixed",
+    "pitchDeg": 18,
+    "chordRatio": 0.052,
+    "engines": [
+      "o320-b2b"
+    ],
+    "aircraft": [],
+    "sources": [
+      "SENSENICH_APP"
+    ]
+  },
+  {
+    "id": "airmaster-332",
+    "name": "Airmaster AP332 · 3 blades / 70 in",
+    "blades": 3,
+    "diameterM": 1.778,
+    "control": "constant-speed",
+    "pitchDeg": 24,
+    "chordRatio": 0.048,
+    "engines": [
+      "rotax912s",
+      "rotax912isc",
+      "rotax914",
+      "rotax915",
+      "rotax916"
+    ],
+    "aircraft": [],
+    "sources": [
+      "AIRMASTER_AP332"
+    ]
+  },
+  {
+    "id": "sensenich-ground",
+    "name": "Sensenich 2G0M6 · ground adjustable",
+    "blades": 2,
+    "diameterM": 1.778,
+    "control": "ground-adjustable",
+    "pitchDeg": 24,
+    "chordRatio": 0.052,
+    "engines": [
+      "o320-b2b"
+    ],
+    "aircraft": [
+      "rv-4"
+    ],
+    "sources": [
+      "NTSB_RV4_PROP"
+    ]
+  },
+  {
+    "id": "sensenich-72-54",
+    "name": "Sensenich 72CK · 72 × 54",
+    "blades": 2,
+    "diameterM": 1.8288,
+    "pitchDeg": 17.65678715141286,
+    "control": "fixed",
+    "engines": [
+      "o235-l2c-152",
+      "o235-l2c"
+    ],
+    "aircraft": [
+      "c152"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.075
+  },
+  {
+    "id": "sensenich-72-56",
+    "name": "Sensenich 72CK · 72 × 56",
+    "blades": 2,
+    "diameterM": 1.8288,
+    "pitchDeg": 18.268012321414282,
+    "control": "fixed",
+    "engines": [
+      "o235-l2c-152",
+      "o235-l2c"
+    ],
+    "aircraft": [
+      "c152"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.075
+  },
+  {
+    "id": "sensenich-74-56",
+    "name": "Sensenich 74DM · 74 × 56",
+    "blades": 2,
+    "diameterM": 1.8796,
+    "pitchDeg": 17.805851917457613,
+    "control": "fixed",
+    "engines": [
+      "o320-e2d",
+      "o320-e2g",
+      "o320-b2b",
+      "o320-d2a"
+    ],
+    "aircraft": [
+      "pa28-140",
+      "pa28-161"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.085
+  },
+  {
+    "id": "sensenich-74-58",
+    "name": "Sensenich 74DM · 74 × 58",
+    "blades": 2,
+    "diameterM": 1.8796,
+    "pitchDeg": 18.399610259275,
+    "control": "fixed",
+    "engines": [
+      "o320-e2d",
+      "o320-e2g",
+      "o320-b2b",
+      "o320-d2a"
+    ],
+    "aircraft": [
+      "pa28-140",
+      "pa28-161"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.085
+  },
+  {
+    "id": "sensenich-74-60",
+    "name": "Sensenich 74DM · 74 × 60",
+    "blades": 2,
+    "diameterM": 1.8796,
+    "pitchDeg": 18.989303113406628,
+    "control": "fixed",
+    "engines": [
+      "o320-e2d",
+      "o320-e2g",
+      "o320-b2b",
+      "o320-d2a"
+    ],
+    "aircraft": [
+      "pa28-140",
+      "pa28-161"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.085
+  },
+  {
+    "id": "sensenich-76-58",
+    "name": "Sensenich 76EM · 76 × 58",
+    "blades": 2,
+    "diameterM": 1.9304,
+    "pitchDeg": 17.946841781362675,
+    "control": "fixed",
+    "engines": [
+      "o360-a1a",
+      "o360-a4k"
+    ],
+    "aircraft": [
+      "pa28-181"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.085
+  },
+  {
+    "id": "sensenich-76-60",
+    "name": "Sensenich 76EM · 76 × 60",
+    "blades": 2,
+    "diameterM": 1.9304,
+    "pitchDeg": 18.52409679507549,
+    "control": "fixed",
+    "engines": [
+      "o360-a1a",
+      "o360-a4k"
+    ],
+    "aircraft": [
+      "pa28-181"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.085
+  },
+  {
+    "id": "sensenich-76-62",
+    "name": "Sensenich 76EM · 76 × 62",
+    "blades": 2,
+    "diameterM": 1.9304,
+    "pitchDeg": 19.097480725457643,
+    "control": "fixed",
+    "engines": [
+      "o360-a1a",
+      "o360-a4k"
+    ],
+    "aircraft": [
+      "pa28-181"
+    ],
+    "sources": [
+      "SENSENICH_APP"
+    ],
+    "chordRatio": 0.085
+  },
+  {
+    "id": "whirlwind330-72",
+    "name": "WhirlWind 330 · 2 blades / 72 in",
+    "blades": 2,
+    "diameterM": 1.8288,
+    "pitchDeg": 27,
+    "control": "constant-speed",
+    "engines": [
+      "io360-a1a",
+      "o360-a1a",
+      "io390-exp119"
+    ],
+    "aircraft": [
+      "rv-7",
+      "rv-7a",
+      "rv-8",
+      "rv-14a"
+    ],
+    "sources": [
+      "WW330_MANUAL"
+    ],
+    "chordRatio": 0.06
+  },
+  {
+    "id": "whirlwind330-73",
+    "name": "WhirlWind 330 · 3 blades / 73 in",
+    "blades": 3,
+    "diameterM": 1.8541999999999998,
+    "pitchDeg": 27,
+    "control": "constant-speed",
+    "engines": [
+      "io360-a1a",
+      "io390-exp119",
+      "io540-d4a5"
+    ],
+    "aircraft": [],
+    "sources": [
+      "WW330_MANUAL"
+    ],
+    "chordRatio": 0.05
+  },
+  {
+    "id": "mtv9-188",
+    "name": "MTV-9-B-C/C188-18b · 3 blades",
+    "blades": 3,
+    "diameterM": 1.88,
+    "pitchDeg": 24,
+    "control": "constant-speed",
+    "engines": [
+      "aeio360-h1b"
+    ],
+    "aircraft": [
+      "8kcab"
+    ],
+    "sources": [
+      "CHAMP_DECATHLON"
+    ],
+    "chordRatio": 0.045
+  },
+  {
+    "id": "mccauley-182-82",
+    "name": "McCauley 2A34C66/90AT-8 · 82 in",
+    "diameterM": 2.0827999999999998,
+    "blades": 2,
+    "control": "constant-speed",
+    "pitchDeg": 25,
+    "chordRatio": 0.065,
+    "engines": [
+      "o470-r"
+    ],
+    "aircraft": [],
+    "sources": [
+      "CESSNA_182_ALL_TCDS"
+    ]
+  },
+  {
+    "id": "mccauley-185-82",
+    "name": "McCauley D2A34C58/90AT-8 · 82 in",
+    "diameterM": 2.0827999999999998,
+    "blades": 2,
+    "control": "constant-speed",
+    "pitchDeg": 25,
+    "chordRatio": 0.065,
+    "engines": [
+      "io520-d"
+    ],
+    "aircraft": [
+      "c185f"
+    ],
+    "sources": [
+      "CESSNA_185_TCDS"
+    ]
+  },
+  {
+    "id": "hartzell-pt6-96",
+    "name": "Hartzell HC-D4N-3P / D9511F · 4 blades / 96 in",
+    "blades": 4,
+    "diameterM": 2.4383999999999997,
+    "control": "constant-speed",
+    "pitchDeg": 28,
+    "chordRatio": 0.055,
+    "engines": [
+      "pt6a27"
+    ],
+    "aircraft": [],
+    "sources": [
+      "HARTZELL_PC6"
+    ]
+  },
+  {
+    "id": "hartzell-pt6-101",
+    "name": "Hartzell HC-B3TN-3D / T101731CN · 3 blades / 101.5 in",
+    "blades": 3,
+    "diameterM": 2.5781,
+    "control": "constant-speed",
+    "pitchDeg": 28,
+    "chordRatio": 0.065,
+    "engines": [
+      "pt6a27"
+    ],
+    "aircraft": [],
+    "sources": [
+      "HARTZELL_PC6"
+    ]
+  },
+  {
+    "id": "mt-p2006-family",
+    "name": "MT two-blade · P2006T family",
+    "blades": 2,
+    "diameterM": 1.78,
+    "chordRatio": 0.055,
+    "control": "constant-speed",
+    "pitchDeg": 28,
+    "engines": [
+      "rotax912s",
+      "rotax912isc"
+    ],
+    "aircraft": [
+      "p2006t",
+      "p2006t-ng"
+    ],
+    "sources": [
+      "TECNAM_P2006T"
+    ],
+    "notes": "Manufacturer two-blade family; 1.78-m diameter is a scenario default until exact hub/blade limits are digitized."
+  },
+  {
+    "id": "mtv14-195-4",
+    "name": "MTV-14-B-C-F / CF195-30 · 4 blades",
+    "blades": 4,
+    "diameterM": 1.95,
+    "chordRatio": 0.065,
+    "control": "constant-speed",
+    "pitchDeg": 28,
+    "engines": [
+      "teo540-c1a"
+    ],
+    "aircraft": [
+      "p2012"
+    ],
+    "sources": [
+      "TECNAM_P2012_TCDS"
+    ],
+    "notes": "TCDS blade count and diameter. Generic blade-element section/chord/pitch-stop parameters."
+  },
+  {
+    "id": "mt-p2012-3",
+    "name": "MT three-blade · P2012 Continental family",
+    "blades": 3,
+    "diameterM": 1.95,
+    "chordRatio": 0.075,
+    "control": "constant-speed",
+    "pitchDeg": 28,
+    "engines": [
+      "gtsio520-s"
+    ],
+    "aircraft": [
+      "p2012-continental"
+    ],
+    "sources": [
+      "TECNAM_P2012"
+    ],
+    "notes": "Manufacturer three-blade family; 1.95-m scenario diameter shares the Lycoming reference until exact Continental-installation blade data is extracted."
+  }
+]

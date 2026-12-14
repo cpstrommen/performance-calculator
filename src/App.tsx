@@ -1,0 +1,1077 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  aircraft,
+  decodeScenario,
+  defaultScenario,
+  engines,
+  saveEnvelope,
+} from "./data";
+import type { SavedScenario } from "./data";
+import type { Scenario, Units } from "./core/types";
+import { propellers, propDefaults, rankedPropellers } from "./core/propeller";
+import {
+  engineCategories,
+  engineScenario,
+  solvablePropellers,
+} from "./core/selection";
+import {
+  analyze,
+  validateScenario,
+  hasMixtureControl,
+} from "./core/performance";
+import { U } from "./core/units";
+import { Field, NumberField } from "./components/Fields";
+import {
+  displayUnits,
+  fmt,
+  PerformanceView,
+  MissionView,
+} from "./components/PerformanceView";
+import { WeightView } from "./components/WeightView";
+import { DataLibrary } from "./components/DataLibrary";
+
+const STORAGE = "aerfec.scenario.v2",
+  PINNED = "aerfec.comparisons.v2";
+const tabs = [
+  ["performance", "Performance"],
+  ["mission", "Climb & Trip"],
+  ["loading", "Weight & Balance"],
+  ["data", "Data Library"],
+] as const;
+type Tab = (typeof tabs)[number][0];
+function initialScenario() {
+  try {
+    const stored =
+      localStorage.getItem(STORAGE) ||
+      localStorage.getItem("aero-performance.scenario.v1");
+    if (stored)
+      return { saved: decodeScenario(JSON.parse(stored)), message: "" };
+  } catch {
+    return {
+      saved: saveEnvelope(defaultScenario(aircraft[0]), "Cruise exploration"),
+      message:
+        "The saved scenario could not be read. A reference example has been loaded.",
+    };
+  }
+  return {
+    saved: saveEnvelope(defaultScenario(aircraft[0]), "Cruise exploration"),
+    message: "",
+  };
+}
+function initialPins() {
+  try {
+    return (
+      JSON.parse(
+        localStorage.getItem(PINNED) ||
+          localStorage.getItem("aero-performance.comparisons.v1") ||
+          "[]",
+      ) as unknown[]
+    )
+      .slice(0, 3)
+      .map(decodeScenario);
+  } catch {
+    return [];
+  }
+}
+function tabFromHash(): Tab {
+  return tabs.some((t) => t[0] === location.hash.slice(1))
+    ? (location.hash.slice(1) as Tab)
+    : "performance";
+}
+
+export default function App() {
+  const [initial] = useState(initialScenario),
+    [s, setScenario] = useState(initial.saved.scenario),
+    [name, setName] = useState(initial.saved.name);
+  const [tab, setTab] = useState<Tab>(tabFromHash),
+    [units, setUnits] = useState<Units>(() => {
+      try {
+        const value = localStorage.getItem("aerfec.units.v1");
+        return value === "imperial" || value === "metric" ? value : "aviation";
+      } catch {
+        return "aviation";
+      }
+    });
+  useEffect(() => {
+    try {
+      localStorage.setItem("aerfec.units.v1", units);
+    } catch {
+      /* Display units remain usable without storage. */
+    }
+  }, [units]);
+  const [message, setMessage] = useState(initial.message),
+    [saveStatus, setSaveStatus] = useState("Saved on this device");
+  const [pins, setPins] = useState<SavedScenario[]>(initialPins),
+    [engineSearch, setEngineSearch] = useState(""),
+    [aircraftSearch, setAircraftSearch] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [scenarioOpen, setScenarioOpen] = useState(
+    () => window.matchMedia("(min-width: 1000px)").matches,
+  );
+  const a = aircraft.find((x) => x.id === s.aircraftId)!,
+    engine = engines.find((x) => x.id === s.engineId)!,
+    stock = engines.find((x) => x.id === a.engineId)!;
+  const u = displayUnits(units),
+    analysis = useMemo(
+      () => analyze(a, stock, engine, s),
+      [a, stock, engine, s],
+    );
+  const set = (patch: Partial<Scenario>) =>
+    setScenario((current) => ({ ...current, ...patch }));
+  const weather = (patch: Partial<Scenario["atmosphere"]>) =>
+    setScenario((current) => ({
+      ...current,
+      atmosphere: { ...current.atmosphere, ...patch },
+    }));
+  useEffect(() => {
+    const listener = () => setTab(tabFromHash());
+    window.addEventListener("hashchange", listener);
+    return () => window.removeEventListener("hashchange", listener);
+  }, []);
+  useEffect(() => {
+    if (validateScenario(a, s).length || !name.trim()) {
+      setSaveStatus("Complete inputs to save");
+      return;
+    }
+    setSaveStatus("Saving…");
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(
+          STORAGE,
+          JSON.stringify(decodeScenario(saveEnvelope(s, name))),
+        );
+        setSaveStatus("Saved on this device");
+      } catch {
+        setSaveStatus("Local saving unavailable");
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [s, name, a]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(PINNED, JSON.stringify(pins));
+    } catch {
+      /* Reference calculations still work without storage. */
+    }
+  }, [pins]);
+  function navigate(next: Tab) {
+    location.hash = next;
+    setTab(next);
+  }
+  function changeAircraft(id: string) {
+    const chosen = aircraft.find((x) => x.id === id)!;
+    setScenario(defaultScenario(chosen));
+    setEngineSearch("");
+    setName(chosen.name + " exploration");
+    setMessage("");
+  }
+  function exportScenario() {
+    try {
+      const value = decodeScenario(saveEnvelope(s, name));
+      const url = URL.createObjectURL(
+        new Blob([JSON.stringify(value, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `aerfec-${a.id}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      setMessage((e as Error).message);
+    }
+  }
+  async function importScenario(file: File | undefined) {
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024)
+        throw new Error("Scenario files must be smaller than 1 MB.");
+      const saved = decodeScenario(JSON.parse(await file.text()));
+      setScenario(saved.scenario);
+      setName(saved.name);
+      setEngineSearch("");
+      setMessage("Scenario imported with its inputs and model version.");
+    } catch (e) {
+      setMessage(`Import failed: ${(e as Error).message}`);
+    } finally {
+      if (fileInput.current) fileInput.current.value = "";
+    }
+  }
+  const propChoices = useMemo(
+    () => solvablePropellers(a, stock, engine, s),
+    [a, stock, engine, s],
+  );
+  function changeEngine(id: string) {
+    setScenario(
+      engineScenario(
+        a,
+        stock,
+        engines.find((e) => e.id === id)!,
+        s,
+      ),
+    );
+  }
+  const filteredEngines = engines.filter(
+    (e) =>
+      e.name.toLowerCase().includes(engineSearch.toLowerCase()) ||
+      e.id === s.engineId,
+  );
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#workspace">
+        Skip to calculator
+      </a>
+      <header className="site-header">
+        <a
+          className="brand"
+          href="#performance"
+          onClick={() => navigate("performance")}
+          aria-label="AERFEC home"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}aerfec.png`}
+            alt="AERFEC — Aircraft Efficiency, Range, and Flight Envelope Calculator"
+            width="162"
+            height="54"
+          />
+          <span className="brand-subtitle">
+            Aircraft Efficiency, Range, and Flight Envelope Calculator
+          </span>
+        </a>
+        <div className="header-actions">
+          <button
+            className="button ghost"
+            onClick={() => fileInput.current?.click()}
+          >
+            Import
+          </button>
+          <button
+            className="button secondary"
+            onClick={exportScenario}
+            disabled={analysis.errors.length > 0}
+          >
+            Export scenario <span aria-hidden="true">↗</span>
+          </button>
+          <input
+            type="file"
+            ref={fileInput}
+            accept="application/json,.json"
+            onChange={(e) => void importScenario(e.target.files?.[0])}
+            hidden
+            aria-label="Import scenario JSON"
+          />
+        </div>
+      </header>
+      <div className="page-intro">
+        <h1>AERFEC</h1>
+        <div className="unit-switch" role="group" aria-label="Display units">
+          <button
+            aria-pressed={units === "aviation"}
+            onClick={() => setUnits("aviation")}
+          >
+            Aviation
+          </button>
+          <button
+            aria-pressed={units === "imperial"}
+            onClick={() => setUnits("imperial")}
+          >
+            Imperial
+          </button>
+          <button
+            aria-pressed={units === "metric"}
+            onClick={() => setUnits("metric")}
+          >
+            Metric
+          </button>
+        </div>
+      </div>
+      <nav className="main-tabs" aria-label="Calculator views">
+        {tabs.map(([id, title], i) => (
+          <button
+            key={id}
+            aria-current={tab === id ? "page" : undefined}
+            className={tab === id ? "active" : ""}
+            onClick={() => navigate(id)}
+          >
+            <span className="tab-number">0{i + 1}</span>
+            {title}
+            {id === "data" && <span className="tab-count">Catalog</span>}
+          </button>
+        ))}
+      </nav>
+      {message && (
+        <div className="message-bar" role="status">
+          <span>{message}</span>
+          <button aria-label="Dismiss message" onClick={() => setMessage("")}>
+            ×
+          </button>
+        </div>
+      )}
+      <div
+        className={"workspace " + (tab === "data" ? "library-workspace" : "")}
+        id="workspace"
+      >
+        {tab !== "data" && (
+          <aside className="sidebar">
+            <details
+              className="scenario-shell"
+              open={scenarioOpen}
+              onToggle={(e) => setScenarioOpen(e.currentTarget.open)}
+            >
+              <summary>
+                <span>Scenario · {a.name}</span>
+                <span>{scenarioOpen ? "−" : "+"}</span>
+              </summary>
+              <div className="scenario-panel">
+                <div className="scenario-title">
+                  <span className="eyebrow">Your scenario</span>
+                  <span className="autosave">
+                    <i />
+                    {saveStatus}
+                  </span>
+                </div>
+                <input
+                  className="scenario-name"
+                  aria-label="Scenario name"
+                  value={name}
+                  maxLength={120}
+                  onChange={(e) => setName(e.target.value)}
+                />
+                <section className="input-section">
+                  <div className="input-section-heading">
+                    <span>01</span>
+                    <h3>Aircraft & powerplant</h3>
+                  </div>
+                  <Field label="Reference aircraft">
+                    <input
+                      type="search"
+                      className="engine-search"
+                      aria-label="Search aircraft choices"
+                      placeholder="Filter aircraft…"
+                      value={aircraftSearch}
+                      onChange={(e) => setAircraftSearch(e.target.value)}
+                    />
+                    <select
+                      aria-label="Reference aircraft"
+                      value={a.id}
+                      onChange={(e) => changeAircraft(e.target.value)}
+                    >
+                      {[...new Set(aircraft.map((x) => x.family))].map((f) => (
+                        <optgroup key={f} label={f}>
+                          {aircraft
+                            .filter(
+                              (x) =>
+                                x.family === f &&
+                                (x.id === a.id ||
+                                  `${x.name} ${x.family}`
+                                    .toLowerCase()
+                                    .includes(aircraftSearch.toLowerCase())),
+                            )
+                            .map((x) => (
+                              <option key={x.id} value={x.id}>
+                                {x.name}
+                              </option>
+                            ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                    <small>{a.description}</small>
+                  </Field>
+                  <Field label="Engine">
+                    <input
+                      type="search"
+                      className="engine-search"
+                      aria-label="Search engine choices"
+                      placeholder="Filter engine choices…"
+                      value={engineSearch}
+                      onChange={(e) => setEngineSearch(e.target.value)}
+                    />
+                    <select
+                      aria-label="Engine"
+                      value={engine.id}
+                      onChange={(e) => changeEngine(e.target.value)}
+                    >
+                      {engineCategories.map((category) => {
+                        const choices = filteredEngines.filter(
+                          (e) => e.category === category,
+                        );
+                        return choices.length > 0 ? (
+                          <optgroup key={category} label={category}>
+                            {choices.map((e) => (
+                              <option key={e.id} value={e.id}>
+                                {e.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ) : null;
+                      })}
+                    </select>
+                    {(a.engineCount ?? 1) > 1 && (
+                      <small>
+                        Engine ratings and controls are per engine. Performance
+                        power and fuel flow are aircraft totals.
+                      </small>
+                    )}
+                  </Field>
+                  {engine.kind !== "jet" && (
+                    <>
+                      <Field label="Propeller">
+                        <select
+                          aria-label="Propeller"
+                          value={s.propellerId}
+                          onChange={(event) =>
+                            set(
+                              propDefaults(
+                                propellers.find(
+                                  (p) => p.id === event.target.value,
+                                )!,
+                                engine,
+                              ),
+                            )
+                          }
+                        >
+                          {!propChoices.some((p) => p.id === s.propellerId) && (
+                            <option value={s.propellerId} disabled>
+                              {
+                                propellers.find((p) => p.id === s.propellerId)
+                                  ?.name
+                              }{" "}
+                              · adjust conditions
+                            </option>
+                          )}
+                          {propChoices.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name}
+                            </option>
+                          ))}
+                        </select>
+                        <small>
+                          Level-flight solutions · engine defaults and
+                          documented pairings first
+                        </small>
+                      </Field>
+                      <Field label="Propeller control">
+                        <select
+                          aria-label="Propeller control"
+                          value={s.propControl}
+                          onChange={(event) =>
+                            set({
+                              propControl: event.target
+                                .value as Scenario["propControl"],
+                            })
+                          }
+                        >
+                          <option value="fixed">Fixed pitch</option>
+                          <option value="ground-adjustable">
+                            Ground adjustable
+                          </option>
+                          <option value="constant-speed">Constant speed</option>
+                          <option value="variable-pitch">Variable pitch</option>
+                        </select>
+                      </Field>
+                      <div className="form-grid two">
+                        <NumberField
+                          label="Propeller diameter"
+                          value={s.propDiameterM / u.diameter}
+                          onChange={(n) =>
+                            set({
+                              propDiameterM: n * u.diameter,
+                            })
+                          }
+                          unit={u.diameterName}
+                        />
+                        {s.propControl === "constant-speed" ? (
+                          <NumberField
+                            label="Governor RPM"
+                            value={s.propRPM}
+                            onChange={(n) => set({ propRPM: n })}
+                            unit="rpm"
+                          />
+                        ) : (
+                          <NumberField
+                            label="Blade pitch at 75% radius"
+                            value={s.propPitchDeg}
+                            onChange={(n) => set({ propPitchDeg: n })}
+                            unit="deg"
+                          />
+                        )}
+                      </div>
+                      <details className="input-details">
+                        <summary>Pitch stops & drive</summary>
+                        {s.propControl === "constant-speed" && (
+                          <div className="form-grid two">
+                            <NumberField
+                              label="Fine pitch stop"
+                              value={s.propMinPitchDeg}
+                              onChange={(n) => set({ propMinPitchDeg: n })}
+                              unit="deg"
+                            />
+                            <NumberField
+                              label="Coarse pitch stop"
+                              value={s.propMaxPitchDeg}
+                              onChange={(n) => set({ propMaxPitchDeg: n })}
+                              unit="deg"
+                            />
+                          </div>
+                        )}
+                        <NumberField
+                          label={
+                            engine.kind === "turboprop"
+                              ? "Output shaft RPM limit (Np)"
+                              : "Engine RPM limit"
+                          }
+                          value={s.engineMaxRPM}
+                          onChange={(n) => set({ engineMaxRPM: n })}
+                          unit="rpm"
+                        />
+                        <NumberField
+                          label="Drive reduction ratio"
+                          value={s.reductionRatio}
+                          onChange={(n) => set({ reductionRatio: n })}
+                          unit=":1"
+                        />
+                      </details>
+                    </>
+                  )}
+                </section>
+                <section className="input-section">
+                  <div className="input-section-heading">
+                    <span>02</span>
+                    <h3>Atmosphere</h3>
+                    <button
+                      className="text-button"
+                      onClick={() =>
+                        weather({
+                          surfaceTempC:
+                            15 - 0.0065 * s.atmosphere.fieldElevationM,
+                          qnhPa: 101325,
+                          lapseKPerM: 0.0065,
+                          dewPointC: null,
+                        })
+                      }
+                    >
+                      ISA preset
+                    </button>
+                  </div>
+                  <NumberField
+                    label="Cruise altitude"
+                    value={s.altitudeM / u.altitude}
+                    onChange={(n) => set({ altitudeM: n * u.altitude })}
+                    unit={`${u.altitudeName} MSL`}
+                  />
+                  <input
+                    className="range"
+                    aria-label="Cruise altitude slider"
+                    type="range"
+                    min={Math.max(0, s.atmosphere.fieldElevationM / U.ft)}
+                    max={25000}
+                    step={500}
+                    value={
+                      Number.isFinite(s.altitudeM) ? s.altitudeM / U.ft : 0
+                    }
+                    onChange={(e) =>
+                      set({ altitudeM: Number(e.target.value) * U.ft })
+                    }
+                  />
+                  <div className="form-grid two">
+                    <NumberField
+                      label="Surface temperature"
+                      value={
+                        s.atmosphere.surfaceTempC * u.temperatureScale +
+                        u.temperatureOffset
+                      }
+                      onChange={(n) =>
+                        weather({
+                          surfaceTempC:
+                            (n - u.temperatureOffset) / u.temperatureScale,
+                        })
+                      }
+                      unit={u.temperatureName}
+                    />
+                    <NumberField
+                      label="Altimeter setting"
+                      value={s.atmosphere.qnhPa / u.pressure}
+                      onChange={(n) =>
+                        weather({
+                          qnhPa: n * u.pressure,
+                        })
+                      }
+                      unit={u.pressureName}
+                    />
+                  </div>
+                  <details className="input-details">
+                    <summary>Elevation, humidity & wind</summary>
+                    <NumberField
+                      label="Departure elevation"
+                      value={s.atmosphere.fieldElevationM / u.altitude}
+                      onChange={(n) =>
+                        weather({ fieldElevationM: n * u.altitude })
+                      }
+                      unit={u.altitudeName}
+                    />
+                    <NumberField
+                      label="Dew point (optional)"
+                      value={
+                        s.atmosphere.dewPointC === null
+                          ? NaN
+                          : s.atmosphere.dewPointC * u.temperatureScale +
+                            u.temperatureOffset
+                      }
+                      onChange={(n) =>
+                        weather({
+                          dewPointC: Number.isFinite(n)
+                            ? (n - u.temperatureOffset) / u.temperatureScale
+                            : null,
+                        })
+                      }
+                      unit={u.temperatureName}
+                    />
+                    <NumberField
+                      label="Temperature lapse rate"
+                      value={
+                        s.atmosphere.lapseKPerM *
+                        (units === "metric" ? 1000 : 1000 * U.ft) *
+                        u.temperatureScale
+                      }
+                      onChange={(n) =>
+                        weather({
+                          lapseKPerM:
+                            n /
+                            ((units === "metric" ? 1000 : 1000 * U.ft) *
+                              u.temperatureScale),
+                        })
+                      }
+                      unit={
+                        units === "metric"
+                          ? "°C/km"
+                          : `${u.temperatureName}/1000 ft`
+                      }
+                    />
+                    <NumberField
+                      label="Along-track wind"
+                      value={s.windMs / u.speed}
+                      onChange={(n) => set({ windMs: n * u.speed })}
+                      unit={u.speedName}
+                      hint="Positive is tailwind; negative is headwind."
+                    />
+                  </details>
+                  <div className="weather-readout">
+                    <span>
+                      Density altitude
+                      <strong>
+                        {fmt(
+                          analysis.result
+                            ? analysis.result.at.densityAltitudeM / u.altitude
+                            : null,
+                        )}{" "}
+                        {u.altitudeName}
+                      </strong>
+                    </span>
+                    <span>
+                      Temperature aloft
+                      <strong>
+                        {fmt(
+                          analysis.result
+                            ? (analysis.result.at.temperatureK - 273.15) *
+                                u.temperatureScale +
+                                u.temperatureOffset
+                            : null,
+                          1,
+                        )}{" "}
+                        {u.temperatureName}
+                      </strong>
+                    </span>
+                  </div>
+                </section>
+                <section className="input-section">
+                  <div className="input-section-heading">
+                    <span>03</span>
+                    <h3>Operating point</h3>
+                  </div>
+                  <Field label="Objective">
+                    <select
+                      aria-label="Objective"
+                      value={s.objective}
+                      onChange={(e) =>
+                        set({
+                          objective: e.target.value as Scenario["objective"],
+                        })
+                      }
+                    >
+                      <option value="selected">Selected cruise power</option>
+                      <option value="fast">Maximum continuous cruise</option>
+                      <option value="range">Maximum specific range</option>
+                      <option value="endurance">Maximum endurance</option>
+                    </select>
+                  </Field>
+                  <NumberField
+                    label="Requested power"
+                    value={s.powerFraction * 100}
+                    onChange={(n) => set({ powerFraction: n / 100 })}
+                    unit="% rated"
+                    min={20}
+                    max={100}
+                    disabled={
+                      s.objective !== "selected" || s.manualPowerW !== null
+                    }
+                  />
+                  {hasMixtureControl(engine) ? (
+                    <>
+                      <Field label="Mixture schedule">
+                        <select
+                          aria-label="Mixture schedule"
+                          value={s.mixture}
+                          onChange={(e) => {
+                            const mixture = e.target
+                              .value as Scenario["mixture"];
+                            set({
+                              mixture,
+                              bsfcLbHpHr:
+                                mixture === "rich"
+                                  ? 0.6
+                                  : mixture === "power"
+                                    ? 0.5
+                                    : 0.46,
+                            });
+                          }}
+                        >
+                          <option value="economy">Economy · ≤75% rated</option>
+                          <option value="power">Best power · ≤75% rated</option>
+                          <option value="rich">Full rich</option>
+                        </select>
+                      </Field>
+                    </>
+                  ) : (
+                    <div className="field">
+                      <div className="field-title">Fuel control</div>
+                      <span>Automatic</span>
+                    </div>
+                  )}
+                  {(a.retractableGear || a.gearMomentKgM !== 0) && (
+                    <label className="checkbox-field">
+                      <input
+                        type="checkbox"
+                        checked={s.gearDown}
+                        onChange={(e) => set({ gearDown: e.target.checked })}
+                      />
+                      Landing gear extended
+                    </label>
+                  )}
+                </section>
+                <section className="input-section">
+                  <div className="input-section-heading">
+                    <span>04</span>
+                    <h3>Loading & fuel</h3>
+                    <span className="badge neutral tiny">Example</span>
+                  </div>
+                  <div className="form-grid two">
+                    <NumberField
+                      label="Planning fuel"
+                      value={s.fuelM3 / u.volume}
+                      onChange={(n) => set({ fuelM3: n * u.volume })}
+                      unit={u.volumeName}
+                    />
+                    <NumberField
+                      label="Reserve time"
+                      value={s.reserveSeconds / 60}
+                      onChange={(n) => set({ reserveSeconds: n * 60 })}
+                      unit="min"
+                    />
+                  </div>
+                  <small className="muted">
+                    Tank reference: {fmt(a.fuelCapacityM3 / u.volume, 1)}{" "}
+                    {u.volumeName}{" "}
+                    {a.fuelBasis === "usable" ? "usable" : "capacity"}.
+                  </small>
+                  <details className="input-details">
+                    <summary>Empty weight, CG & occupants</summary>
+                    <NumberField
+                      label="Aircraft empty weight"
+                      value={s.emptyMassKg / u.mass}
+                      onChange={(n) => set({ emptyMassKg: n * u.mass })}
+                      unit={u.massName}
+                    />
+                    <NumberField
+                      label="Aircraft empty CG"
+                      value={s.emptyCGM / u.arm}
+                      onChange={(n) => set({ emptyCGM: n * u.arm })}
+                      unit={u.armName}
+                      hint="Empty CG uses the manufacturer datum."
+                    />
+                    {a.stations.map((st) => (
+                      <NumberField
+                        key={st.id}
+                        label={`${st.name} loading`}
+                        value={(s.stationMasses[st.id] || 0) / u.mass}
+                        onChange={(n) =>
+                          set({
+                            stationMasses: {
+                              ...s.stationMasses,
+                              [st.id]: n * u.mass,
+                            },
+                          })
+                        }
+                        unit={u.massName}
+                      />
+                    ))}
+                    <NumberField
+                      label="Fuel density"
+                      value={s.fuelDensityKgM3 / u.density}
+                      onChange={(n) =>
+                        set({
+                          fuelDensityKgM3: n * u.density,
+                        })
+                      }
+                      unit={u.densityName}
+                    />
+                  </details>
+                </section>
+                <details className="input-section assumptions">
+                  <summary>
+                    Model parameters & overrides <span>+</span>
+                  </summary>
+
+                  {engine.kind !== "jet" && (
+                    <>
+                      <NumberField
+                        label="Propeller efficiency scale"
+                        value={s.propEfficiency}
+                        onChange={(n) => set({ propEfficiency: n })}
+                        min={0.4}
+                        max={0.9}
+                      />
+                      <NumberField
+                        label="Climb effective power factor"
+                        value={s.climbPowerFactor}
+                        onChange={(n) => set({ climbPowerFactor: n })}
+                        min={0.3}
+                        max={0.9}
+                        hint="Climb calibration factor."
+                      />
+                      <NumberField
+                        label="Fuel BSFC"
+                        value={s.bsfcLbHpHr}
+                        onChange={(n) => set({ bsfcLbHpHr: n })}
+                        unit="lb/(hp·h)"
+                      />
+                    </>
+                  )}
+                  <NumberField
+                    label="Span efficiency"
+                    value={s.oswald}
+                    onChange={(n) => set({ oswald: n })}
+                  />
+                  <NumberField
+                    label="Clean maximum lift coefficient"
+                    value={s.cleanCLMax}
+                    onChange={(n) => set({ cleanCLMax: n })}
+                  />
+                  <NumberField
+                    label="Parasite drag coefficient (optional)"
+                    value={s.cd0Override ?? NaN}
+                    onChange={(n) =>
+                      set({ cd0Override: Number.isFinite(n) ? n : null })
+                    }
+                    hint="Leave blank to fit the published cruise point."
+                  />
+                  {(a.retractableGear || a.gearMomentKgM !== 0) && (
+                    <NumberField
+                      label="Gear-down drag increment"
+                      value={s.gearDragDelta}
+                      onChange={(n) => set({ gearDragDelta: n })}
+                    />
+                  )}
+                  {engine.kind !== "jet" && (
+                    <>
+                      <NumberField
+                        label={
+                          (a.engineCount ?? 1) > 1
+                            ? "Entered shaft power per engine (optional)"
+                            : "Entered shaft power (optional)"
+                        }
+                        value={
+                          s.manualPowerW === null
+                            ? NaN
+                            : s.manualPowerW / u.power
+                        }
+                        onChange={(n) =>
+                          set({
+                            manualPowerW: Number.isFinite(n)
+                              ? n * u.power
+                              : null,
+                          })
+                        }
+                        unit={u.powerName}
+                        hint="A single operating point, not an altitude map."
+                      />
+                      <NumberField
+                        label={
+                          (a.engineCount ?? 1) > 1
+                            ? "Entered fuel flow per engine (optional)"
+                            : "Entered fuel flow (optional)"
+                        }
+                        value={
+                          s.manualFuelM3s === null
+                            ? NaN
+                            : s.manualFuelM3s / u.flow
+                        }
+                        onChange={(n) =>
+                          set({
+                            manualFuelM3s: Number.isFinite(n)
+                              ? n * u.flow
+                              : null,
+                          })
+                        }
+                        unit={u.flowName}
+                      />
+                    </>
+                  )}
+                </details>
+                <button
+                  className="button secondary reset-button"
+                  onClick={() => {
+                    setScenario(defaultScenario(a));
+                    setMessage("");
+                  }}
+                >
+                  Reset to reference example ↺
+                </button>
+              </div>
+            </details>
+          </aside>
+        )}
+        <main className="workspace-content">
+          <div className="workspace-toolbar">
+            <div>
+              <span className="mini-aircraft">↗</span>
+              <strong>
+                {tab === "data" ? "Source & model register" : a.name}
+              </strong>
+              {tab !== "data" && (
+                <span className="toolbar-description">
+                  {engine.ratedPowerW
+                    ? fmt(
+                        (engine.ratedPowerW * (a.engineCount ?? 1)) / u.power,
+                      ) +
+                      " " +
+                      u.powerName
+                    : "Turbojet"}{" "}
+                  ·{" "}
+                  {fmt(
+                    analysis.result
+                      ? analysis.result.load.massKg / u.mass
+                      : null,
+                  )}{" "}
+                  {u.massName}
+                </span>
+              )}
+            </div>
+            {tab !== "data" && (
+              <button
+                className="button ghost small"
+                disabled={!analysis.result?.point || pins.length >= 3}
+                onClick={() => setPins([...pins, saveEnvelope(s, name)])}
+              >
+                + Pin comparison {pins.length > 0 && `(${pins.length}/3)`}
+              </button>
+            )}
+          </div>
+          {tab === "performance" && (
+            <PerformanceView
+              a={a}
+              stock={stock}
+              engine={engine}
+              s={s}
+              set={set}
+              units={units}
+            />
+          )}
+          {tab === "mission" && (
+            <MissionView
+              a={a}
+              stock={stock}
+              engine={engine}
+              s={s}
+              set={set}
+              units={units}
+            />
+          )}
+          {tab === "loading" && (
+            <WeightView key={a.id} a={a} s={s} set={set} units={units} />
+          )}
+          {tab === "data" && <DataLibrary />}
+          {tab !== "data" && pins.length > 0 && (
+            <div className="card table-card comparison-card">
+              <div className="card-heading">
+                <div>
+                  <h3>Pinned comparisons</h3>
+                  <p>Each snapshot retains its own conditions and loading.</p>
+                </div>
+                <button className="text-button" onClick={() => setPins([])}>
+                  Clear all
+                </button>
+              </div>
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Scenario</th>
+                      <th>Altitude ({u.altitudeName})</th>
+                      <th>TAS ({u.speedName})</th>
+                      <th>Fuel ({u.flowName})</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pins.map((pin, i) => {
+                      const ac = aircraft.find(
+                          (x) => x.id === pin.scenario.aircraftId,
+                        )!,
+                        en = engines.find(
+                          (x) => x.id === pin.scenario.engineId,
+                        )!,
+                        st = engines.find((x) => x.id === ac.engineId)!;
+                      const point = analyze(ac, st, en, pin.scenario).result
+                        ?.point;
+                      return (
+                        <tr key={i}>
+                          <td>
+                            <strong>{pin.name}</strong>
+                            <small>{ac.name}</small>
+                          </td>
+                          <td>{fmt(pin.scenario.altitudeM / u.altitude)}</td>
+                          <td>
+                            {fmt(point ? point.speedMs / u.speed : null, 1)}
+                          </td>
+                          <td>
+                            {fmt(point ? point.fuelM3s / u.flow : null, 1)}
+                          </td>
+                          <td>
+                            <button
+                              className="text-button"
+                              onClick={() => {
+                                setScenario(structuredClone(pin.scenario));
+                                setName(pin.name);
+                                setMessage("Pinned scenario restored.");
+                              }}
+                            >
+                              Restore
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </main>
+      </div>
+      <footer className="site-footer">
+        <a href="https://strommen.ch">Calculated on strommen.ch</a>
+      </footer>
+    </div>
+  );
+}

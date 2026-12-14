@@ -1,0 +1,51 @@
+import type { Aircraft, Engine, Scenario } from "./types";
+import { rankedPropellers, propDefaults } from "./propeller";
+import { analyze } from "./performance";
+export const engineCategories = [
+  "Opposed NA",
+  "Opposed Turbo",
+  "Electronic Ignition (Rotax et al)",
+  "Turboprop",
+  "Other",
+];
+// Numerical suitability for the current inputs, never a hardware compatibility test.
+export function solvablePropellers(
+  a: Aircraft,
+  stock: Engine,
+  e: Engine,
+  s: Scenario,
+) {
+  if (e.kind === "jet") return [];
+  return rankedPropellers(e, a).filter(
+    (p) => analyze(a, stock, e, { ...s, ...propDefaults(p, e) }).result?.point,
+  );
+}
+export function engineScenario(
+  a: Aircraft,
+  stock: Engine,
+  e: Engine,
+  current: Scenario,
+): Scenario {
+  const next = {
+    ...current,
+    engineId: e.id,
+    ...(e.defaultPowerFraction !== undefined
+      ? {
+          powerFraction: e.defaultPowerFraction,
+          objective: "selected" as const,
+        }
+      : {}),
+    manualPowerW: null,
+    manualFuelM3s: null,
+    bsfcLbHpHr: e.defaultBSFC,
+    fuelDensityKgM3: e.fuelDensityKgM3,
+    ...propDefaults(rankedPropellers(e, a)[0], e),
+  };
+  // Use an engine-specific reference first, then retain a solvable current propeller.
+  const candidates = solvablePropellers(a, stock, e, next);
+  const prop =
+    candidates.find((p) => p.id === e.preferredPropellerId) ??
+    candidates.find((p) => p.id === current.propellerId) ??
+    candidates[0];
+  return prop ? { ...next, ...propDefaults(prop, e) } : next;
+}

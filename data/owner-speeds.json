@@ -1,0 +1,90 @@
+{
+  "rv-7": {
+    "vs1": [
+      55,
+      55
+    ],
+    "vs0": [
+      50,
+      50
+    ],
+    "vy": [
+      85,
+      95
+    ],
+    "sources": [
+      "RV7_OWNER_AFM",
+      "RV7_N585RV_POH"
+    ]
+  },
+  "rv-9": {
+    "vs1": [
+      51,
+      49
+    ],
+    "vs0": [
+      44,
+      43
+    ],
+    "vy": [
+      82,
+      85
+    ],
+    "sources": [
+      "RV9_OWNER_SPEEDS"
+    ]
+  },
+  "rv-4": {
+    "vs1": [
+      48,
+      52
+    ],
+    "vs0": [
+      44,
+      48.662669546436284
+    ],
+    "vy": [
+      104.27714902807774
+    ],
+    "sources": [
+      "RV4_OWNER_POH"
+    ]
+  },
+  "rv-10": {
+    "vs1": [
+      60,
+      62
+    ],
+    "vs0": [
+      55,
+      53
+    ],
+    "vy": [
+      90,
+      95
+    ],
+    "sources": [
+      "RV10_OWNER_POH",
+      "RV10_OWNER_CHECKLIST"
+    ]
+  },
+  "rv-14a": {
+    "vs1": [
+      62,
+      60.37440091065086
+    ],
+    "vs0": [
+      51,
+      49.593257890891785
+    ],
+    "vy": [
+      95,
+      95
+    ],
+    "sources": [
+      "RV14_OWNER_TM",
+      "RV14_OWNER_FR"
+    ],
+    "note": "F-PJEM measured 56/46 kt at 800 kg, normalized by square-root weight to 2050 lb before pooling with the Morris checklist. F-PJEM does not explicitly label IAS; treated as indicated for the nominal model. Vy reports both reproduce prototype 95 kt."
+  }
+}

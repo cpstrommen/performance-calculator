@@ -1,0 +1,37 @@
+{
+  "name": "aerfec",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "data:readme": "python3 scripts/render_data_readme.py",
+    "format": "prettier --write src tests .github/workflows/*.yml *.ts *.json index.html",
+    "format:check": "prettier --check src tests .github/workflows/*.yml *.ts *.json index.html",
+    "data:build": "python3 scripts/build_models.py",
+    "data:register": "python3 scripts/register_extensions.py",
+    "data:check": "python3 scripts/check_catalog.py"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

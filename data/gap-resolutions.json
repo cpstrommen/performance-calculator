@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "note": "Every recorded gap has a treatment. This does not claim every missing source/measurement or full-catalog operating map has been obtained.",
+  "items": [
+    {
+      "recordId": "R0051",
+      "subject": "Continental 200 / 360 / 520 variants",
+      "point": "Full power/altitude and BSFC/mixture maps",
+      "treatment": "Implemented estimate",
+      "action": "Normally aspirated engines use Gagg–Ferrar lapse; turbo engines have source-critical-altitude plateaus and modeled lapse; turboprops have generic density/fuel curves and defaults. Full manufacturer maps remain separate missing evidence.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts"
+      ],
+      "remaining": "Suffix-specific operating maps and independent full-envelope validation remain required for installation-specific accuracy."
+    },
+    {
+      "recordId": "R0127",
+      "subject": "RV-1 / RV-2 / RV-5 / RV-6 legacy designs",
+      "point": "Historical applicability and missing specifications",
+      "treatment": "Remaining research",
+      "action": "Historic/prototype designs remain in the searchable research catalog; no modern-model performance or loading values are assigned to them.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [],
+      "remaining": "Original design-specific documents or measurements remain necessary."
+    },
+    {
+      "recordId": "R0694",
+      "subject": "Hartzell / McCauley / Sensenich / MT / DUC candidates",
+      "point": "Full CT/CP/efficiency maps",
+      "treatment": "Implemented estimate",
+      "action": "Editable effective propeller efficiency in cruise and quasi-steady climb. No exact CT/CP map, static thrust, fixed-pitch RPM or windmilling drag is claimed.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts"
+      ],
+      "remaining": "Exact propeller maps/blade geometry and independent installation testing still required."
+    },
+    {
+      "recordId": "R0697",
+      "subject": "Every exact installation",
+      "point": "Installed engine-package weight and CG",
+      "treatment": "Required user input",
+      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/components/WeightView.tsx",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+    },
+    {
+      "recordId": "R0698",
+      "subject": "Every exact installation",
+      "point": "Mount-plane/firewall/flange geometry",
+      "treatment": "Required user input",
+      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/components/WeightView.tsx",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+    },
+    {
+      "recordId": "R0699",
+      "subject": "Every aircraft",
+      "point": "Aircraft-specific empty weight and moment",
+      "treatment": "Required user input",
+      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/components/WeightView.tsx",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+    },
+    {
+      "recordId": "R0700",
+      "subject": "Every aircraft",
+      "point": "Complete tank options, unusable fuel, fuel moment curves",
+      "treatment": "Sourced for initial profiles",
+      "action": "Initial profiles retain capacity-versus-usable distinctions, tank arms and constant-arm loading. Actual fuel quantity and density are entered; unknown usable capacity is flagged.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "data/models.json",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Optional/auxiliary tank configurations, quantity-dependent curves and remaining catalog variants need their own sources."
+    },
+    {
+      "recordId": "R0701",
+      "subject": "Piston engine suffixes",
+      "point": "Power versus altitude/RPM/MAP/temperature maps",
+      "treatment": "Implemented estimate",
+      "action": "Normally aspirated engines use Gagg–Ferrar lapse; turbo engines have source-critical-altitude plateaus and modeled lapse; turboprops have generic density/fuel curves and defaults. Full manufacturer maps remain separate missing evidence.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts"
+      ],
+      "remaining": "Suffix-specific operating maps and independent full-envelope validation remain required for installation-specific accuracy."
+    },
+    {
+      "recordId": "R0702",
+      "subject": "Piston engine suffixes",
+      "point": "BSFC and mixture dependence",
+      "treatment": "Implemented estimate",
+      "action": "Editable BSFC coefficient. Initial C172S/M20C/M20E coefficients are calculated from scoped published cruise points; other choices use a declared provisional coefficient.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/data.ts",
+        "src/core/performance.ts"
+      ],
+      "remaining": "Complete mixture/RPM/power/temperature maps remain unacquired."
+    },
+    {
+      "recordId": "R0703",
+      "subject": "Turbo engine installations",
+      "point": "Critical altitude and boost/control schedule",
+      "treatment": "Requires operating maps",
+      "action": "All shaft engines now have condition-dependent power/fuel defaults. Measured single-point overrides remain optional; those overrides cannot define an altitude mission map. Turbojet propulsion remains unsupported.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts",
+        "src/core/mission.ts"
+      ],
+      "remaining": "Manufacturer operating maps or measured operating points over the required domain are still needed."
+    },
+    {
+      "recordId": "R0704",
+      "subject": "PT6 / TP-R150 / TJ100 variants",
+      "point": "Full off-design power/thrust and fuel maps",
+      "treatment": "Requires operating maps",
+      "action": "All shaft engines now have condition-dependent power/fuel defaults. Measured single-point overrides remain optional; those overrides cannot define an altitude mission map. Turbojet propulsion remains unsupported.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts",
+        "src/core/mission.ts"
+      ],
+      "remaining": "Manufacturer operating maps or measured operating points over the required domain are still needed."
+    },
+    {
+      "recordId": "R0705",
+      "subject": "Propeller variants",
+      "point": "CT/CP/efficiency and static/windmilling data",
+      "treatment": "Implemented estimate",
+      "action": "Editable effective propeller efficiency in cruise and quasi-steady climb. No exact CT/CP map, static thrust, fixed-pitch RPM or windmilling drag is claimed.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts"
+      ],
+      "remaining": "Exact propeller maps/blade geometry and independent installation testing still required."
+    },
+    {
+      "recordId": "R0706",
+      "subject": "Propeller variants",
+      "point": "Hub/blade/spinner/governor mass and CG",
+      "treatment": "Required user input",
+      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/components/WeightView.tsx",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+    },
+    {
+      "recordId": "R0707",
+      "subject": "Airframe configurations",
+      "point": "Parasite and induced drag parameters",
+      "treatment": "Implemented estimate",
+      "action": "Fit CD0 to a scoped cruise benchmark with separately declared span/propeller-efficiency assumptions; allow direct CD0 override. Five separate holdout points are retained.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts",
+        "data/models.json"
+      ],
+      "remaining": "One-point fits do not uniquely identify efficiency and drag or validate the whole envelope."
+    },
+    {
+      "recordId": "R0708",
+      "subject": "Airframe configurations",
+      "point": "Maximum lift coefficient",
+      "treatment": "Implemented estimate",
+      "action": "C172S effective clean CLmax derived from documented clean stall CAS. Other profiles use an editable explicitly estimated clean CLmax, not uncorrected stall IAS.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/data.ts"
+      ],
+      "remaining": "Configuration-specific lift data for the rest of the catalog is still required."
+    },
+    {
+      "recordId": "R0709",
+      "subject": "Airframe configurations",
+      "point": "Gear/flap/cowl/induction and modification deltas",
+      "treatment": "Implemented estimate",
+      "action": "Clean-flight model plus an editable gear-down CD0 increment for retractable Mooney profiles; no generic flap or installation-change correction is presented as measured.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts"
+      ],
+      "remaining": "Paired tests/AFM supplements for actual installation and flap/modification effects."
+    },
+    {
+      "recordId": "R0710",
+      "subject": "Airframe configurations",
+      "point": "IAS/CAS calibration",
+      "treatment": "Remaining research",
+      "action": "TAS/EAS outputs and subsonic compressible CAS/TAS limit conversions are implemented. IAS is not manufactured without instrument/position calibration.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/performance.ts"
+      ],
+      "remaining": "Digitize the exact airspeed calibration before offering aircraft-specific IAS outputs."
+    },
+    {
+      "recordId": "R0711",
+      "subject": "Airframe variants",
+      "point": "Operating/V-speed/load-factor limits",
+      "treatment": "Sourced for initial profiles",
+      "action": "Normal/design CG envelopes and loading arms normalized for ten profiles. C172S and early M20C/E speed limits retain their source basis. Mooney gear retraction moment is sourced. Missing limits are explicitly identified.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "scripts/build_models.py",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Additional variants, later serial blocks, category limits and Van speed-limit extraction remain incomplete; no limits are estimated."
+    },
+    {
+      "recordId": "R0712",
+      "subject": "Airframe variants",
+      "point": "Takeoff/landing corrected performance",
+      "treatment": "Requires charts or validated model",
+      "action": "Runway performance is not calculated from the cruise drag model. Located POH charts remain separate evidence for a future runway implementation.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [],
+      "remaining": "Exact POH chart extraction and installation-specific low-speed/ground/transition inputs remain open."
+    },
+    {
+      "recordId": "R0713",
+      "subject": "Airframe variants",
+      "point": "Climb/descent/glide reference curves",
+      "treatment": "Implemented estimate",
+      "action": "Climb uses a separately calibrated effective-power factor for nine profiles, with changing fuel weight/CG. Descent rate/flow remain entered inputs. Clean-polar glide excludes propeller drag; published M20E glide references are acquired separately.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/core/mission.ts",
+        "src/core/performance.ts"
+      ],
+      "remaining": "Measured climb/descent and propeller-state curves across the wider catalog remain necessary for validation."
+    },
+    {
+      "recordId": "R0714",
+      "subject": "Airframe variants",
+      "point": "Full loading envelopes and seat adjustment",
+      "treatment": "Sourced for initial profiles",
+      "action": "Normal/design CG envelopes and loading arms normalized for ten profiles. C172S and early M20C/E speed limits retain their source basis. Mooney gear retraction moment is sourced. Missing limits are explicitly identified.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "scripts/build_models.py",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Additional variants, later serial blocks, category limits and Van speed-limit extraction remain incomplete; no limits are estimated."
+    },
+    {
+      "recordId": "R0715",
+      "subject": "Airframe variants",
+      "point": "Gear retraction moment change",
+      "treatment": "Sourced for initial profiles",
+      "action": "Normal/design CG envelopes and loading arms normalized for ten profiles. C172S and early M20C/E speed limits retain their source basis. Mooney gear retraction moment is sourced. Missing limits are explicitly identified.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "scripts/build_models.py",
+        "src/core/loading.ts"
+      ],
+      "remaining": "Additional variants, later serial blocks, category limits and Van speed-limit extraction remain incomplete; no limits are estimated."
+    },
+    {
+      "recordId": "R0716",
+      "subject": "Spin-related future dynamic models",
+      "point": "Nonlinear post-stall coefficients and inertia",
+      "treatment": "Requires evidence",
+      "action": "No numerical spin-recovery or flutter-margin estimate is generated. Only sourced limits/reference evidence may be displayed.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [],
+      "remaining": "Aircraft-specific nonlinear aerodynamics, structural/inertia models and validated analysis/testing cannot be replaced by invented values."
+    },
+    {
+      "recordId": "R0717",
+      "subject": "Aircraft side illustrations",
+      "point": "Licensed scaled outlines and reference points",
+      "treatment": "Original schematic",
+      "action": "An original generic side schematic displays assembly positions on a shared datum scale. No licensed aircraft drawing is copied or claimed as dimensionally accurate.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/components/WeightView.tsx"
+      ],
+      "remaining": "Exact aircraft-specific outlines, attachment points and clearances still require drawings if added later."
+    },
+    {
+      "recordId": "R0718",
+      "subject": "Every fitted model",
+      "point": "Independent validation points and error bounds",
+      "treatment": "Partially validated",
+      "action": "Five held-out published cruise/fuel points and two C172S altitude/climb points compare estimates with published results. Cruise and sea-level climb fitting points are tested separately.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "data/models.json",
+        "src/components/PerformanceView.tsx"
+      ],
+      "remaining": "These few samples cannot establish error bounds across weights, temperatures, altitude and configuration."
+    },
+    {
+      "recordId": "R0719",
+      "subject": "Every source/record",
+      "point": "Reuse permission and latest applicable revision",
+      "treatment": "Requires source review",
+      "action": "Source documents are linked; original plots and schematics are generated from calculation results. Source identity, acquisition date and retrieved PDF hashes are preserved.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [],
+      "remaining": "Permissions for any future copied charts/illustrations and current controlling revisions require individual review."
+    },
+    {
+      "recordId": "R0760",
+      "subject": "Fuels and fluids",
+      "point": "Reference density, temperature correction, fuel energy and oil mass",
+      "treatment": "User-entered property",
+      "action": "FAA approximate avgas reference of 6 lb/US gal is used as an editable starting density. Core calculations use kg/m³. No unsupported fuel-grade/temperature correction is claimed.",
+      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "implementedBy": [
+        "src/data.ts"
+      ],
+      "remaining": "Fuel grade, actual density, temperature and any alternative fuel properties must be supplied for the intended installation."
+    }
+  ]
+}

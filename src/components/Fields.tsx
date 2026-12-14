@@ -1,0 +1,87 @@
+import { useId } from "react";
+import type { ReactNode } from "react";
+
+export function Field({
+  label,
+  children,
+  hint,
+}: {
+  label: string;
+  children: ReactNode;
+  hint?: string;
+}) {
+  return (
+    <div className="field">
+      <div className="field-title">{label}</div>
+      {children}
+      {hint && <small>{hint}</small>}
+    </div>
+  );
+}
+export function NumberField({
+  label,
+  value,
+  onChange,
+  unit,
+  step = "any",
+  min,
+  max,
+  hint,
+  disabled = false,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  unit?: string;
+  step?: number | "any";
+  min?: number;
+  max?: number;
+  hint?: string;
+  disabled?: boolean;
+}) {
+  const id = useId();
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <div className="input-unit">
+        <input
+          id={id}
+          type="number"
+          value={Number.isFinite(value) ? Number(value.toFixed(5)) : ""}
+          onChange={(e) =>
+            onChange(e.target.value === "" ? NaN : Number(e.target.value))
+          }
+          step={step}
+          min={min}
+          max={max}
+          disabled={disabled}
+          aria-describedby={hint ? id + "-hint" : undefined}
+        />
+        {unit && <span>{unit}</span>}
+      </div>
+      {hint && <small id={id + "-hint"}>{hint}</small>}
+    </div>
+  );
+}
+export function Metric({
+  label,
+  value,
+  unit,
+  detail,
+}: {
+  label: string;
+  value: string;
+  unit?: string;
+  detail?: string;
+}) {
+  return (
+    <div className="metric">
+      <div className="eyebrow">{label}</div>
+      <div className="metric-value">
+        {value}
+        <span>{unit}</span>
+      </div>
+      {detail && <div className="metric-detail">{detail}</div>}
+    </div>
+  );
+}

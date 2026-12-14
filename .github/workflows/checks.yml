@@ -1,0 +1,40 @@
+name: Check application
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run data:check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Check GitHub Pages project path
+        run: npm run test:e2e -- --grep 'identity|static hosting'
+        env:
+          STATIC_MOUNT_PATH: /performance-calculator/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist

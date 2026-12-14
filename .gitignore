@@ -1,0 +1,20 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.DS_Store
+*.local
+__pycache__/
+tmp/
+output/pdf/*.log
+
+# Unpublished methods paper and its local-only build tools.
+docs/paper/
+output/pdf/
+scripts/build_paper.py
+scripts/paper_data.ts
+
+# Local configuration and credentials.
+.env
+.env.*
+!.env.example

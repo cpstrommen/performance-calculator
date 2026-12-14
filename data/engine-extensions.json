@@ -1,0 +1,947 @@
+[
+  {
+    "id": "o235-c",
+    "name": "Lycoming O-235-C",
+    "hp": 115,
+    "rpm": 2800,
+    "sources": [
+      "LYCOMING_235"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o235-l2c",
+    "name": "Lycoming O-235-L2C",
+    "hp": 118,
+    "rpm": 2800,
+    "sources": [
+      "LYCOMING_235"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o235-l2c-152",
+    "name": "Lycoming O-235-L2C · C152 rating",
+    "hp": 110,
+    "rpm": 2550,
+    "sources": [
+      "CESSNA_150_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o235-k2c",
+    "name": "Lycoming O-235-K2C",
+    "hp": 115,
+    "rpm": 2800,
+    "sources": [
+      "CHAMP_AURORA"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o320-e2d",
+    "name": "Lycoming O-320-E2D",
+    "hp": 150,
+    "rpm": 2700,
+    "sources": [
+      "LYCOMING_320"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o320-e2g",
+    "name": "Lycoming O-320-E2G",
+    "hp": 150,
+    "rpm": 2700,
+    "sources": [
+      "GRUMMAN_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o320-h2ad",
+    "name": "Lycoming O-320-H2AD",
+    "hp": 160,
+    "rpm": 2700,
+    "sources": [
+      "CESSNA_172_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o320-d2a",
+    "name": "Lycoming O-320-D2A",
+    "hp": 160,
+    "rpm": 2700,
+    "sources": [
+      "LYCOMING_320"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o360-a4k",
+    "name": "Lycoming O-360-A4K",
+    "hp": 180,
+    "rpm": 2700,
+    "sources": [
+      "GRUMMAN_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o360-c1f",
+    "name": "Lycoming O-360-C1F",
+    "hp": 180,
+    "rpm": 2700,
+    "sources": [
+      "MAULE_BROCHURE"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io360-m1a",
+    "name": "Lycoming IO-360-M1A",
+    "hp": 180,
+    "rpm": 2700,
+    "sources": [
+      "LYCOMING_360"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io360-c1d6",
+    "name": "Lycoming IO-360-C1D6",
+    "hp": 200,
+    "rpm": 2700,
+    "sources": [
+      "COMMANDER_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o540-b4b5",
+    "name": "Lycoming O-540-B4B5",
+    "hp": 235,
+    "rpm": 2575,
+    "sources": [
+      "LYCOMING_540"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o540-e4b5",
+    "name": "Lycoming O-540-E4B5",
+    "hp": 260,
+    "rpm": 2700,
+    "sources": [
+      "PA32_SPECS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io540-d4a5",
+    "name": "Lycoming IO-540-D4A5",
+    "hp": 260,
+    "rpm": 2700,
+    "sources": [
+      "LYCOMING_540"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io540-k1g5d",
+    "name": "Lycoming IO-540-K1G5D",
+    "hp": 300,
+    "rpm": 2700,
+    "sources": [
+      "PA32_SPECS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io540-ab1a5",
+    "name": "Lycoming IO-540-AB1A5",
+    "hp": 230,
+    "rpm": 2400,
+    "sources": [
+      "CESSNA_182_ALL_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io540-ac1a5",
+    "name": "Lycoming IO-540-AC1A5",
+    "hp": 300,
+    "rpm": 2700,
+    "sources": [
+      "CESSNA_206_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io540-v4a5",
+    "name": "Lycoming IO-540-V4A5",
+    "hp": 260,
+    "rpm": 2700,
+    "sources": [
+      "MAULE_BROCHURE"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "aeio360-h1b",
+    "name": "Lycoming AEIO-360-H1B",
+    "hp": 180,
+    "rpm": 2700,
+    "sources": [
+      "CHAMP_DECATHLON"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o200-d",
+    "name": "Continental O-200-D",
+    "hp": 100,
+    "rpm": 2750,
+    "sources": [
+      "CONTINENTAL_200_SHEET"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "o470-r",
+    "name": "Continental O-470-R",
+    "hp": 230,
+    "rpm": 2600,
+    "sources": [
+      "CESSNA_182_ALL_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io520-bb",
+    "name": "Continental IO-520-BB",
+    "hp": 285,
+    "rpm": 2700,
+    "sources": [
+      "CONTINENTAL_520_SHEET"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "io550-b",
+    "name": "Continental IO-550-B",
+    "hp": 300,
+    "rpm": 2700,
+    "sources": [
+      "CONTINENTAL_550_SHEET"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "rotax912af",
+    "name": "Rotax 912 A/F · continuous",
+    "hp": 77.77928119651162,
+    "rpm": 5500,
+    "sources": [
+      "ROTAX_TCDS"
+    ],
+    "kind": "na"
+  },
+  {
+    "id": "pt6a112",
+    "name": "Pratt & Whitney PT6A-112",
+    "hp": 500,
+    "rpm": 1900,
+    "sources": [
+      "PT6_TCDS"
+    ],
+    "kind": "turboprop"
+  },
+  {
+    "id": "pt6a34",
+    "name": "Pratt & Whitney PT6A-34",
+    "hp": 750,
+    "rpm": 2200,
+    "sources": [
+      "PT6_TCDS"
+    ],
+    "kind": "turboprop"
+  },
+  {
+    "id": "io360-a1a-rajay",
+    "name": "Lycoming IO-360-A1A · RAJAY SE32WE / SA1411WE",
+    "hp": 200,
+    "rpm": 2700,
+    "kind": "turbo",
+    "sources": [
+      "LYCOMING_360",
+      "RAJAY_STCS",
+      "RAJAY_M20_AFMS"
+    ],
+    "defaultPropRPM": 2500,
+    "preferredPropellerId": "hartzell-f7497",
+    "turboNormalizer": {
+      "engagementAltitudeM": 1066.8,
+      "upperBandAltitudeM": 6096.0,
+      "ceilingM": 7620.0,
+      "lowBandMAPInHg": 27,
+      "highBandMAPInHg": 25,
+      "referenceMAPInHg": 29.92,
+      "continuousRPM": 2500
+    },
+    "notes": "200-hp base engine rating. AFMS continuous limits are 27 inHg/2500 RPM from 3500–20000 ft, 25 inHg/2500 RPM from 20000–25000 ft. Continuous shaft power is a MAP×RPM scaling from 200 hp/29.92 inHg/2700 RPM, not a measured dynamometer map. Turbo off below 3500 ft; pressure altitude is used for the model bands. Above 25000 ft the generic density lapse is extrapolation beyond AFMS scope. 28.5 inHg/2700 RPM is a three-minute takeoff limit and is not continuous. STC kit mass is not inferred."
+  },
+  {
+    "id": "io390-a3b6",
+    "name": "Lycoming IO-390-A3B6",
+    "hp": 210,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "RV14_BROCHURE"
+    ]
+  },
+  {
+    "id": "o300-a",
+    "name": "Continental O-300-A",
+    "hp": 145,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "CESSNA_170_TCDS",
+      "CESSNA_172_TCDS"
+    ]
+  },
+  {
+    "id": "c145-2",
+    "name": "Continental C-145-2",
+    "hp": 145,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "CESSNA_170_TCDS"
+    ]
+  },
+  {
+    "id": "o470-l",
+    "name": "Continental O-470-L",
+    "hp": 230,
+    "rpm": 2600,
+    "kind": "na",
+    "sources": [
+      "CESSNA_180_TCDS",
+      "CESSNA_182_ALL_TCDS"
+    ]
+  },
+  {
+    "id": "o470-u",
+    "name": "Continental O-470-U",
+    "hp": 230,
+    "rpm": 2400,
+    "kind": "na",
+    "sources": [
+      "CESSNA_180_TCDS",
+      "CESSNA_182_ALL_TCDS"
+    ]
+  },
+  {
+    "id": "io470-j",
+    "name": "Continental IO-470-J",
+    "hp": 225,
+    "rpm": 2600,
+    "kind": "na",
+    "sources": [
+      "BONANZA_TCDS"
+    ]
+  },
+  {
+    "id": "io470-k",
+    "name": "Continental IO-470-K",
+    "hp": 225,
+    "rpm": 2600,
+    "kind": "na",
+    "sources": [
+      "BONANZA_TCDS"
+    ]
+  },
+  {
+    "id": "io470-n",
+    "name": "Continental IO-470-N",
+    "hp": 260,
+    "rpm": 2625,
+    "kind": "na",
+    "sources": [
+      "BONANZA_TCDS"
+    ]
+  },
+  {
+    "id": "o470-g",
+    "name": "Continental O-470-G",
+    "hp": 240,
+    "rpm": 2600,
+    "kind": "na",
+    "sources": [
+      "BONANZA_TCDS"
+    ]
+  },
+  {
+    "id": "e185-11",
+    "name": "Continental E-185-11 · 185-hp reference",
+    "hp": 185,
+    "rpm": 2300,
+    "kind": "na",
+    "sources": [
+      "BONANZA_EARLY_TCDS"
+    ],
+    "notes": "Scoped reference rating; early E-series takeoff/continuous ratings differ. No automatic installed-mass substitution."
+  },
+  {
+    "id": "e225-8",
+    "name": "Continental E-225-8 · 225-hp reference",
+    "hp": 225,
+    "rpm": 2650,
+    "kind": "na",
+    "sources": [
+      "BONANZA_EARLY_TCDS"
+    ]
+  },
+  {
+    "id": "c90-12f",
+    "name": "Continental C90-12F",
+    "hp": 90,
+    "rpm": 2475,
+    "kind": "na",
+    "sources": [
+      "CHAMPION_TCDS"
+    ]
+  },
+  {
+    "id": "o235-c1",
+    "name": "Lycoming O-235-C1",
+    "hp": 115,
+    "rpm": 2800,
+    "kind": "na",
+    "sources": [
+      "LYCOMING_235"
+    ]
+  },
+  {
+    "id": "o290-d2",
+    "name": "Lycoming O-290-D2",
+    "hp": 135,
+    "rpm": 2600,
+    "kind": "na",
+    "sources": [
+      "LYCOMING_235"
+    ]
+  },
+  {
+    "id": "io360-a3b6d",
+    "name": "Lycoming IO-360-A3B6D",
+    "hp": 200,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "MOONEY_TCDS"
+    ]
+  },
+  {
+    "id": "io360-c1c",
+    "name": "Lycoming IO-360-C1C",
+    "hp": 200,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "PIPER_28_TCDS"
+    ]
+  },
+  {
+    "id": "io360-b1e",
+    "name": "Lycoming IO-360-B1E",
+    "hp": 180,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "PIPER_28_TCDS"
+    ]
+  },
+  {
+    "id": "io540-k1b5",
+    "name": "Lycoming IO-540-K1B5",
+    "hp": 300,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "GLASAIR_LEGACY_SPECS",
+      "LYCOMING_540"
+    ]
+  },
+  {
+    "id": "io550-g",
+    "name": "Continental IO-550-G · 280-hp Mooney rating",
+    "hp": 280,
+    "rpm": 2500,
+    "kind": "na",
+    "sources": [
+      "MOONEY_TCDS"
+    ]
+  },
+  {
+    "id": "io550-n",
+    "name": "Continental IO-550-N",
+    "hp": 310,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "CONTINENTAL_550_SHEET"
+    ]
+  },
+  {
+    "id": "tsio360-lb",
+    "name": "Continental TSIO-360-LB",
+    "hp": 210,
+    "rpm": 2700,
+    "kind": "turbo",
+    "sources": [
+      "MOONEY_TCDS"
+    ],
+    "criticalAltitudeM": 4267.2
+  },
+  {
+    "id": "tsio520-be",
+    "name": "Continental TSIO-520-BE · Malibu rating",
+    "hp": 310,
+    "rpm": 2700,
+    "kind": "turbo",
+    "sources": [
+      "PIPER_46_ALL_TCDS"
+    ],
+    "criticalAltitudeM": 7620.0
+  },
+  {
+    "id": "tsio520-r",
+    "name": "Continental TSIO-520-R · continuous reference",
+    "hp": 285,
+    "rpm": 2700,
+    "kind": "turbo",
+    "sources": [
+      "CESSNA_210_TCDS"
+    ],
+    "criticalAltitudeM": 4876.8
+  },
+  {
+    "id": "tsio520-p",
+    "name": "Continental TSIO-520-P · continuous reference",
+    "hp": 285,
+    "rpm": 2700,
+    "kind": "turbo",
+    "sources": [
+      "BONANZA_TCDS"
+    ],
+    "criticalAltitudeM": 6096.0
+  },
+  {
+    "id": "tsio360-fb",
+    "name": "Continental TSIO-360-FB · Turbo Arrow rating",
+    "hp": 200,
+    "rpm": 2575,
+    "kind": "turbo",
+    "sources": [
+      "PIPER_28_TCDS"
+    ],
+    "criticalAltitudeM": 3657.6000000000004
+  },
+  {
+    "id": "tsio550-g-280",
+    "name": "Continental TSIO-550-G · Acclaim 280-hp rating",
+    "hp": 280,
+    "rpm": 2500,
+    "kind": "turbo",
+    "sources": [
+      "MOONEY_TCDS"
+    ],
+    "criticalAltitudeM": 7620.0
+  },
+  {
+    "id": "gtsio520-s",
+    "name": "Continental GTSIO-520-S · P2012 reference",
+    "hp": 375,
+    "rpm": 3400,
+    "kind": "turbo",
+    "sources": [
+      "TECNAM_P2012"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "reductionRatio": 1.5294,
+    "defaultPropRPM": 2200,
+    "notes": "Per-engine 375-hp installed reference; two engines provide 750 hp. Crankshaft/propeller reduction is explicit. Generic critical-altitude curve pending a complete installed engine map."
+  },
+  {
+    "id": "tio540-ae2a",
+    "name": "Lycoming TIO-540-AE2A",
+    "hp": 350,
+    "rpm": 2500,
+    "kind": "turbo",
+    "sources": [
+      "PIPER_46_ALL_TCDS"
+    ],
+    "criticalAltitudeM": 7620.0
+  },
+  {
+    "id": "tio540-af1a",
+    "name": "Lycoming TIO-540-AF1A",
+    "hp": 270,
+    "rpm": 2575,
+    "kind": "turbo",
+    "sources": [
+      "MOONEY_TCDS"
+    ],
+    "criticalAltitudeM": 7315.200000000001
+  },
+  {
+    "id": "tio540-ah1a",
+    "name": "Lycoming TIO-540-AH1A",
+    "hp": 300,
+    "rpm": 2500,
+    "kind": "turbo",
+    "sources": [
+      "PIPER_32_TCDS"
+    ],
+    "criticalAltitudeM": 6096.0
+  },
+  {
+    "id": "to360-c1a6d",
+    "name": "Lycoming TO-360-C1A6D",
+    "hp": 210,
+    "rpm": 2575,
+    "kind": "turbo",
+    "sources": [
+      "COMMANDER_TCDS"
+    ],
+    "criticalAltitudeM": 4876.8
+  },
+  {
+    "id": "tio540-ag1a",
+    "name": "Lycoming TIO-540-AG1A",
+    "hp": 270,
+    "rpm": 2575,
+    "kind": "turbo",
+    "sources": [
+      "COMMANDER_TCDS"
+    ],
+    "criticalAltitudeM": 6096.0
+  },
+  {
+    "id": "teo540-c1a",
+    "name": "Lycoming TEO-540-C1A · P2012 reference",
+    "hp": 375,
+    "rpm": 2575,
+    "kind": "turbo",
+    "sources": [
+      "TECNAM_P2012",
+      "TECNAM_P2012_TCDS"
+    ],
+    "criticalAltitudeM": 3048.0,
+    "automaticFuelControl": true,
+    "notes": "Per-engine factory 375-hp reference; twin installation totals 750 hp. Generic power/fuel schedules do not replace electronic engine-control maps."
+  },
+  {
+    "id": "pt6a42",
+    "name": "Pratt & Whitney PT6A-42",
+    "hp": 850,
+    "rpm": 2000,
+    "kind": "turboprop",
+    "sources": [
+      "PT6_TCDS"
+    ]
+  },
+  {
+    "id": "pt6a42-m500",
+    "name": "Pratt & Whitney PT6A-42 · M500 500-shp rating",
+    "hp": 500,
+    "rpm": 2000,
+    "kind": "turboprop",
+    "sources": [
+      "PIPER_46_ALL_TCDS"
+    ]
+  },
+  {
+    "id": "pt6a42a-m600",
+    "name": "Pratt & Whitney PT6A-42A · M600 600-shp rating",
+    "hp": 600,
+    "rpm": 2000,
+    "kind": "turboprop",
+    "sources": [
+      "PT6_TCDS",
+      "PIPER_M600"
+    ]
+  },
+  {
+    "id": "pt6a52-m700",
+    "name": "Pratt & Whitney PT6A-52 · M700 700-shp rating",
+    "hp": 700,
+    "rpm": 2000,
+    "kind": "turboprop",
+    "sources": [
+      "PT6_TCDS",
+      "PIPER_M700"
+    ]
+  },
+  {
+    "id": "pt6a114a",
+    "name": "Pratt & Whitney PT6A-114A",
+    "hp": 675,
+    "rpm": 1900,
+    "kind": "turboprop",
+    "sources": [
+      "PT6_TCDS"
+    ]
+  },
+  {
+    "id": "pt6a135",
+    "name": "Pratt & Whitney PT6A-135",
+    "hp": 750,
+    "rpm": 1900,
+    "kind": "turboprop",
+    "sources": [
+      "PT6_TCDS"
+    ]
+  },
+  {
+    "id": "aerovee-turbo",
+    "name": "AeroVee Turbo",
+    "hp": 100,
+    "rpm": 3400,
+    "kind": "turbo",
+    "sources": [
+      "AEROVEE_TURBO"
+    ],
+    "category": "Other",
+    "criticalAltitudeM": 3657.6000000000004,
+    "notes": "100-hp reference. The 12000-ft density threshold is an explicit class default pending a digitized manufacturer altitude map."
+  },
+  {
+    "id": "titan-x340",
+    "name": "Titan X340 · 180-hp reference",
+    "hp": 180,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "CONTINENTAL_TITAN"
+    ],
+    "notes": "Manufacturer family power reference; exact build/compression/accessory choice remains installation-specific."
+  },
+  {
+    "id": "titan-x370",
+    "name": "Titan X370 · 195-hp reference",
+    "hp": 195,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "CONTINENTAL_TITAN"
+    ]
+  },
+  {
+    "id": "rotax582",
+    "name": "Rotax 582 UL · 65-hp reference",
+    "hp": 65,
+    "rpm": 6500,
+    "kind": "na",
+    "sources": [
+      "KITFOX_HISTORY"
+    ],
+    "category": "Other",
+    "reductionRatio": 2.58,
+    "defaultBSFC": 0.7,
+    "defaultPowerFraction": 0.85,
+    "notes": "Legacy two-stroke reference, generic altitude/torque and fuel curves; gearbox ratio is editable."
+  },
+  {
+    "id": "cd170",
+    "name": "Continental CD-170",
+    "hp": 170,
+    "rpm": 2300,
+    "kind": "turbo",
+    "sources": [
+      "TECNAM_P2010",
+      "CONTINENTAL_DIESEL"
+    ],
+    "category": "Other",
+    "automaticFuelControl": true,
+    "fuelDensityKgM3": 800,
+    "defaultBSFC": 0.36,
+    "criticalAltitudeM": 4876.8,
+    "notes": "Jet-A compression-ignition installed reference; output-shaft RPM. Generic density plateau and BSFC schedule pending manufacturer operating-map digitization."
+  },
+  {
+    "id": "o540-j3c5d",
+    "name": "Lycoming O-540-J3C5D",
+    "hp": 235,
+    "rpm": 2400,
+    "kind": "na",
+    "sources": [
+      "CESSNA_182_ALL_TCDS"
+    ]
+  },
+  {
+    "id": "o540-j3a5d",
+    "name": "Lycoming O-540-J3A5D",
+    "hp": 235,
+    "rpm": 2400,
+    "kind": "na",
+    "sources": [
+      "PIPER_28_TCDS"
+    ]
+  },
+  {
+    "id": "o540-j1a5d",
+    "name": "Lycoming O-540-J1A5D",
+    "hp": 235,
+    "rpm": 2400,
+    "kind": "na",
+    "sources": [
+      "MAULE_TCDS"
+    ]
+  },
+  {
+    "id": "io540-w1a5",
+    "name": "Lycoming IO-540-W1A5",
+    "hp": 235,
+    "rpm": 2400,
+    "kind": "na",
+    "sources": [
+      "MAULE_TCDS"
+    ]
+  },
+  {
+    "id": "io470-f",
+    "name": "Continental IO-470-F",
+    "hp": 260,
+    "rpm": 2625,
+    "kind": "na",
+    "sources": [
+      "CESSNA_185_TCDS"
+    ]
+  },
+  {
+    "id": "io470-c",
+    "name": "Continental IO-470-C",
+    "hp": 250,
+    "rpm": 2600,
+    "kind": "na",
+    "sources": [
+      "BONANZA_TCDS"
+    ]
+  },
+  {
+    "id": "io520-f",
+    "name": "Continental IO-520-F",
+    "hp": 285,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "CESSNA_206_TCDS"
+    ]
+  },
+  {
+    "id": "io520-l",
+    "name": "Continental IO-520-L",
+    "hp": 285,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "CESSNA_210_TCDS"
+    ]
+  },
+  {
+    "id": "o320-a1a",
+    "name": "Lycoming O-320-A1A",
+    "hp": 150,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "LYCOMING_320"
+    ]
+  },
+  {
+    "id": "io550-g-244",
+    "name": "Continental IO-550-G · Eagle 244-hp rating",
+    "hp": 244,
+    "rpm": 2400,
+    "kind": "na",
+    "sources": [
+      "MOONEY_TCDS"
+    ]
+  },
+  {
+    "id": "io550-g-310",
+    "name": "Continental IO-550-G · Ovation 310-hp rating",
+    "hp": 310,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "MOONEY_TCDS"
+    ]
+  },
+  {
+    "id": "porsche-pfm3200",
+    "name": "Porsche PFM 3200 N03 · M20L reference",
+    "hp": 217,
+    "rpm": 5300,
+    "kind": "na",
+    "sources": [
+      "MOONEY_TCDS"
+    ],
+    "reductionRatio": 1.89,
+    "category": "Other",
+    "automaticFuelControl": true
+  },
+  {
+    "id": "tsio520-ub",
+    "name": "Continental TSIO-520-UB",
+    "hp": 300,
+    "rpm": 2700,
+    "kind": "turbo",
+    "sources": [
+      "BONANZA_TCDS"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "notes": " Critical-altitude 16000-ft threshold is an explicit class default pending a digitized suffix/installation map."
+  },
+  {
+    "id": "tio540-ak1a",
+    "name": "Lycoming TIO-540-AK1A",
+    "hp": 235,
+    "rpm": 2400,
+    "kind": "turbo",
+    "sources": [
+      "CESSNA_182_ALL_TCDS"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "notes": " Critical-altitude 16000-ft threshold is an explicit class default pending a digitized suffix/installation map."
+  },
+  {
+    "id": "tio540-aj1a",
+    "name": "Lycoming TIO-540-AJ1A",
+    "hp": 310,
+    "rpm": 2500,
+    "kind": "turbo",
+    "sources": [
+      "CESSNA_206_TCDS"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "notes": " Critical-altitude 16000-ft threshold is an explicit class default pending a digitized suffix/installation map."
+  },
+  {
+    "id": "io360-l2a-172r",
+    "name": "Lycoming IO-360-L2A · 172R 160-hp rating",
+    "hp": 160,
+    "rpm": 2400,
+    "kind": "na",
+    "sources": [
+      "CESSNA_172_TCDS"
+    ]
+  }
+]
