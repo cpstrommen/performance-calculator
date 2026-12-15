@@ -36,6 +36,8 @@ describe("power and altitude regressions", () => {
       c = {
         ...s,
         engineId: e.id,
+        objective: "selected" as const,
+        powerFraction: 0.65,
         ...propDefaults(
           propellers.find((p) => p.id === "sensenich-72-52")!,
           e,

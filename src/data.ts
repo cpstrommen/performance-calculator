@@ -146,7 +146,7 @@ export function defaultScenario(a: Aircraft): Scenario {
     fuelDensityKgM3: stock.fuelDensityKgM3,
     reserveSeconds: 45 * 60,
     powerFraction: stock.defaultPowerFraction ?? 0.65,
-    objective: "selected",
+    objective: "fast",
     mixture: a.family === "Mooney" ? "power" : "economy",
     bsfcLbHpHr:
       a.id === "m20e"
@@ -180,6 +180,7 @@ export function defaultScenario(a: Aircraft): Scenario {
     gearDragDelta: 0.02,
     bankDeg: 30,
     taxiFuelM3: 0.5 * U.gal,
+    destinationDeltaM: 0,
     descentRateMs: (500 * U.ft) / 60,
     descentFuelM3s: (3 * U.gal) / 3600,
   };
@@ -233,9 +234,14 @@ export function decodeScenario(value: unknown): SavedScenario {
     throw new Error("Scenario version does not match this dataset.");
   if (typeof candidate.name !== "string" || candidate.name.length > 120)
     throw new Error("Invalid scenario name.");
-  const s = candidate.scenario as Scenario;
+  let s = candidate.scenario as Scenario;
   if (!s || typeof s !== "object")
     throw new Error("Scenario inputs are missing.");
+  // Earlier version-2 exports assumed equal departure and destination elevations.
+  if (!Object.hasOwn(s, "destinationDeltaM")) {
+    s = { ...s, destinationDeltaM: 0 };
+    candidate = { ...candidate, scenario: s };
+  }
   const a = aircraft.find((x) => x.id === s.aircraftId);
   if (!a || !engines.some((x) => x.id === s.engineId))
     throw new Error("Unknown aircraft or engine.");

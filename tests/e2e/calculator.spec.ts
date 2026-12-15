@@ -91,7 +91,7 @@ test("searches the full catalog, exposes gap treatments, and reports held-out re
     .getByRole("button", { name: "Reference checks", exact: true })
     .click();
   await expect(
-    page.getByText("Independent reference checks", { exact: true }),
+    page.getByText("Independent Reference Checks", { exact: true }),
   ).toBeVisible();
   await expect(page.locator("tbody tr")).toHaveCount(8);
 });
@@ -103,7 +103,7 @@ test("integrates a mission and explains an infeasible short trip", async ({
   await expect(
     page.getByRole("img", { name: /Altitude.*Elapsed flight time/ }),
   ).toBeVisible();
-  await expect(page.getByText("Flight time", { exact: true })).toBeVisible();
+  await expect(page.getByText("Flight Time", { exact: true })).toBeVisible();
   await page.getByLabel("Trip distance", { exact: true }).fill("1");
   await expect(page.getByRole("status")).toContainText("too short");
 });
@@ -165,7 +165,7 @@ test("restores saved inputs and comparison snapshots", async ({ page }) => {
   await page.getByLabel("Cruise altitude", { exact: true }).fill("7000");
   await page.getByRole("button", { name: /Pin comparison/ }).click();
   await expect(
-    page.getByText("Pinned comparisons", { exact: true }),
+    page.getByText("Pinned Comparisons", { exact: true }),
   ).toBeVisible();
   await expect(page.locator(".autosave")).toHaveText("Saved on this device");
   await page.reload();
@@ -174,7 +174,7 @@ test("restores saved inputs and comparison snapshots", async ({ page }) => {
     "7000",
   );
   await expect(
-    page.getByText("Pinned comparisons", { exact: true }),
+    page.getByText("Pinned Comparisons", { exact: true }),
   ).toBeVisible();
 });
 
@@ -200,7 +200,7 @@ test("supplies turbine power and fuel defaults and supports optional operating o
   await expect(page.getByTestId("true-airspeed")).not.toContainText("—");
   await page
     .locator("summary")
-    .filter({ hasText: "Model parameters & overrides" })
+    .filter({ hasText: "Model Parameters & Overrides" })
     .click();
   await page
     .getByLabel("Entered shaft power (optional)", { exact: true })
@@ -367,10 +367,10 @@ test("places the selected TAS on the power curve and displays actual shaft horse
 }) => {
   await expect(
     page
-      .getByText("Shaft power", { exact: true })
+      .getByText("Shaft Power", { exact: true })
       .locator("..")
       .locator(".metric-value"),
-  ).toHaveText("130hp");
+  ).toHaveText("150hp");
   const gap = await page.locator(".plot-card svg").evaluate((svg) => {
     const curve = svg.querySelector(
       'path[stroke-width="2.5"]',
@@ -402,7 +402,7 @@ test("uses Imperial mph, miles, Fahrenheit and US gallons without changing SI in
     "8000",
   );
   await expect(page.getByTestId("true-airspeed")).toContainText("mph");
-  await expect(page.locator(".hero-stats")).toContainText("Still-air range");
+  await expect(page.locator(".hero-stats")).toContainText("Still-Air Range");
   await page.getByLabel("Surface temperature", { exact: true }).fill("68");
   await page.getByRole("button", { name: "Metric", exact: true }).click();
   await expect(
@@ -421,6 +421,7 @@ test("keeps requested power on a 20–100% axis when a fixed propeller limits de
   page,
 }) => {
   await scenarioPanel(page);
+  await page.getByLabel("Objective", { exact: true }).selectOption("selected");
   await page.getByLabel("Engine", { exact: true }).selectOption("io390-exp119");
   await page
     .getByLabel("Propeller", { exact: true })
@@ -488,9 +489,7 @@ test("joins the CG limits at maximum takeoff weight", async ({ page }) => {
   await scenarioPanel(page);
   await page.getByLabel("Reference aircraft").selectOption("m20c");
   await view(page, "Weight & Balance");
-  await expect(
-    page.getByText("Maximum takeoff weight", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".chart-legend")).toHaveCount(0);
   const gaps = await page
     .locator(".chart svg")
     .first()
@@ -538,7 +537,7 @@ test("keeps results and charts outside CG limits and shows the warning only on W
   await scenarioPanel(page);
   await page
     .locator("summary")
-    .filter({ hasText: "Empty weight, CG & occupants" })
+    .filter({ hasText: "Empty Weight, CG & Occupants" })
     .click();
   const original = await page.getByTestId("true-airspeed").innerText();
   await page.getByLabel("Aircraft empty CG", { exact: true }).fill("60");
@@ -554,7 +553,7 @@ test("keeps results and charts outside CG limits and shows the warning only on W
   ).toBeVisible();
   await view(page, "Climb & Trip");
   await expect(
-    page.getByText("Flight time", { exact: true }).locator(".."),
+    page.getByText("Flight Time", { exact: true }).locator(".."),
   ).not.toContainText("—");
   await expect(
     page.getByText(/Correct the loading|leaves the CG envelope|landing CG met/),
@@ -567,7 +566,7 @@ test("keeps results and charts outside CG limits and shows the warning only on W
     path: `/tmp/aerfec-cg-warning-${info.project.name}.png`,
     fullPage: true,
   });
-  await page.getByLabel("Aircraft empty CG", { exact: true }).fill("83.1");
+  await page.getByLabel("Aircraft empty CG", { exact: true }).fill("83.7");
   await expect(page.getByTestId("loading-status")).toHaveText(
     "Fuel-burn CG leaves limits",
   );

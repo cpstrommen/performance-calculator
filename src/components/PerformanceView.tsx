@@ -9,7 +9,7 @@ import {
   turn,
 } from "../core/performance";
 import { atmosphereAt } from "../core/atmosphere";
-import { mission } from "../core/mission";
+import type { planTrip } from "../core/mission";
 import { U } from "../core/units";
 import { benchmarks, climbBenchmarks, defaultScenario, sources } from "../data";
 import { uiText } from "../uiText";
@@ -47,6 +47,7 @@ export function SourceLinks({ ids }: { ids: string[] }) {
   );
 }
 export function PerformanceView({
+  onView,
   a,
   stock,
   engine,
@@ -54,6 +55,7 @@ export function PerformanceView({
   set,
   units,
 }: {
+  onView: (target: "envelope" | "icing") => void;
   a: Aircraft;
   stock: Engine;
   engine: Engine;
@@ -140,9 +142,22 @@ export function PerformanceView({
   return (
     <>
       <div className="section-heading">
-        <div>
-          <div className="eyebrow">Steady flight · clean configuration</div>
-          <h2>Performance</h2>
+        <h2>Cruise Performance</h2>
+        <div className="view-actions">
+          <button
+            className="button small"
+            disabled={!p}
+            onClick={() => onView("envelope")}
+          >
+            View in Envelope
+          </button>
+          <button
+            className="button small"
+            disabled={!p}
+            onClick={() => onView("icing")}
+          >
+            View in Icing
+          </button>
         </div>
       </div>
       {analysis.errors.length > 0 && (
@@ -152,7 +167,7 @@ export function PerformanceView({
       )}
       <div className="performance-hero">
         <div className="hero-speed">
-          <div className="eyebrow">True airspeed</div>
+          <div className="eyebrow">True Airspeed</div>
           <div className="big-number" data-testid="true-airspeed">
             {fmt(p?.speedMs ? p.speedMs / u.speed : null)}
             <span>{u.speedName === "kt" ? "KTAS" : u.speedName}</span>
@@ -169,18 +184,18 @@ export function PerformanceView({
         </div>
         <div className="hero-stats">
           <Metric
-            label="Fuel flow"
+            label="Fuel Flow"
             value={fmt(p ? p.fuelM3s / u.flow : null, 1)}
             unit={u.flowName}
           />
           <Metric
-            label="Still-air range"
+            label="Still-Air Range"
             value={fmt(p ? p.stillAirRangeM / u.distance : null)}
             unit={u.distanceName}
             detail={`After ${fmt(s.reserveSeconds / 60)} min reserve`}
           />
           <Metric
-            label="Shaft power"
+            label="Shaft Power"
             value={fmt(p ? p.powerW / u.power : null)}
             unit={u.powerName}
           />
@@ -202,12 +217,12 @@ export function PerformanceView({
           )}
           <Metric label="Prop RPM" value={fmt(p.propeller.rpm)} unit="rpm" />
           <Metric
-            label="Blade pitch"
+            label="Blade Pitch"
             value={fmt(p.propeller.pitchDeg, 1)}
             unit="deg"
           />
           <Metric
-            label="Prop efficiency"
+            label="Prop Efficiency"
             value={fmt(p.propeller.efficiency * 100, 1)}
             unit="%"
           />
@@ -227,8 +242,8 @@ export function PerformanceView({
           <div>
             <h3>
               {chartMode === "power"
-                ? "TAS vs power setting"
-                : "TAS vs altitude"}
+                ? "TAS vs Power Setting"
+                : "TAS vs Altitude"}
             </h3>
             <p>
               {chartMode === "power"
@@ -277,7 +292,7 @@ export function PerformanceView({
       <div className="three-cards">
         <div className="card small-result">
           <div className="icon-disc">↗</div>
-          <h3>Climb capability</h3>
+          <h3>Climb Capability</h3>
           <div className="result-number">
             {fmt(climb ? climb.rateMs / u.climb : null)}{" "}
             <small>{u.climbName}</small>
@@ -289,7 +304,7 @@ export function PerformanceView({
         </div>
         <div className="card small-result">
           <div className="icon-disc">↔</div>
-          <h3>Fuel after reserve</h3>
+          <h3>Fuel after Reserve</h3>
           <div className="result-number">
             {fmt(p ? p.cruiseFuelM3 / u.volume : null, 1)}{" "}
             <small>{u.volumeName}</small>
@@ -301,14 +316,11 @@ export function PerformanceView({
         </div>
         <div className="card small-result">
           <div className="icon-disc">◷</div>
-          <h3>Cruise endurance</h3>
+          <h3>Cruise Endurance</h3>
           <div className="result-number">
             {p ? time(p.enduranceSeconds) : "—"}
           </div>
-          <p>
-            Usable planning fuel after the selected reserve; steady cruise
-            conditions.
-          </p>
+          <p>Usable planning fuel with reserves</p>
         </div>
       </div>
       <div className="two-cards">
@@ -316,24 +328,23 @@ export function PerformanceView({
           <div className="card-heading">
             <div>
               <div className="eyebrow">Aerodynamics</div>
-              <h3>Glide & minimum power</h3>
+              <h3>Glide & Minimum Power</h3>
             </div>
           </div>
           <div className="inline-metrics">
             <Metric
-              label="Clean polar L/D max"
+              label="Clean Polar L/D Max"
               value={fmt(r?.glide.ratio, 1)}
               unit=": 1"
             />
             <Metric
-              label="Speed at L/D max"
+              label="Speed at L/D Max"
               value={fmt(r ? r.glide.speedMs / u.speed : null)}
               unit={u.speedName}
             />
           </div>
           <p className="muted">
-            Stopped/windmilling propeller drag is excluded. This curve does not
-            replace a published engine-out glide figure.
+            Stopped/windmilling propeller drag is excluded.
           </p>
           {a.id === "m20e" && (
             <p className="reference-note">
@@ -345,8 +356,7 @@ export function PerformanceView({
         <div className="card">
           <div className="card-heading">
             <div>
-              <div className="eyebrow">Coordinated level-turn geometry</div>
-              <h3>Turn performance</h3>
+              <h3>Turn Performance</h3>
             </div>
           </div>
           <NumberField
@@ -359,25 +369,21 @@ export function PerformanceView({
           />
           <div className="inline-metrics">
             <Metric
-              label="Load factor"
+              label="Load Factor"
               value={fmt(turning?.loadFactor, 2)}
               unit="g"
             />
             <Metric
-              label="Turn radius"
+              label="Turn Radius"
               value={fmt(turning ? turning.radiusM : null)}
               unit="m"
             />
             <Metric
-              label="Stall EAS at bank"
+              label="Stall EAS at Bank"
               value={fmt(bankStall ? bankStall / u.speed : null)}
               unit={u.speedName}
             />
           </div>
-          <p className="muted">
-            Geometry only; sustained-turn capability and structural/load-factor
-            approval are not established.
-          </p>
         </div>
       </div>
       {analysis.warnings.length > 0 && (
@@ -393,7 +399,7 @@ export function PerformanceView({
       {a.nominalSpeeds && (
         <div className="card reference-speeds">
           <div className="card-heading">
-            <h3>Reference speeds</h3>
+            <h3>Reference Speeds</h3>
           </div>
           <div className="inline-metrics">
             {Object.entries(a.nominalSpeeds).map(([id, v]) => (
@@ -416,7 +422,7 @@ export function PerformanceView({
       )}
       <details className="card method-details">
         <summary>
-          Methods, assumptions & source documents <span>+</span>
+          Methods, Assumptions & Source Documents <span>+</span>
         </summary>
         <p>
           {r?.model.method || "A supported model is needed."}. Normally
@@ -460,28 +466,19 @@ export function PerformanceView({
 }
 
 export function MissionView({
-  a,
-  stock,
-  engine,
   s,
   set,
   units,
+  result,
+  onView,
 }: {
-  a: Aircraft;
-  stock: Engine;
-  engine: Engine;
   s: Scenario;
   set: (v: Partial<Scenario>) => void;
   units: Units;
+  result: ReturnType<typeof planTrip>;
+  onView: () => void;
 }) {
   const u = displayUnits(units);
-  const result = useMemo(() => {
-    try {
-      return mission(a, stock, engine, s);
-    } catch (e) {
-      return { points: [], summary: null, error: (e as Error).message };
-    }
-  }, [a, stock, engine, s]);
   const x = result.summary;
   return (
     <>
@@ -489,6 +486,9 @@ export function MissionView({
         <div>
           <h2>Climb and Trip</h2>
         </div>
+        <button className="button small" disabled={!x} onClick={onView}>
+          View in Envelope
+        </button>
       </div>
       <div className="card">
         <div className="form-grid four">
@@ -522,12 +522,13 @@ export function MissionView({
             onChange={(n) => set({ taxiFuelM3: n * u.volume })}
             unit={u.volumeName}
           />
+          <NumberField
+            label="Dest Elev − Dep Elev"
+            value={s.destinationDeltaM / u.altitude}
+            onChange={(n) => set({ destinationDeltaM: n * u.altitude })}
+            unit={u.altitudeName}
+          />
         </div>
-        <p className="muted">
-          Same departure and arrival elevation. Climb uses available full power
-          and a provisional BSFC of at least 0.58 lb/(hp·h). Enter descent fuel
-          flow and taxi allowance for the intended installation.
-        </p>
       </div>
       {result.error && (
         <div className="notice" role="status">
@@ -537,8 +538,7 @@ export function MissionView({
       <div className="card">
         <div className="card-heading">
           <div>
-            <h3>Flight profile</h3>
-            <p>Fuel, weight and CG update through the mission.</p>
+            <h3>Flight Profile</h3>
           </div>
           {x && (
             <span
@@ -566,18 +566,18 @@ export function MissionView({
       </div>
       <div className="three-cards">
         <div className="card">
-          <Metric label="Flight time" value={x ? time(x.timeSeconds) : "—"} />
+          <Metric label="Flight Time" value={x ? time(x.timeSeconds) : "—"} />
         </div>
         <div className="card">
           <Metric
-            label="Trip fuel incl. taxi"
+            label="Trip Fuel incl. Taxi"
             value={fmt(x ? x.fuelBurnM3 / u.volume : null, 1)}
             unit={u.volumeName}
           />
         </div>
         <div className="card">
           <Metric
-            label="Fuel on arrival"
+            label="Fuel on Arrival"
             value={fmt(x ? x.remainingM3 / u.volume : null, 1)}
             unit={u.volumeName}
             detail={
@@ -591,7 +591,7 @@ export function MissionView({
       {result.points.length > 0 && (
         <div className="card table-card">
           <div className="card-heading">
-            <h3>Profile checkpoints</h3>
+            <h3>Profile Checkpoints</h3>
           </div>
           <div className="table-scroll">
             <table>
@@ -640,9 +640,10 @@ export function BenchmarkTable({
   const results = benchmarks.map((b) => {
     const a = allAircraft.find((x) => x.id === b.aircraftId)!,
       e = allEngines.find((x) => x.id === a.engineId)!;
-    const s = {
+    const s: Scenario = {
       ...defaultScenario(a),
       altitudeM: b.altitudeM,
+      objective: "selected",
       powerFraction: b.powerFraction,
     };
     const fit = analyze(a, e, e, s);
@@ -663,7 +664,7 @@ export function BenchmarkTable({
     <div className="card table-card">
       <div className="card-heading">
         <div>
-          <h3>Independent reference checks</h3>
+          <h3>Independent Reference Checks</h3>
           <p>
             Points excluded from the selected cruise fit. These samples do not
             establish accuracy across the flight envelope.
@@ -740,7 +741,7 @@ export function ClimbBenchmarkTable({
     <div className="card table-card">
       <div className="card-heading">
         <div>
-          <h3>Climb reference checks</h3>
+          <h3>Climb Reference Checks</h3>
           <p>
             Higher-altitude points held out from the sea-level effective-power
             fit.

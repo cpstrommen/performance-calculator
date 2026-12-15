@@ -13,6 +13,8 @@ export function Chart({
   yLabel,
   height = 270,
   marker,
+  dots = [],
+  showLegend = true,
   xDomain,
   yDomain,
 }: {
@@ -20,6 +22,8 @@ export function Chart({
   xLabel: string;
   yLabel: string;
   height?: number;
+  dots?: { x: number; y: number; label: string; color: string }[];
+  showLegend?: boolean;
   marker?: { x: number; y: number; label: string };
   xDomain?: [number, number];
   yDomain?: [number, number];
@@ -178,6 +182,22 @@ export function Chart({
             </g>
           )}
         </g>
+        {dots.map((d) => (
+          <circle
+            key={d.label}
+            aria-label={d.label}
+            cx={px(d.x)}
+            cy={py(d.y)}
+            r={6}
+            fill={d.color}
+            stroke="var(--panel)"
+            strokeWidth={1.5}
+          >
+            <title>
+              {d.label} · {format(d.x)}, {format(d.y)}
+            </title>
+          </circle>
+        ))}
         {marker && (
           <text
             x={Math.min(W - 110, Math.max(left + 6, px(marker.x) + 9))}
@@ -189,19 +209,21 @@ export function Chart({
         )}
       </svg>
       <div className="chart-x-name">{xLabel}</div>
-      <div className="chart-legend">
-        {series.map((s) => (
-          <span key={s.name}>
-            <i style={{ background: s.color }} />
-            {s.name}
+      {showLegend && (
+        <div className="chart-legend">
+          {series.map((s) => (
+            <span key={s.name}>
+              <i style={{ background: s.color }} />
+              {s.name}
+            </span>
+          ))}
+          <span className="chart-tooltip">
+            {hover
+              ? `${hover.name}: ${format(hover.x)}, ${format(hover.y)}`
+              : "Hover over a curve to inspect"}
           </span>
-        ))}
-        <span className="chart-tooltip">
-          {hover
-            ? `${hover.name}: ${format(hover.x)}, ${format(hover.y)}`
-            : "Hover over a curve to inspect"}
-        </span>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

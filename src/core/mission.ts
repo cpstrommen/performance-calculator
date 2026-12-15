@@ -15,6 +15,7 @@ import { U } from "./units";
 
 export interface ProfilePoint {
   altitudeM: number;
+  tasMs: number;
   timeSeconds: number;
   distanceM: number;
   fuelBurnM3: number;
@@ -28,6 +29,16 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
     burn = s.taxiFuelM3;
   const errors = validateScenario(a, s);
   if (errors.length) return { points, error: errors[0], summary: null };
+  const destinationM = s.atmosphere.fieldElevationM + s.destinationDeltaM;
+  if (destinationM > s.altitudeM || destinationM < -2000)
+    return {
+      points,
+      error:
+        "Destination elevation must be within the atmosphere model and at or below cruise altitude.",
+      summary: null,
+    };
+  // Check the entire temperature profile before accepting a lower destination.
+  atmosphereAt(s.atmosphere, destinationM);
   const initial = loading(a, s);
   if (e.kind === "jet")
     return {
@@ -49,16 +60,23 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       summary: null,
     };
   const model = aeroModel(a, stock, s);
-  const addPoint = (altitudeM: number, phase: string) =>
+  const addPoint = (altitudeM: number, phase: string, tasMs: number) =>
     points.push({
       altitudeM,
+      tasMs,
       timeSeconds: time,
       distanceM: distance,
       fuelBurnM3: burn,
       massKg: initial.massKg - burn * s.fuelDensityKgM3,
       phase,
     });
-  addPoint(s.atmosphere.fieldElevationM, "Departure");
+  const climbTas = (h: number) =>
+    s.climbSpeedEASMs / Math.sqrt(atmosphereAt(s.atmosphere, h).densityRatio);
+  addPoint(
+    s.atmosphere.fieldElevationM,
+    "Departure",
+    climbTas(s.atmosphere.fieldElevationM),
+  );
   for (let h = s.atmosphere.fieldElevationM; h < s.altitudeM; h += 500 * U.ft) {
     const dh = Math.min(500 * U.ft, s.altitudeM - h);
     const at = atmosphereAt(s.atmosphere, h + dh / 2),
@@ -106,7 +124,7 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
         error: "Loaded fuel is exhausted before the end of the climb.",
         summary: null,
       };
-    addPoint(h + dh, "Climb");
+    addPoint(h + dh, "Climb", climbTas(h + dh));
   }
   const at = atmosphereAt(s.atmosphere, s.altitudeM);
   const cruise = solveCruise(
@@ -136,9 +154,8 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       error: "Wind prevents forward progress in cruise.",
       summary: null,
     };
-  // Initial mission returns to departure elevation, using the entered descent rate and fuel flow.
-  const descentSeconds =
-    (s.altitudeM - s.atmosphere.fieldElevationM) / s.descentRateMs;
+  // Descent holds the initial cruise TAS used to budget its ground distance.
+  const descentSeconds = (s.altitudeM - destinationM) / s.descentRateMs;
   const descentDistance = groundSpeed * descentSeconds;
   const cruiseDistance = s.missionDistanceM - distance - descentDistance;
   if (cruiseDistance < 0)
@@ -151,6 +168,7 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
   const cruiseSeconds = cruiseDistance / groundSpeed;
   // Re-solve with changing weight rather than keeping a fixed starting cruise speed for the whole trip.
   const steps = Math.max(1, Math.ceil(cruiseSeconds / 120));
+  addPoint(s.altitudeM, "Cruise", cruise.speedMs);
   let covered = 0;
   for (let i = 0; i < steps; i++) {
     const current = solveCruise(
@@ -191,18 +209,31 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
         error: "Loaded fuel is insufficient for this mission.",
         summary: null,
       };
-    addPoint(s.altitudeM, "Cruise");
+    addPoint(s.altitudeM, "Cruise", current.speedMs);
   }
-  time += descentSeconds;
-  distance += descentDistance;
-  burn += s.descentFuelM3s * descentSeconds;
-  if (burn >= s.fuelM3)
-    return {
-      points,
-      error: "Loaded fuel is insufficient for the descent.",
-      summary: null,
-    };
-  addPoint(s.atmosphere.fieldElevationM, "Arrival");
+  const descentSteps = Math.max(
+    1,
+    Math.ceil((s.altitudeM - destinationM) / (500 * U.ft)),
+  );
+  for (let i = 1; i <= descentSteps; i++) {
+    time += descentSeconds / descentSteps;
+    distance += descentDistance / descentSteps;
+    burn += (s.descentFuelM3s * descentSeconds) / descentSteps;
+    if (burn >= s.fuelM3)
+      return {
+        points,
+        error: "Loaded fuel is insufficient for the descent.",
+        summary: null,
+      };
+    const last = i === descentSteps;
+    addPoint(
+      last
+        ? destinationM
+        : s.altitudeM - ((s.altitudeM - destinationM) * i) / descentSteps,
+      last ? "Arrival" : "Descent",
+      cruise.speedMs,
+    );
+  }
   const reserveM3 = cruise.fuelM3s * s.reserveSeconds;
   const landing = loading(a, s, s.fuelM3 - burn);
   return {
@@ -218,4 +249,17 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       distanceM: distance,
     },
   };
+}
+
+export function planTrip(
+  a: Aircraft,
+  stock: Engine,
+  engine: Engine,
+  s: Scenario,
+) {
+  try {
+    return mission(a, stock, engine, s);
+  } catch (e) {
+    return { points: [], summary: null, error: (e as Error).message };
+  }
 }

@@ -1293,7 +1293,7 @@ input[type="checkbox"] {
   padding: 30px;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1400px) {
   .app-shell {
     position: relative;
   }
@@ -1351,7 +1351,7 @@ input[type="checkbox"] {
   color: var(--text-subtle);
   max-width: 340px;
 }
-@media (min-width: 1000px) {
+@media (min-width: 1400px) {
   .page-intro {
     top: calc(var(--header-height) + 6px);
   }
@@ -1449,4 +1449,419 @@ input[type="checkbox"] {
     display: block;
     margin: 3px 0;
   }
+}
+
+:root {
+  --climb-line: #87c5b2;
+  --arrival-line: #e6b97d;
+  --cruise-point: #c4aff0;
+  --icing-continuous: #86bce9;
+  --icing-intermittent: #bd9de3;
+  --icing-drizzle: #e8bf73;
+  --icing-rain: #e99393;
+  --icing-crystal: #74cbd3;
+}
+:root[data-theme="light"] {
+  --climb-line: #24765b;
+  --arrival-line: #986018;
+  --cruise-point: #7950a6;
+  --icing-continuous: #2c75ac;
+  --icing-intermittent: #8751af;
+  --icing-drizzle: #b17b16;
+  --icing-rain: #bc4c4c;
+  --icing-crystal: #16838c;
+}
+.main-tabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.main-tabs button {
+  flex-shrink: 0;
+}
+.flight-tools,
+.airdata-calculator {
+  padding-bottom: 12px;
+}
+.envelope-selectors,
+.icing-inputs,
+.airdata-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px 16px;
+}
+.envelope-selectors .field {
+  margin: 0;
+}
+.envelope-summary,
+.envelope-controls,
+.icing-layer-controls,
+.envelope-legend,
+.airdata-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  font-size: 0.846154rem;
+  color: var(--muted);
+  padding: 12px 0 0;
+}
+.envelope-summary strong,
+.airdata-secondary strong {
+  color: var(--text);
+  font-weight: 450;
+  margin-left: 5px;
+}
+.icing-layer-controls {
+  gap: 10px 18px;
+}
+.icing-layer-controls i {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.envelope-plot-card {
+  padding: 12px 14px 3px;
+}
+.envelope-chart {
+  width: 100%;
+  min-width: 0;
+}
+.envelope-chart > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.envelope-chart text {
+  font-family: Geologica, sans-serif;
+  font-size: 0.769231rem;
+  fill: var(--muted);
+  pointer-events: none;
+}
+.envelope-chart .envelope-axis-title {
+  fill: var(--text-secondary);
+}
+.envelope-chart .cruise-point-label {
+  fill: var(--cruise-point);
+}
+.envelope-chart .envelope-marker-label {
+  fill: var(--chart-marker);
+  font-weight: 500;
+}
+.envelope-chart .cruise-point {
+  cursor: pointer;
+}
+.envelope-chart > svg:focus-visible,
+.envelope-chart .cruise-point:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.profile-key::before,
+.cruise-key::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  margin: 0 7px 3px 0;
+}
+.climb-key::before {
+  background: var(--climb-line);
+}
+.arrival-key::before {
+  background: var(--arrival-line);
+}
+.cruise-key::before {
+  background: var(--cruise-point);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-bottom: 0;
+}
+.cruise-settings {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+}
+.cruise-settings button {
+  min-width: 0;
+  text-align: left;
+  line-height: 1.5;
+}
+.cruise-settings small {
+  display: block;
+  font-size: 0.692308rem;
+  margin-top: 4px;
+}
+.inspection-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0 16px;
+  align-items: end;
+}
+.point-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  padding: 8px 0 12px;
+}
+.inspection-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.inspection-metrics .metric-value {
+  font-size: 1.230769rem;
+}
+.inspection-metrics .metric-value > span {
+  font-size: 0.692308rem;
+}
+.icing-results table {
+  min-width: 900px;
+}
+.icing-results th:first-child {
+  width: 30%;
+}
+.icing-results th:last-child {
+  width: 25%;
+}
+.envelope-model > summary,
+.explorer-sources > summary {
+  font-size: 0.846154rem;
+}
+.envelope-model p,
+.explorer-sources li {
+  font-size: 0.846154rem;
+  color: var(--muted);
+}
+.explorer-sources li {
+  margin: 8px 0;
+}
+.explorer-sources li small {
+  display: block;
+  font-size: 0.769231rem;
+}
+.airdata-calculator {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.calculator-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+}
+.calculator-controls .field {
+  max-width: 220px;
+  margin: 0;
+}
+.airdata-field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  margin-bottom: 4px;
+  font-size: 0.846154rem;
+}
+.airdata-field-kind {
+  margin-left: auto;
+  font-size: 0.692308rem;
+  color: var(--muted);
+}
+.known-value .input-unit {
+  border-color: var(--focus);
+}
+.calculated-value .input-unit input {
+  color: var(--muted);
+}
+.airdata-status {
+  font-size: 0.846154rem;
+  margin: 12px 0;
+}
+.airdata-status.solved {
+  color: var(--positive);
+}
+.calculator-handoff {
+  margin-top: 18px;
+}
+.calculator-handoff > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 999px) {
+  .envelope-selectors,
+  .icing-inputs,
+  .airdata-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cruise-settings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .main-tabs {
+    justify-content: flex-start;
+  }
+  .envelope-controls,
+  .icing-layer-controls,
+  .envelope-summary {
+    gap: 10px 15px;
+  }
+  .envelope-plot-card {
+    padding: 10px 3px 0;
+  }
+  .inspection-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .point-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    padding-bottom: 0;
+  }
+  .inspection-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .cruise-settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .envelope-legend {
+    gap: 10px 16px;
+  }
+}
+@media (max-width: 480px) {
+  .envelope-selectors {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .icing-inputs,
+  .airdata-grid {
+    gap: 0 12px;
+  }
+  .inspection-metrics .metric-value > span {
+    display: block;
+    margin: 3px 0 0;
+  }
+  .airdata-field-label {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .airdata-field-kind {
+    font-size: 0.615385rem;
+  }
+  .calculator-handoff > div > button {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .envelope-selectors {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.aircraft-find {
+  position: relative;
+}
+.aircraft-matches {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(420px, 100vw - 56px);
+  z-index: 5;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  background: var(--background);
+}
+.aircraft-matches button,
+.aircraft-matches p {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  color: var(--text);
+  font-size: 0.846154rem;
+  background: var(--background);
+  border: 0;
+}
+.aircraft-matches button:hover,
+.aircraft-matches button:focus {
+  background: var(--note-background);
+}
+
+@media (max-width: 480px) {
+  .airdata-grid .field-massFlux {
+    grid-column: 1/-1;
+  }
+  .airdata-grid .field-densityAltitude {
+    grid-column: 1/-1;
+  }
+}
+
+.view-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.section-heading:has(.view-actions) {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+:root {
+  --icing-glaze: #ff9644;
+  --icing-rime: #75b4ff;
+  --icing-jet: #ffd749;
+  --icing-prop: #eb82c5;
+  --icing-amc: #aa8bff;
+  --icing-mixed: #ff967a;
+  --icing-heavy: #83d798;
+  --icing-b-rain: #61a7ed;
+  --icing-b-hail: #ec8fe1;
+}
+:root[data-theme="light"] {
+  --icing-glaze: #cf5200;
+  --icing-rime: #1252b5;
+  --icing-jet: #a68000;
+  --icing-prop: #b4226e;
+  --icing-amc: #6834ba;
+  --icing-mixed: #cc452f;
+  --icing-heavy: #268146;
+  --icing-b-rain: #1371bc;
+  --icing-b-hail: #a22d95;
+}
+.test-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.test-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.test-legend i {
+  width: 18px;
+  height: 4px;
+}
+.test-results table {
+  min-width: 880px;
+}
+.test-results > p {
+  padding: 4px 14px;
+  font-size: 0.82rem;
+}
+
+.flight-tools .section-heading {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.flight-tools .speed-axis {
+  flex-shrink: 0;
 }

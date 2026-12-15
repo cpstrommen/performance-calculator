@@ -45,6 +45,7 @@ describe("RAJAY IO-360-A1A continuous reference", () => {
     const p = analyze(a, stock, e, {
       ...s,
       mixture: "rich",
+      objective: "selected",
       powerFraction: 1,
       propRPM: 2700,
     }).result!.point!;

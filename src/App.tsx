@@ -29,6 +29,9 @@ import {
 } from "./components/PerformanceView";
 import { WeightView } from "./components/WeightView";
 import { DataLibrary } from "./components/DataLibrary";
+import { planTrip } from "./core/mission";
+import type { FlightToolsHandle } from "./tools/FlightTools";
+import { FlightTools } from "./tools/FlightTools";
 
 const STORAGE = "aerfec.scenario.v2",
   PINNED = "aerfec.comparisons.v2";
@@ -36,6 +39,9 @@ const tabs = [
   ["performance", "Performance"],
   ["mission", "Climb & Trip"],
   ["loading", "Weight & Balance"],
+  ["envelope", "Envelope"],
+  ["icing", "Icing"],
+  ["calculator", "Calculator"],
   ["data", "Data Library"],
 ] as const;
 type Tab = (typeof tabs)[number][0];
@@ -92,6 +98,8 @@ export default function App() {
         return "aviation";
       }
     });
+  const isToolTab = ["envelope", "icing", "calculator"].includes(tab);
+  const scenarioTab = ["performance", "mission", "loading"].includes(tab);
   const [themePreference, setThemePreference] = useState<
     "light" | "dark" | null
   >(() => {
@@ -140,6 +148,7 @@ export default function App() {
   const [pins, setPins] = useState<SavedScenario[]>(initialPins),
     [engineSearch, setEngineSearch] = useState(""),
     [aircraftSearch, setAircraftSearch] = useState("");
+  const toolsRef = useRef<FlightToolsHandle>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [scenarioOpen, setScenarioOpen] = useState(
     () => window.matchMedia("(min-width: 1000px)").matches,
@@ -152,6 +161,11 @@ export default function App() {
       () => analyze(a, stock, engine, s),
       [a, stock, engine, s],
     );
+  const needsTrip = tab === "mission" || tab === "loading";
+  const trip = useMemo(
+    () => (needsTrip ? planTrip(a, stock, engine, s) : null),
+    [needsTrip, a, stock, engine, s],
+  );
   const set = (patch: Partial<Scenario>) =>
     setScenario((current) => ({ ...current, ...patch }));
   const weather = (patch: Partial<Scenario["atmosphere"]>) =>
@@ -254,7 +268,7 @@ export default function App() {
       e.id === s.engineId,
   );
   return (
-    <div className="app-shell">
+    <div className={"app-shell" + (isToolTab ? " tools-open" : "")}>
       <a className="skip-link" href="#workspace">
         Skip to calculator
       </a>
@@ -276,19 +290,23 @@ export default function App() {
           </span>
         </a>
         <div className="header-actions">
-          <button
-            className="button ghost"
-            onClick={() => fileInput.current?.click()}
-          >
-            Import
-          </button>
-          <button
-            className="button secondary"
-            onClick={exportScenario}
-            disabled={analysis.errors.length > 0}
-          >
-            Export scenario <span aria-hidden="true">↗</span>
-          </button>
+          {!isToolTab && (
+            <>
+              <button
+                className="button ghost"
+                onClick={() => fileInput.current?.click()}
+              >
+                Import
+              </button>
+              <button
+                className="button secondary"
+                onClick={exportScenario}
+                disabled={analysis.errors.length > 0}
+              >
+                Export scenario <span aria-hidden="true">↗</span>
+              </button>
+            </>
+          )}
           <div className="header-icons">
             <button
               type="button"
@@ -376,7 +394,7 @@ export default function App() {
           </button>
         ))}
       </nav>
-      {message && (
+      {message && !isToolTab && (
         <div className="message-bar" role="status">
           <span>{message}</span>
           <button aria-label="Dismiss message" onClick={() => setMessage("")}>
@@ -385,10 +403,10 @@ export default function App() {
         </div>
       )}
       <div
-        className={"workspace " + (tab === "data" ? "library-workspace" : "")}
+        className={"workspace " + (!scenarioTab ? "library-workspace" : "")}
         id="workspace"
       >
-        {tab !== "data" && (
+        {scenarioTab && (
           <aside className="sidebar">
             <details
               className="scenario-shell"
@@ -401,7 +419,7 @@ export default function App() {
               </summary>
               <div className="scenario-panel">
                 <div className="scenario-title">
-                  <span className="eyebrow">Your scenario</span>
+                  <span className="eyebrow">Your Scenario</span>
                   <span className="autosave">
                     <i />
                     {saveStatus}
@@ -417,7 +435,7 @@ export default function App() {
                 <section className="input-section">
                   <div className="input-section-heading">
                     <span>01</span>
-                    <h3>Aircraft & powerplant</h3>
+                    <h3>Aircraft & Powerplant</h3>
                   </div>
                   <Field label="Reference aircraft">
                     <input
@@ -452,7 +470,6 @@ export default function App() {
                         </optgroup>
                       ))}
                     </select>
-                    <small>{a.description}</small>
                   </Field>
                   <Field label="Engine">
                     <input
@@ -522,10 +539,6 @@ export default function App() {
                             </option>
                           ))}
                         </select>
-                        <small>
-                          Level-flight solutions · engine defaults and
-                          documented pairings first
-                        </small>
                       </Field>
                       <Field label="Propeller control">
                         <select
@@ -574,7 +587,7 @@ export default function App() {
                         )}
                       </div>
                       <details className="input-details">
-                        <summary>Pitch stops & drive</summary>
+                        <summary>Pitch Stops & Drive</summary>
                         {s.propControl === "constant-speed" && (
                           <div className="form-grid two">
                             <NumberField
@@ -677,7 +690,7 @@ export default function App() {
                     />
                   </div>
                   <details className="input-details">
-                    <summary>Elevation, humidity & wind</summary>
+                    <summary>Elevation, Humidity & Wind</summary>
                     <NumberField
                       label="Departure elevation"
                       value={s.atmosphere.fieldElevationM / u.altitude}
@@ -763,7 +776,7 @@ export default function App() {
                 <section className="input-section">
                   <div className="input-section-heading">
                     <span>03</span>
-                    <h3>Operating point</h3>
+                    <h3>Operating Point</h3>
                   </div>
                   <Field label="Objective">
                     <select
@@ -783,7 +796,12 @@ export default function App() {
                   </Field>
                   <NumberField
                     label="Requested power"
-                    value={s.powerFraction * 100}
+                    value={
+                      (s.objective === "selected"
+                        ? s.powerFraction
+                        : (analysis.result?.point?.requestedFraction ?? NaN)) *
+                      100
+                    }
                     onChange={(n) => set({ powerFraction: n / 100 })}
                     unit="% rated"
                     min={20}
@@ -838,8 +856,7 @@ export default function App() {
                 <section className="input-section">
                   <div className="input-section-heading">
                     <span>04</span>
-                    <h3>Loading & fuel</h3>
-                    <span className="badge neutral tiny">Example</span>
+                    <h3>Loading & Fuel</h3>
                   </div>
                   <div className="form-grid two">
                     <NumberField
@@ -861,7 +878,7 @@ export default function App() {
                     {a.fuelBasis === "usable" ? "usable" : "capacity"}.
                   </small>
                   <details className="input-details">
-                    <summary>Empty weight, CG & occupants</summary>
+                    <summary>Empty Weight, CG & Occupants</summary>
                     <NumberField
                       label="Aircraft empty weight"
                       value={s.emptyMassKg / u.mass}
@@ -905,7 +922,7 @@ export default function App() {
                 </section>
                 <details className="input-section assumptions">
                   <summary>
-                    Model parameters & overrides <span>+</span>
+                    Model Parameters & Overrides <span>+</span>
                   </summary>
 
                   {engine.kind !== "jet" && (
@@ -1018,43 +1035,56 @@ export default function App() {
           </aside>
         )}
         <main className="workspace-content">
-          <div className="workspace-toolbar">
-            <div>
-              <span className="mini-aircraft">↗</span>
-              <strong>
-                {tab === "data" ? "Source & model register" : a.name}
-              </strong>
-              {tab !== "data" && (
-                <span className="toolbar-description">
-                  {engine.ratedPowerW
-                    ? fmt(
-                        (engine.ratedPowerW * (a.engineCount ?? 1)) / u.power,
-                      ) +
-                      " " +
-                      u.powerName
-                    : "Turbojet"}{" "}
-                  ·{" "}
-                  {fmt(
-                    analysis.result
-                      ? analysis.result.load.massKg / u.mass
-                      : null,
-                  )}{" "}
-                  {u.massName}
-                </span>
+          {!isToolTab && (
+            <div className="workspace-toolbar">
+              <div>
+                <span className="mini-aircraft">↗</span>
+                <strong>
+                  {tab === "data" ? "Source & Model Register" : a.name}
+                </strong>
+                {scenarioTab && (
+                  <span className="toolbar-description">
+                    {engine.ratedPowerW
+                      ? fmt(
+                          (engine.ratedPowerW * (a.engineCount ?? 1)) / u.power,
+                        ) +
+                        " " +
+                        u.powerName
+                      : "Turbojet"}{" "}
+                    ·{" "}
+                    {fmt(
+                      analysis.result
+                        ? analysis.result.load.massKg / u.mass
+                        : null,
+                    )}{" "}
+                    {u.massName}
+                  </span>
+                )}
+              </div>
+              {scenarioTab && (
+                <button
+                  className="button ghost small"
+                  disabled={!analysis.result?.point || pins.length >= 3}
+                  onClick={() => setPins([...pins, saveEnvelope(s, name)])}
+                >
+                  + Pin comparison {pins.length > 0 && `(${pins.length}/3)`}
+                </button>
               )}
             </div>
-            {tab !== "data" && (
-              <button
-                className="button ghost small"
-                disabled={!analysis.result?.point || pins.length >= 3}
-                onClick={() => setPins([...pins, saveEnvelope(s, name)])}
-              >
-                + Pin comparison {pins.length > 0 && `(${pins.length}/3)`}
-              </button>
-            )}
-          </div>
+          )}
           {tab === "performance" && (
             <PerformanceView
+              onView={(target) => {
+                const r = analysis.result;
+                if (r?.point)
+                  toolsRef.current?.view(
+                    s,
+                    target,
+                    r.load.massKg,
+                    r.at,
+                    r.point.speedMs,
+                  );
+              }}
               a={a}
               stock={stock}
               engine={engine}
@@ -1063,25 +1093,49 @@ export default function App() {
               units={units}
             />
           )}
-          {tab === "mission" && (
+          {tab === "mission" && trip && (
             <MissionView
-              a={a}
-              stock={stock}
-              engine={engine}
+              result={trip}
+              onView={() => {
+                const cruise = trip.points.find((p) => p.phase === "Cruise");
+                const at = analysis.result?.at;
+                if (cruise && at)
+                  toolsRef.current?.view(
+                    s,
+                    "envelope",
+                    cruise.massKg,
+                    at,
+                    cruise.tasMs,
+                    trip.points,
+                  );
+              }}
               s={s}
               set={set}
               units={units}
             />
           )}
           {tab === "loading" && (
-            <WeightView key={a.id} a={a} s={s} set={set} units={units} />
+            <WeightView
+              landingFuel={trip?.summary?.remainingM3}
+              key={a.id}
+              a={a}
+              s={s}
+              set={set}
+              units={units}
+            />
           )}
           {tab === "data" && <DataLibrary />}
-          {tab !== "data" && pins.length > 0 && (
+          <FlightTools
+            ref={toolsRef}
+            units={units}
+            tab={tab}
+            onNavigate={navigate}
+          />
+          {scenarioTab && pins.length > 0 && (
             <div className="card table-card comparison-card">
               <div className="card-heading">
                 <div>
-                  <h3>Pinned comparisons</h3>
+                  <h3>Pinned Comparisons</h3>
                   <p>Each snapshot retains its own conditions and loading.</p>
                 </div>
                 <button className="text-button" onClick={() => setPins([])}>

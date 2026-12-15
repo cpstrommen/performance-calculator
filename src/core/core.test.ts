@@ -174,6 +174,7 @@ describe("scoped flight models", () => {
         at = atmosphereAt(s.atmosphere, ref.altitudeM);
       const point = solveCruise(a, engine, m, ref.massKg, at, {
         ...s,
+        objective: "selected",
         powerFraction: ref.powerFraction,
       });
       expect(point).not.toBeNull();
@@ -195,6 +196,7 @@ describe("scoped flight models", () => {
         at = atmosphereAt(s.atmosphere, b.altitudeM);
       const p = solveCruise(a, e, m, b.massKg, at, {
         ...s,
+        objective: "selected",
         powerFraction: b.powerFraction,
       });
       expect(p).not.toBeNull();
@@ -377,4 +379,31 @@ describe("compressible airspeed and independent climb checks", () => {
       )!;
       expect(Math.abs(p.rateMs / b.rateMs - 1)).toBeLessThan(0.25);
     });
+});
+
+it("changes descent time, distance and landing fuel for a signed destination elevation change", () => {
+  const a = aircraft[0],
+    e = engines.find((e) => e.id === a.engineId)!;
+  const base = defaultScenario(a);
+  for (const delta of [-500, 0, 2500]) {
+    const s = { ...base, destinationDeltaM: delta * U.ft };
+    const trip = mission(a, e, e, s);
+    const arrival = trip.points.at(-1)!;
+    expect(arrival.altitudeM).toBeCloseTo(
+      s.atmosphere.fieldElevationM + s.destinationDeltaM,
+      8,
+    );
+    const cruise = trip.points.filter((p) => p.phase === "Cruise").at(-1)!;
+    const dt = (s.altitudeM - arrival.altitudeM) / s.descentRateMs;
+    expect(arrival.timeSeconds - cruise.timeSeconds).toBeCloseTo(dt, 7);
+    expect(arrival.fuelBurnM3 - cruise.fuelBurnM3).toBeCloseTo(
+      dt * s.descentFuelM3s,
+      10,
+    );
+    expect(arrival.distanceM).toBeCloseTo(s.missionDistanceM, 5);
+    expect(trip.summary!.landing.massKg).toBeCloseTo(arrival.massKg, 8);
+  }
+  const saved = saveEnvelope(base);
+  Reflect.deleteProperty(saved.scenario, "destinationDeltaM");
+  expect(decodeScenario(saved).scenario.destinationDeltaM).toBe(0);
 });

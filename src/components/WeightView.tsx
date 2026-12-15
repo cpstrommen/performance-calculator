@@ -7,11 +7,13 @@ import { Metric, NumberField } from "./Fields";
 import { displayUnits, fmt, SourceLinks } from "./PerformanceView";
 
 export function WeightView({
+  landingFuel,
   a,
   s,
   set,
   units,
 }: {
+  landingFuel?: number;
   a: Aircraft;
   s: Scenario;
   set: (v: Partial<Scenario>) => void;
@@ -30,8 +32,7 @@ export function WeightView({
     [newMass, setNewMass] = useState(NaN);
   const [target, setTarget] = useState<number | null>(null),
     [mountOffset, setMountOffset] = useState<number | null>(null);
-  const [applied, setApplied] = useState(false),
-    [example, setExample] = useState(false);
+  const [applied, setApplied] = useState(false);
   const [appliedBaseline, setAppliedBaseline] = useState<{
     emptyMassKg: number;
     emptyCGM: number;
@@ -68,14 +69,24 @@ export function WeightView({
   ]);
   const trace = useMemo(() => {
     try {
-      return Array.from({ length: 31 }, (_, i) => {
-        const p = loading(a, s, s.fuelM3 * (1 - i / 30));
-        return { x: p.cgM / u.arm, y: p.massKg / u.mass, outsideCG: !p.inCG };
-      });
+      const takeoffFuel = s.fuelM3 - s.taxiFuelM3;
+      if (!Number.isFinite(takeoffFuel) || takeoffFuel < 0) return [];
+      return Array.from(
+        { length: landingFuel === undefined ? 1 : 31 },
+        (_, i) => {
+          const p = loading(
+            a,
+            s,
+            takeoffFuel +
+              (((landingFuel ?? takeoffFuel) - takeoffFuel) * i) / 30,
+          );
+          return { x: p.cgM / u.arm, y: p.massKg / u.mass, outsideCG: !p.inCG };
+        },
+      );
     } catch {
       return [];
     }
-  }, [a, s, u.arm, u.mass]);
+  }, [a, s, u.arm, u.mass, landingFuel]);
   const minMass = Math.max(
       0,
       Math.min(s.emptyMassKg * 0.85, a.maxMassKg * 0.95),
@@ -163,7 +174,7 @@ export function WeightView({
       <div className="three-cards">
         <div className="card">
           <Metric
-            label="Loaded weight"
+            label="Loaded Weight"
             value={fmt(current ? current.massKg / u.mass : null)}
             unit={u.massName}
             detail={`Maximum ${fmt(a.maxMassKg / u.mass)} ${u.massName}`}
@@ -174,12 +185,12 @@ export function WeightView({
             label="Loaded CG"
             value={fmt(current ? current.cgM / u.arm : null, 2)}
             unit={u.armName}
-            detail="Aft of the selected aircraft datum"
+            detail="Aft of datum"
           />
         </div>
         <div className="card">
           <Metric
-            label="Weight allowance"
+            label="Weight Allowance"
             value={fmt(
               current ? (a.maxMassKg - current.massKg) / u.mass : null,
             )}
@@ -189,14 +200,7 @@ export function WeightView({
       </div>
       <div className="card">
         <div className="card-heading">
-          <div>
-            <h3>Loading envelope & fuel burn</h3>
-            <p>
-              Trace from current fuel to empty tanks, with the selected
-              occupants and gear state.
-            </p>
-          </div>
-          <span className="badge neutral">CG reference</span>
+          <h3>Loading Envelope</h3>
         </div>
         <Chart
           series={[
@@ -228,31 +232,35 @@ export function WeightView({
           ]}
           xLabel={`CG aft of datum (${u.armName})`}
           yLabel={`Weight (${u.massName})`}
-          marker={
-            current
-              ? {
-                  x: current.cgM / u.arm,
-                  y: current.massKg / u.mass,
-                  label: "Current loading",
-                }
-              : undefined
+          showLegend={false}
+          dots={
+            trace.length
+              ? [
+                  { ...trace[0], label: "Takeoff", color: "#24b56b" },
+                  ...(landingFuel === undefined
+                    ? []
+                    : [
+                        {
+                          ...trace.at(-1)!,
+                          label: "Landing",
+                          color: "#ed5050",
+                        },
+                      ]),
+                ]
+              : []
           }
           xDomain={[(minCG - 2 * U.inch) / u.arm, (maxCG + 2 * U.inch) / u.arm]}
           yDomain={[minMass / u.mass, maxMass / u.mass]}
         />
         <p className="muted">
-          {a.datum} The source design envelope is not an empty-CG limit.
-          Aircraft-specific empty CG must come from the actual weighing record.
+          Reference POH and W&amp;B for actual aircraft CG, chart for reference
+          only.
         </p>
       </div>
       <div className="card">
         <div className="card-heading">
           <div>
-            <h3>Loading stations</h3>
-            <p>
-              Reference station arms; adjustable positions retain their listed
-              range.
-            </p>
+            <h3>Loading Stations</h3>
           </div>
         </div>
         <div className="table-scroll">
@@ -321,40 +329,13 @@ export function WeightView({
           </table>
         </div>
         <p className="muted">
-          Empty weight and CG, fuel quantity and fuel density are editable in
-          the scenario panel. Published fuel arms use a constant-arm
-          approximation for these tank configurations.
+          Reference POH and W&amp;B for actual loading station arms
         </p>
       </div>
       <div className="card swap-card">
         <div className="card-heading">
-          <div>
-            <div className="eyebrow">Engine-swap exploration</div>
-            <h3>Position the replacement assembly</h3>
-            <p>
-              Remove the complete old package, then solve the new package
-              position to preserve or target empty CG.
-            </p>
-          </div>
-          <button
-            className="button secondary small"
-            onClick={() => {
-              setOldMass(350 * U.lb);
-              setOldArm(25 * U.inch);
-              setNewMass(330 * U.lb);
-              setExample(true);
-              setApplied(false);
-            }}
-          >
-            Use illustrative example
-          </button>
+          <h3>Engine Swap Moment Change</h3>
         </div>
-        {example && (
-          <div className="reference-note">
-            Illustrative assembly weights and positions are loaded. They are not
-            measurements of this airplane.
-          </div>
-        )}
         <div className="form-grid three">
           <NumberField
             label="Removed assembly weight"
@@ -398,24 +379,24 @@ export function WeightView({
           <>
             <div className="swap-output">
               <Metric
-                label="Required new assembly CG"
+                label="Required New Assembly CG"
                 value={fmt(swap.value.requiredArmM / u.arm, 2)}
                 unit={u.armName}
-                detail="Aft of aircraft datum"
+                detail="Aft of datum"
               />
               <Metric
-                label="Move assembly CG"
+                label="Move Assembly CG"
                 value={fmt(Math.abs(swap.value.movementM) / u.arm, 2)}
                 unit={`${u.armName} ${swap.value.movementM < 0 ? "forward" : "aft"}`}
               />
               <Metric
-                label="New empty weight"
+                label="New Empty Weight"
                 value={fmt(swap.value.newEmptyMassKg / u.mass, 1)}
                 unit={u.massName}
               />
               {swap.value.mountArmM !== null && (
                 <Metric
-                  label="New mounting-plane arm"
+                  label="New Mounting-Plane Arm"
                   value={fmt(swap.value.mountArmM / u.arm, 2)}
                   unit={u.armName}
                 />
@@ -455,16 +436,10 @@ export function WeightView({
             </small>
           </div>
         )}
-        <p className="muted">
-          Positive movement is aft. These are assembly CG positions;
-          mounting-plane movement also depends on each package’s geometry.
-          Matching empty CG does not establish structural suitability or
-          all-loading CG compliance.
-        </p>
       </div>
       <details className="card method-details">
         <summary>
-          Loading references <span>+</span>
+          Loading References <span>+</span>
         </summary>
         <SourceLinks ids={[...a.sources, "FAA_WEIGHT_BALANCE"]} />
       </details>

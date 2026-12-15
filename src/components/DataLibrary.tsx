@@ -47,8 +47,8 @@ export function DataLibrary() {
     <>
       <div className="section-heading">
         <div>
-          <div className="eyebrow">Sources & methods</div>
-          <h2>Data library</h2>
+          <div className="eyebrow">Sources & Methods</div>
+          <h2>Data Library</h2>
         </div>
         <span className="badge neutral">
           {research.length} observations · {Object.keys(sources).length} sources
@@ -264,7 +264,7 @@ export function DataLibrary() {
           </div>
           <details className="card method-details">
             <summary>
-              Full catalog coverage <span>+</span>
+              Full Catalog Coverage <span>+</span>
             </summary>
             <div className="coverage-grid">
               {coverage.map((c) => (
