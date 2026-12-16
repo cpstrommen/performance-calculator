@@ -28,6 +28,8 @@ export function NumberField({
   max,
   hint,
   disabled = false,
+  automatic,
+  onAuto,
 }: {
   label: string;
   value: number;
@@ -38,16 +40,37 @@ export function NumberField({
   max?: number;
   hint?: string;
   disabled?: boolean;
+  automatic?: boolean;
+  onAuto?: () => void;
 }) {
   const id = useId();
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      {onAuto ? (
+        <div className="field-title auto-field-title">
+          <label htmlFor={id}>{label}</label>
+          <button
+            type="button"
+            className="text-button"
+            disabled={automatic}
+            onClick={onAuto}
+            aria-label={"Auto " + label}
+          >
+            {automatic ? "Auto" : "Use auto"}
+          </button>
+        </div>
+      ) : (
+        <label htmlFor={id}>{label}</label>
+      )}
       <div className="input-unit">
         <input
           id={id}
           type="number"
-          value={Number.isFinite(value) ? Number(value.toFixed(5)) : ""}
+          value={
+            Number.isFinite(value)
+              ? Number(value.toFixed(automatic ? 2 : 5))
+              : ""
+          }
           onChange={(e) =>
             onChange(e.target.value === "" ? NaN : Number(e.target.value))
           }

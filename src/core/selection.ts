@@ -1,6 +1,7 @@
 import type { Aircraft, Engine, Scenario } from "./types";
 import { rankedPropellers, propDefaults } from "./propeller";
-import { analyze } from "./performance";
+import { tripDefaults } from "./mission";
+import { analyze, pressureDefaults, piston } from "./performance";
 export const engineCategories = [
   "Opposed NA",
   "Opposed Turbo",
@@ -29,6 +30,10 @@ export function engineScenario(
   const next = {
     ...current,
     engineId: e.id,
+    ...pressureDefaults(e),
+    ...(current.objective === "controls" && !piston(e)
+      ? { objective: "fast" as const }
+      : {}),
     ...(e.defaultPowerFraction !== undefined
       ? {
           powerFraction: e.defaultPowerFraction,
@@ -47,5 +52,10 @@ export function engineScenario(
     candidates.find((p) => p.id === e.preferredPropellerId) ??
     candidates.find((p) => p.id === current.propellerId) ??
     candidates[0];
-  return prop ? { ...next, ...propDefaults(prop, e) } : next;
+  return tripDefaults(
+    a,
+    stock,
+    e,
+    prop ? { ...next, ...propDefaults(prop, e) } : next,
+  );
 }

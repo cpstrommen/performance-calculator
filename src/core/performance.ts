@@ -20,6 +20,9 @@ export function validateScenario(a: Aircraft, s: Scenario): string[] {
     s.fuelM3,
     s.fuelDensityKgM3,
     s.reserveSeconds,
+    s.manifoldPressurePa,
+    s.ratedManifoldPa,
+    s.descentSpeedMs,
     s.powerFraction,
     s.bsfcLbHpHr,
     s.propEfficiency,
@@ -87,6 +90,8 @@ export function validateScenario(a: Aircraft, s: Scenario): string[] {
     errors.push(
       "Check propeller diameter, RPM, pitch range and reduction ratio.",
     );
+  if (s.ratedManifoldPa <= 0 || s.manifoldPressurePa <= 0)
+    errors.push("Manifold pressure must be positive.");
   if (s.powerFraction < 0.2 || s.powerFraction > 1)
     errors.push("Requested power must be 20–100% of the engine rating.");
   if (s.bsfcLbHpHr < 0.3 || s.bsfcLbHpHr > 1.5)
@@ -117,6 +122,7 @@ export function validateScenario(a: Aircraft, s: Scenario): string[] {
   if (
     s.climbSpeedEASMs <= 0 ||
     s.descentRateMs <= 0 ||
+    s.descentSpeedMs <= 0 ||
     s.taxiFuelM3 < 0 ||
     s.descentFuelM3s < 0 ||
     s.bankDeg < 0 ||
@@ -287,6 +293,41 @@ export function availablePower(
   // Gagg–Ferrar preliminary-design model for normally aspirated piston engines only.
   return e.ratedPowerW * clamp(1.132 * at.densityRatio - 0.132, 0, 1);
 }
+export const piston = (e: Engine) => e.kind === "na" || e.kind === "turbo";
+export function pressureDefaults(e: Engine) {
+  // Turbo engines without a specific MAP schedule use an editable reference.
+  const ratedManifoldPa =
+    (e.turboNormalizer?.referenceMAPInHg ?? (e.kind === "turbo" ? 36 : 29.92)) *
+    U.inHg;
+  return {
+    ratedManifoldPa,
+    manifoldPressurePa:
+      (Math.round((7 * ratedManifoldPa) / U.inHg) * U.inHg) / 10,
+  };
+}
+export function manifoldModel(e: Engine, at: Atmosphere, s: Scenario) {
+  const normalizer = e.turboNormalizer,
+    h = at.pressureAltitudeM;
+  let limit = at.pressurePa,
+    ratedRPM = e.ratedRPM ?? 2700;
+  if (normalizer && h >= normalizer.engagementAltitudeM) {
+    limit =
+      (h <= normalizer.upperBandAltitudeM
+        ? normalizer.lowBandMAPInHg
+        : normalizer.highBandMAPInHg) * U.inHg;
+    if (h > normalizer.ceilingM)
+      limit *= at.pressurePa / isa(normalizer.ceilingM).pressurePa;
+    ratedRPM = normalizer.continuousRPM;
+  } else if (e.kind === "turbo" && !normalizer) {
+    const critical = e.criticalAltitudeM ?? 0;
+    limit =
+      s.ratedManifoldPa * Math.min(1, at.pressurePa / isa(critical).pressurePa);
+  }
+  // Match the full-load torque approximation used by the blade solver.
+  const rpmFactor = (rpm: number) =>
+    Math.min(1, (rpm * s.reductionRatio) / (0.95 * ratedRPM));
+  return { limit, rpmFactor };
+}
 export const hasMixtureControl = (e: Engine) =>
   (e.kind === "na" || e.kind === "turbo") &&
   !e.automaticFuelControl &&
@@ -373,6 +414,7 @@ export function flightPoint(
     speedMs,
     powerW,
     availablePower(e, at, s) ?? powerW,
+    s.objective === "optimized",
   );
   const count = a.engineCount ?? 1;
   powerW = propeller.powerW * count;
@@ -414,6 +456,19 @@ export function solveCruise(
 ): FlightPoint | null {
   const maximum = availablePower(e, at, s);
   if (maximum === null) return null;
+  if (s.objective === "controls") {
+    if (!piston(e)) return null;
+    const { limit, rpmFactor } = manifoldModel(e, at, s);
+    const rpm = Math.min(s.propRPM, s.engineMaxRPM / s.reductionRatio);
+    s = {
+      ...s,
+      propControl: "constant-speed",
+      powerFraction:
+        (maximum / e.ratedPowerW) *
+        rpmFactor(rpm) *
+        Math.min(1, s.manifoldPressurePa / limit),
+    };
+  }
   const maxSchedule =
     s.manualPowerW !== null ||
     s.mixture === "rich" ||
@@ -453,12 +508,16 @@ export function solveCruise(
   const balance = (v: number) =>
     requiredPower(v, massKg, a, m, at, 1) -
     (a.engineCount ?? 1) *
-      propellerPoint(e, at, s, v, target, maximum).thrustN *
+      propellerPoint(e, at, s, v, target, maximum, s.objective === "optimized")
+        .thrustN *
       v;
   let root: number | null = null,
     prevV = low,
     prev = balance(low);
-  for (let v = low + 1; v <= high + 1; v += 1) {
+  // The optimized curve evaluates many propeller settings at each speed.
+  // Use a wider initial bracket there and retain the same root refinement.
+  const step = s.objective === "optimized" ? 2 : 1;
+  for (let v = low + step; v <= high + step; v += step) {
     const end = Math.min(v, high),
       f = balance(end);
     if (prev <= 0 && f >= 0) {
@@ -493,7 +552,14 @@ export function climbPower(
 ) {
   const maximum = availablePower(e, at, s);
   if (maximum === null) return null;
-  const selected = propellerPoint(e, at, s, speed, maximum, maximum);
+  const selected = propellerPoint(
+    e,
+    at,
+    s.objective === "controls" ? { ...s, propControl: "constant-speed" } : s,
+    speed,
+    maximum,
+    maximum,
+  );
   const baseline = {
     ...s,
     ...propDefaults(
@@ -645,6 +711,23 @@ export function analyze(
       power !== null
         ? solveCruise(a, selected, model, load.massKg, at, s)
         : null;
+    if (
+      s.objective === "controls" &&
+      s.manifoldPressurePa > manifoldModel(selected, at, s).limit + 1
+    )
+      warnings.push(
+        "Requested manifold pressure exceeds the modeled limit at this altitude. Using the available pressure.",
+      );
+    if (
+      point &&
+      s.objective === "optimized" &&
+      point.propeller.powerW + 1 <
+        Math.min(power ?? 0, s.powerFraction * selected.ratedPowerW) &&
+      point.propeller.state !== "RPM limit"
+    )
+      warnings.push(
+        "The propeller or engine limits delivered power at this setting.",
+      );
     if (point?.aboveVne)
       warnings.push(
         "Calculated TAS exceeds the airframe VNE reference. Reduce power to remain within the reference envelope.",
@@ -657,7 +740,7 @@ export function analyze(
       power !== null &&
       s.manualPowerW === null &&
       s.powerFraction * selected.ratedPowerW > power &&
-      s.objective === "selected"
+      (s.objective === "selected" || s.objective === "optimized")
     )
       warnings.push(
         "Requested power exceeds altitude capability; the solution uses available power.",
@@ -667,8 +750,8 @@ export function analyze(
       hasMixtureControl(selected) &&
       s.mixture !== "rich" &&
       s.manualPowerW === null &&
-      s.powerFraction > 0.75 &&
-      s.objective === "selected"
+      (point?.requestedFraction ?? s.powerFraction) > 0.75 &&
+      ["selected", "optimized", "controls"].includes(s.objective)
     )
       warnings.push("Lean/best-power cruise is capped at 75% rated power.");
     return {

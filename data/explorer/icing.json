@@ -16,7 +16,7 @@
     "d": {
       "title": "14 CFR Part 33 Appendix D",
       "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33/appendix-Appendix%20D%20to%20Part%2033",
-      "figures": "Figures D1\u2013D3; Table 1",
+      "figures": "Figures D1–D3 and Table 1. Figure D1 outline remeasured against both axes and checked against CS-25 Appendix P Figure 1 on 2026-12-16. Coordinates are rounded graph readings.",
       "pdf": "https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol1/pdf/CFR-2025-title14-vol1-part33-appD.pdf"
     },
     "p": {
@@ -53,7 +53,7 @@
     "as5562": {
       "title": "SAE AS5562 (reaffirmed February 2020), public scope",
       "url": "https://saemobilus.sae.org/standards/as5562-ice-rain-minimum-qualification-standards-pitot-pitot-static-probes",
-      "figures": "Public scope: aircraft altitude classes; full numerical test tables are not reproduced or implemented"
+      "figures": "Cruise altitude bands and application scope. Numerical qualification cases require a local reference file."
     },
     "faaProbe": {
       "title": "FAA / EASA / TCCA / ANAC Engine Air Data Probe Icing CWI-4",
@@ -156,10 +156,10 @@
       "source": "d",
       "equivalentSource": "p",
       "polygon": [
-        [4000, -3],
-        [20000, -3],
+        [4000, -3.3],
+        [19800, -3.3],
         [47500, -60],
-        [40000, -60],
+        [39750, -60],
         [30000, -40],
         [19000, -40],
         [4000, -10]

@@ -33,12 +33,12 @@ export const testLayers = [
   },
   {
     id: "amc-probe",
-    name: "AMC 25.1324 · probe regions",
+    name: "AMC 25.1324 · probe filter",
     color: "var(--icing-amc)",
   },
   {
     id: "heavy-rain",
-    name: "§25.1323 · heavy rain",
+    name: "§25.1323 · heavy rain filter",
     color: "var(--icing-heavy)",
   },
   ...precipitation,

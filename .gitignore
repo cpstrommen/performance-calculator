@@ -18,3 +18,7 @@ scripts/paper_data.ts
 .env
 .env.*
 !.env.example
+
+# Privately licensed reference materials.
+*[Aa][Ss]5562*.[Pp][Dd][Ff]
+/private-references/

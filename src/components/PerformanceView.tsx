@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import type { Aircraft, Engine, Scenario, Units } from "../core/types";
 import {
   analyze,
+  manifoldModel,
+  piston,
   bestClimb,
   solveCruise,
   stallEAS,
@@ -71,6 +73,10 @@ export function PerformanceView({
   const [chartMode, setChartMode] = useState<"power" | "altitude">("power");
   const r = analysis.result,
     p = r?.point;
+  const map =
+    r && p && r.power && piston(engine) && s.manualPowerW === null
+      ? manifoldModel(engine, r.at, s)
+      : null;
   const curves = useMemo(() => {
     if (!r || r.power === null) return [];
     if (chartMode === "power") {
@@ -79,7 +85,9 @@ export function PerformanceView({
         for (let percent = 20; percent <= 100; percent += 2) {
           const point = solveCruise(a, engine, r.model, r.load.massKg, r.at, {
             ...s,
-            objective: "selected",
+            objective: s.objective === "optimized" ? "optimized" : "selected",
+            propControl:
+              s.objective === "controls" ? "constant-speed" : s.propControl,
             powerFraction: percent / 100,
           });
           if (point) data.push({ x: percent, y: point.speedMs / u.speed });
@@ -214,6 +222,29 @@ export function PerformanceView({
         <div className="propeller-results" data-testid="propeller-results">
           {(a.engineCount ?? 1) > 1 && (
             <small className="propeller-scope">Each propeller</small>
+          )}
+          {map && r?.power && (
+            <>
+              <Metric
+                label="Engine RPM"
+                value={fmt(p.propeller.rpm * s.reductionRatio)}
+                unit="rpm"
+              />
+              <Metric
+                label="Manifold Pressure"
+                value={fmt(
+                  (map.limit *
+                    Math.min(
+                      1,
+                      p.propeller.powerW /
+                        (r.power * map.rpmFactor(p.propeller.rpm)),
+                    )) /
+                    u.pressure,
+                  1,
+                )}
+                unit={u.pressureName}
+              />
+            </>
           )}
           <Metric label="Prop RPM" value={fmt(p.propeller.rpm)} unit="rpm" />
           <Metric
@@ -501,7 +532,11 @@ export function MissionView({
           <NumberField
             label="Climb speed (EAS)"
             value={s.climbSpeedEASMs / u.speed}
-            onChange={(n) => set({ climbSpeedEASMs: n * u.speed })}
+            automatic={s.autoClimbSpeed}
+            onAuto={() => set({ autoClimbSpeed: true })}
+            onChange={(n) =>
+              set({ climbSpeedEASMs: n * u.speed, autoClimbSpeed: false })
+            }
             unit={u.speedName}
           />
           <NumberField
@@ -511,9 +546,23 @@ export function MissionView({
             unit={u.climbName}
           />
           <NumberField
+            label="Descent speed (TAS)"
+            unit={u.speedName}
+            value={s.descentSpeedMs / u.speed}
+            automatic={s.autoDescentSpeed}
+            onAuto={() => set({ autoDescentSpeed: true })}
+            onChange={(n) =>
+              set({ autoDescentSpeed: false, descentSpeedMs: n * u.speed })
+            }
+          />
+          <NumberField
             label="Descent fuel flow"
             value={s.descentFuelM3s / u.flow}
-            onChange={(n) => set({ descentFuelM3s: n * u.flow })}
+            automatic={s.autoDescentFuel}
+            onAuto={() => set({ autoDescentFuel: true })}
+            onChange={(n) =>
+              set({ descentFuelM3s: n * u.flow, autoDescentFuel: false })
+            }
             unit={u.flowName}
           />
           <NumberField

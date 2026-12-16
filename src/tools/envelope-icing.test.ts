@@ -174,6 +174,26 @@ describe("independent aircraft envelope catalog", () => {
   });
 });
 describe("CFR icing windows and public probe guidance", () => {
+  it("crosses the continuous D1 / P envelope twice at ISA and once at ISA +5", () => {
+    const inside = (h: number, offset = 0) =>
+      withinIcing("d-crystal", h, airDataAt(0.7, h).sat + offset);
+    // Bracket each crossing without treating graph readings as exact limits.
+    for (const [lo, hi] of [
+      [9100, 9400],
+      [27600, 27900],
+      [37900, 38200],
+      [45600, 46000],
+    ]) {
+      expect(inside(lo)).not.toBe(inside(hi));
+    }
+    for (const h of [28000, 30000, 35000, 37000]) {
+      expect(inside(h)).toBe(false);
+      expect(inside(h, 5)).toBe(true);
+    }
+    expect(inside(40000)).toBe(true);
+    expect(crystalTwc(35000, -54.34)).toBeNull();
+    expect(crystalTwc(35000, -49.34)).toBeGreaterThan(0);
+  });
   it("keeps the fixed takeoff case and unspecified long-exposure liquid split distinct", () => {
     const takeoff = icingConditions(airDataAt(0.2, 3000, -9), {
       ...defaultIcingSettings,
@@ -349,6 +369,6 @@ it("uses scenario pressure, temperature and moist-air sound speed throughout the
         6,
       );
     if (p.phase === "Descent" || p.phase === "Arrival")
-      expect(p.tasMs).toBeCloseTo(point.ktas * U.knot, 6);
+      expect(p.tasMs).toBeCloseTo(s.descentSpeedMs, 6);
   }
 });

@@ -18,6 +18,7 @@ import {
   analyze,
   validateScenario,
   hasMixtureControl,
+  piston,
 } from "./core/performance";
 import { U } from "./core/units";
 import { Field, NumberField } from "./components/Fields";
@@ -29,7 +30,7 @@ import {
 } from "./components/PerformanceView";
 import { WeightView } from "./components/WeightView";
 import { DataLibrary } from "./components/DataLibrary";
-import { planTrip } from "./core/mission";
+import { planTrip, tripDefaults } from "./core/mission";
 import type { FlightToolsHandle } from "./tools/FlightTools";
 import { FlightTools } from "./tools/FlightTools";
 
@@ -87,7 +88,7 @@ function tabFromHash(): Tab {
 
 export default function App() {
   const [initial] = useState(initialScenario),
-    [s, setScenario] = useState(initial.saved.scenario),
+    [inputs, setScenario] = useState(initial.saved.scenario),
     [name, setName] = useState(initial.saved.name);
   const [tab, setTab] = useState<Tab>(tabFromHash),
     [units, setUnits] = useState<Units>(() => {
@@ -153,9 +154,15 @@ export default function App() {
   const [scenarioOpen, setScenarioOpen] = useState(
     () => window.matchMedia("(min-width: 1000px)").matches,
   );
-  const a = aircraft.find((x) => x.id === s.aircraftId)!,
-    engine = engines.find((x) => x.id === s.engineId)!,
+  const a = aircraft.find((x) => x.id === inputs.aircraftId)!,
+    engine = engines.find((x) => x.id === inputs.engineId)!,
     stock = engines.find((x) => x.id === a.engineId)!;
+  const s = useMemo(
+    () => tripDefaults(a, stock, engine, inputs),
+    [a, stock, engine, inputs],
+  );
+  const controls = s.objective === "controls";
+  const optimizing = s.objective === "optimized" && s.propControl !== "fixed";
   const u = displayUnits(units),
     analysis = useMemo(
       () => analyze(a, stock, engine, s),
@@ -451,24 +458,28 @@ export default function App() {
                       value={a.id}
                       onChange={(e) => changeAircraft(e.target.value)}
                     >
-                      {[...new Set(aircraft.map((x) => x.family))].map((f) => (
-                        <optgroup key={f} label={f}>
-                          {aircraft
-                            .filter(
-                              (x) =>
-                                x.family === f &&
-                                (x.id === a.id ||
-                                  `${x.name} ${x.family}`
-                                    .toLowerCase()
-                                    .includes(aircraftSearch.toLowerCase())),
-                            )
-                            .map((x) => (
-                              <option key={x.id} value={x.id}>
-                                {x.name}
-                              </option>
-                            ))}
-                        </optgroup>
-                      ))}
+                      {[...new Set(aircraft.map((x) => x.family))]
+                        .sort((a, b) =>
+                          a.localeCompare(b, "en", { sensitivity: "base" }),
+                        )
+                        .map((f) => (
+                          <optgroup key={f} label={f}>
+                            {aircraft
+                              .filter(
+                                (x) =>
+                                  x.family === f &&
+                                  (x.id === a.id ||
+                                    `${x.name} ${x.family}`
+                                      .toLowerCase()
+                                      .includes(aircraftSearch.toLowerCase())),
+                              )
+                              .map((x) => (
+                                <option key={x.id} value={x.id}>
+                                  {x.name}
+                                </option>
+                              ))}
+                          </optgroup>
+                        ))}
                     </select>
                   </Field>
                   <Field label="Engine">
@@ -543,7 +554,8 @@ export default function App() {
                       <Field label="Propeller control">
                         <select
                           aria-label="Propeller control"
-                          value={s.propControl}
+                          value={controls ? "constant-speed" : s.propControl}
+                          disabled={controls}
                           onChange={(event) =>
                             set({
                               propControl: event.target
@@ -570,7 +582,14 @@ export default function App() {
                           }
                           unit={u.diameterName}
                         />
-                        {s.propControl === "constant-speed" ? (
+                        {controls || optimizing ? (
+                          <div className="field">
+                            <div className="field-title">Cruise propeller</div>
+                            <span>
+                              {controls ? "RPM governed" : "Best thrust"}
+                            </span>
+                          </div>
+                        ) : s.propControl === "constant-speed" ? (
                           <NumberField
                             label="Governor RPM"
                             value={s.propRPM}
@@ -588,7 +607,9 @@ export default function App() {
                       </div>
                       <details className="input-details">
                         <summary>Pitch Stops & Drive</summary>
-                        {s.propControl === "constant-speed" && (
+                        {(controls ||
+                          optimizing ||
+                          s.propControl === "constant-speed") && (
                           <div className="form-grid two">
                             <NumberField
                               label="Fine pitch stop"
@@ -785,31 +806,64 @@ export default function App() {
                       onChange={(e) =>
                         set({
                           objective: e.target.value as Scenario["objective"],
+                          ...(["controls", "optimized"].includes(e.target.value)
+                            ? { manualPowerW: null }
+                            : {}),
                         })
                       }
                     >
+                      {piston(engine) && (
+                        <option value="controls">
+                          RPM &amp; manifold pressure
+                        </option>
+                      )}
                       <option value="selected">Selected cruise power</option>
+                      {engine.kind !== "jet" && (
+                        <option value="optimized">
+                          Percent power · best thrust
+                        </option>
+                      )}
                       <option value="fast">Maximum continuous cruise</option>
                       <option value="range">Maximum specific range</option>
                       <option value="endurance">Maximum endurance</option>
                     </select>
                   </Field>
-                  <NumberField
-                    label="Requested power"
-                    value={
-                      (s.objective === "selected"
-                        ? s.powerFraction
-                        : (analysis.result?.point?.requestedFraction ?? NaN)) *
-                      100
-                    }
-                    onChange={(n) => set({ powerFraction: n / 100 })}
-                    unit="% rated"
-                    min={20}
-                    max={100}
-                    disabled={
-                      s.objective !== "selected" || s.manualPowerW !== null
-                    }
-                  />
+                  {controls ? (
+                    <div className="form-grid two">
+                      <NumberField
+                        label="Engine RPM"
+                        value={s.propRPM * s.reductionRatio}
+                        onChange={(n) => set({ propRPM: n / s.reductionRatio })}
+                        unit="rpm"
+                      />
+                      <NumberField
+                        label="Manifold pressure"
+                        value={s.manifoldPressurePa / u.pressure}
+                        onChange={(n) =>
+                          set({ manifoldPressurePa: n * u.pressure })
+                        }
+                        unit={u.pressureName}
+                      />
+                    </div>
+                  ) : (
+                    <NumberField
+                      label="Requested power"
+                      value={
+                        (["selected", "optimized"].includes(s.objective)
+                          ? s.powerFraction
+                          : (analysis.result?.point?.requestedFraction ??
+                            NaN)) * 100
+                      }
+                      onChange={(n) => set({ powerFraction: n / 100 })}
+                      unit="% rated"
+                      min={20}
+                      max={100}
+                      disabled={
+                        !["selected", "optimized"].includes(s.objective) ||
+                        s.manualPowerW !== null
+                      }
+                    />
+                  )}
                   {hasMixtureControl(engine) ? (
                     <>
                       <Field label="Mixture schedule">
@@ -927,6 +981,16 @@ export default function App() {
 
                   {engine.kind !== "jet" && (
                     <>
+                      {engine.kind === "turbo" && !engine.turboNormalizer && (
+                        <NumberField
+                          label="Rated manifold pressure"
+                          value={s.ratedManifoldPa / u.pressure}
+                          onChange={(n) =>
+                            set({ ratedManifoldPa: n * u.pressure })
+                          }
+                          unit={u.pressureName}
+                        />
+                      )}
                       <NumberField
                         label="Propeller efficiency scale"
                         value={s.propEfficiency}
@@ -996,7 +1060,8 @@ export default function App() {
                           })
                         }
                         unit={u.powerName}
-                        hint="A single operating point, not an altitude map."
+                        disabled={controls || s.objective === "optimized"}
+                        hint="Single operating point only."
                       />
                       <NumberField
                         label={

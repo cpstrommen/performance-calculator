@@ -357,6 +357,22 @@ export function EnvelopeChart({
           <clipPath id={`${id}-envelope`}>
             <path d={outlinePath} />
           </clipPath>
+          <clipPath id={`${id}-probe`}>
+            {probeAreas.map(({ phase, intervals }) =>
+              intervals.map(([lo, hi], index) => (
+                <rect
+                  key={phase + index}
+                  {...bandRect(lo, hi)}
+                  data-icing-window={"amc-" + phase}
+                />
+              )),
+            )}
+          </clipPath>
+          {hasLayer("heavy-rain") && (
+            <clipPath id={`${id}-rain`}>
+              <rect data-icing-window="heavy-rain" {...bandRect(0, 10000)} />
+            </clipPath>
+          )}
           <clipPath id={`${id}-plot`}>
             <rect
               x={left}
@@ -476,99 +492,76 @@ export function EnvelopeChart({
               data-testid="icing-window-overlays"
               clipPath={`url(#${id}-envelope)`}
             >
-              {precipitation
-                .filter((layer) => hasLayer(layer.id))
-                .map((layer) => (
-                  <rect
-                    key={layer.id}
-                    data-icing-window={layer.id}
-                    {...bandRect(0, 46000)}
-                    fill={"url(#" + id + layer.id + ")"}
-                    stroke={layer.color}
-                  />
-                ))}
-              {hasLayer("heavy-rain") && (
-                <rect
-                  data-icing-window="heavy-rain"
-                  {...bandRect(0, 10000)}
-                  fill="var(--icing-heavy)"
-                  fillOpacity={0.26}
-                  stroke="var(--icing-heavy)"
-                  strokeWidth={2}
-                />
-              )}
-              {probeAreas.map(({ phase, intervals }) => (
-                <g key={phase} data-icing-window={"amc-" + phase}>
-                  {intervals.map(([lo, hi], i) => {
-                    const color =
-                      phase === "mixed"
-                        ? "var(--icing-mixed)"
-                        : "var(--icing-amc)";
-                    return (
+              <g clipPath={showProbe ? `url(#${id}-probe)` : undefined}>
+                <g
+                  clipPath={
+                    hasLayer("heavy-rain") ? `url(#${id}-rain)` : undefined
+                  }
+                >
+                  {precipitation
+                    .filter((layer) => hasLayer(layer.id))
+                    .map((layer) => (
                       <rect
-                        key={i}
-                        {...bandRect(lo, hi)}
-                        stroke={color}
-                        fill={color}
-                        fillOpacity={0.18}
-                        strokeDasharray="8 4"
-                        strokeWidth={2.5}
+                        key={layer.id}
+                        data-icing-window={layer.id}
+                        {...bandRect(0, 46000)}
+                        fill={"url(#" + id + layer.id + ")"}
+                        stroke={layer.color}
                       />
+                    ))}
+                  {engineAreas.map(({ key, color, name, polygons }) => (
+                    <g key={key} data-icing-window={"engine-" + key}>
+                      {polygons.map((points, i) => (
+                        <path
+                          key={i}
+                          d={path(points) + " Z"}
+                          fill={color}
+                          fillOpacity={0.12}
+                          stroke={color}
+                          strokeOpacity={0.78}
+                          strokeWidth={1.3}
+                        >
+                          <title>{name}</title>
+                        </path>
+                      ))}
+                    </g>
+                  ))}
+                  {shading.map((w) => {
+                    const color = icingColors[w.id];
+                    return (
+                      <g key={w.id} data-icing-window={w.id}>
+                        {w.intervals.map(([lo, hi], i) => (
+                          <g key={i}>
+                            <rect
+                              {...bandRect(lo, hi)}
+                              fill={color}
+                              opacity={w.id === "c-extension" ? 0.035 : 0.08}
+                            />
+                            <rect
+                              {...bandRect(lo, hi)}
+                              fill={`url(#${id}-${w.id})`}
+                            />
+                            {[lo, hi].map((h, j) => (
+                              <line
+                                key={j}
+                                x1={left}
+                                x2={W - right}
+                                y1={py(h)}
+                                y2={py(h)}
+                                stroke={color}
+                                strokeWidth={1.5}
+                                strokeDasharray={
+                                  w.id === "c-extension" ? "3 5" : undefined
+                                }
+                              />
+                            ))}
+                          </g>
+                        ))}
+                      </g>
                     );
                   })}
                 </g>
-              ))}
-              {engineAreas.map(({ key, color, name, polygons }) => (
-                <g key={key} data-icing-window={"engine-" + key}>
-                  {polygons.map((points, i) => (
-                    <path
-                      key={i}
-                      d={path(points) + " Z"}
-                      fill={color}
-                      fillOpacity={0.12}
-                      stroke={color}
-                      strokeOpacity={0.78}
-                      strokeWidth={1.3}
-                    >
-                      <title>{name}</title>
-                    </path>
-                  ))}
-                </g>
-              ))}
-              {shading.map((w) => {
-                const color = icingColors[w.id];
-                return (
-                  <g key={w.id} data-icing-window={w.id}>
-                    {w.intervals.map(([lo, hi], i) => (
-                      <g key={i}>
-                        <rect
-                          {...bandRect(lo, hi)}
-                          fill={color}
-                          opacity={w.id === "c-extension" ? 0.035 : 0.08}
-                        />
-                        <rect
-                          {...bandRect(lo, hi)}
-                          fill={`url(#${id}-${w.id})`}
-                        />
-                        {[lo, hi].map((h, j) => (
-                          <line
-                            key={j}
-                            x1={left}
-                            x2={W - right}
-                            y1={py(h)}
-                            y2={py(h)}
-                            stroke={color}
-                            strokeWidth={1.5}
-                            strokeDasharray={
-                              w.id === "c-extension" ? "3 5" : undefined
-                            }
-                          />
-                        ))}
-                      </g>
-                    ))}
-                  </g>
-                );
-              })}
+              </g>
             </g>
           )}
           <path

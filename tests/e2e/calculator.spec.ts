@@ -566,6 +566,8 @@ test("keeps results and charts outside CG limits and shows the warning only on W
     path: `/tmp/aerfec-cg-warning-${info.project.name}.png`,
     fullPage: true,
   });
+  // This crossing is specific to the original 30-gallon loading case.
+  await page.getByLabel("Planning fuel", { exact: true }).fill("30");
   await page.getByLabel("Aircraft empty CG", { exact: true }).fill("83.7");
   await expect(page.getByTestId("loading-status")).toHaveText(
     "Fuel-burn CG leaves limits",
@@ -633,4 +635,69 @@ test("finds the RAJAY conversion and shows twin totals with per-engine controls"
   await expect(
     page.getByText(/Turbocharged, turbine and jet profiles remain unavailable/),
   ).toHaveCount(0);
+});
+
+test("updates planning fuel and offers independent piston controls and optimized percent power", async ({
+  page,
+}) => {
+  await scenarioPanel(page);
+  const field = (name: string) => page.getByLabel(name, { exact: true });
+  const aircraft = field("Reference aircraft");
+  const makes = await aircraft
+    .locator("optgroup")
+    .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("label")!));
+  expect(makes).toEqual(
+    [...makes].sort((a, b) =>
+      a.localeCompare(b, "en", { sensitivity: "base" }),
+    ),
+  );
+  await field("Planning fuel").fill("9");
+  await aircraft.selectOption("rv-10");
+  await expect(field("Planning fuel")).toHaveValue("60");
+  await aircraft.selectOption("rv-7");
+  await expect(field("Planning fuel")).toHaveValue("42");
+  await field("Objective").selectOption("controls");
+  await field("Engine RPM").fill("2350");
+  const speed = await page.getByTestId("true-airspeed").innerText();
+  await field("Manifold pressure").fill("19");
+  await expect(page.getByTestId("true-airspeed")).not.toHaveText(speed);
+  await expect(page.getByTestId("propeller-results")).toContainText("2,350");
+  await field("Objective").selectOption("optimized");
+  await field("Requested power").fill("60");
+  await expect(page.getByTestId("propeller-results")).toContainText(
+    "Optimized",
+  );
+  await expect(page.locator(".hero-sub")).toContainText("60.0% delivered");
+});
+
+test("recalculates automatic trip settings and preserves overrides", async ({
+  page,
+}) => {
+  await scenarioPanel(page);
+  await view(page, "Climb & Trip");
+  const field = (name: string) => page.getByLabel(name, { exact: true });
+  const speed = field("Descent speed (TAS)"),
+    flow = field("Descent fuel flow"),
+    climb = field("Climb speed (EAS)");
+  const before = Number(await speed.inputValue()),
+    beforeFlow = Number(await flow.inputValue()),
+    beforeClimb = Number(await climb.inputValue());
+  await field("Descent rate").fill("750");
+  expect(Number(await speed.inputValue())).toBeGreaterThan(before);
+  expect(Number(await flow.inputValue())).toBeLessThan(beforeFlow);
+  await speed.fill("145");
+  await flow.fill("4");
+  await field("Planning fuel").fill("32");
+  expect(Number(await climb.inputValue())).not.toBe(beforeClimb);
+  await field("Descent rate").fill("450");
+  await expect(speed).toHaveValue("145");
+  await expect(flow).toHaveValue("4");
+  await page
+    .getByRole("button", { name: "Auto Descent speed (TAS)", exact: true })
+    .click();
+  await expect(speed).not.toHaveValue("145");
+  await page
+    .getByRole("button", { name: "Auto Descent fuel flow", exact: true })
+    .click();
+  await expect(flow).not.toHaveValue("4");
 });

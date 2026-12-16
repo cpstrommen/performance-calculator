@@ -1,3 +1,4 @@
+import { tripDefaults } from "./core/mission";
 import { propDefaults, propellers } from "./core/propeller";
 import rawModels from "../data/models.json";
 import rawResearch from "../data/catalog.json";
@@ -12,6 +13,8 @@ import { U } from "./core/units";
 import {
   aeroModel,
   fitClimbPowerFactor,
+  pressureDefaults,
+  piston,
   validateScenario,
 } from "./core/performance";
 
@@ -134,7 +137,6 @@ export function defaultScenario(a: Aircraft): Scenario {
     fuelM3: Math.max(
       0,
       Math.min(
-        30 * U.gal,
         a.fuelCapacityM3,
         (0.95 *
           (a.maxMassKg -
@@ -147,6 +149,7 @@ export function defaultScenario(a: Aircraft): Scenario {
     reserveSeconds: 45 * 60,
     powerFraction: stock.defaultPowerFraction ?? 0.65,
     objective: "fast",
+    ...pressureDefaults(stock),
     mixture: a.family === "Mooney" ? "power" : "economy",
     bsfcLbHpHr:
       a.id === "m20e"
@@ -167,13 +170,13 @@ export function defaultScenario(a: Aircraft): Scenario {
     cd0Override: null,
     windMs: 0,
     missionDistanceM: 300 * U.nm,
-    climbSpeedEASMs: Math.max(
-      (a.id === "c172s" ? 80 : 95) * U.knot,
+    autoClimbSpeed: true,
+    autoDescentSpeed: true,
+    autoDescentFuel: true,
+    climbSpeedEASMs:
       1.3 *
-        Math.sqrt(
-          (2 * a.maxMassKg * U.g) / (1.225 * a.wingAreaM2 * cleanCLMax),
-        ),
-    ),
+      Math.sqrt((2 * a.maxMassKg * U.g) / (1.225 * a.wingAreaM2 * cleanCLMax)),
+    descentSpeedMs: a.reference?.tasMs ?? 100 * U.knot,
     manualPowerW: null,
     manualFuelM3s: null,
     gearDown: false,
@@ -182,14 +185,14 @@ export function defaultScenario(a: Aircraft): Scenario {
     taxiFuelM3: 0.5 * U.gal,
     destinationDeltaM: 0,
     descentRateMs: (500 * U.ft) / 60,
-    descentFuelM3s: (3 * U.gal) / 3600,
+    descentFuelM3s: 0,
   };
   scenario.climbPowerFactor = fitClimbPowerFactor(
     a,
     stock,
     aeroModel(a, stock, scenario),
   );
-  return scenario;
+  return tripDefaults(a, stock, stock, scenario);
 }
 
 export interface SavedScenario {
@@ -243,16 +246,45 @@ export function decodeScenario(value: unknown): SavedScenario {
     candidate = { ...candidate, scenario: s };
   }
   const a = aircraft.find((x) => x.id === s.aircraftId);
-  if (!a || !engines.some((x) => x.id === s.engineId))
-    throw new Error("Unknown aircraft or engine.");
+  const selected = engines.find((x) => x.id === s.engineId);
+  if (!a || !selected) throw new Error("Unknown aircraft or engine.");
   const sample = defaultScenario(a);
+  if (!Object.hasOwn(s, "autoDescentSpeed")) {
+    const oldClimb = Math.max(
+      (a.id === "c172s" ? 80 : 95) * U.knot,
+      1.3 *
+        Math.sqrt(
+          (2 * a.maxMassKg * U.g) / (1.225 * a.wingAreaM2 * s.cleanCLMax),
+        ),
+    );
+    const upgrade = {
+      ...pressureDefaults(selected),
+      autoClimbSpeed: Math.abs(oldClimb - s.climbSpeedEASMs) < 1e-6,
+      autoDescentFuel: Math.abs(s.descentFuelM3s - (3 * U.gal) / 3600) < 1e-12,
+      autoDescentSpeed: true,
+      descentSpeedMs: sample.descentSpeedMs,
+    };
+    s = { ...upgrade, ...s };
+    candidate = { ...candidate, scenario: s };
+  }
   if (
     Object.keys(s).some((k) => !(k in sample)) ||
     Object.keys(sample).some((k) => !(k in s))
   )
     throw new Error("Scenario fields do not match the expected format.");
   if (
-    !["selected", "range", "endurance", "fast"].includes(s.objective) ||
+    ![
+      "selected",
+      "range",
+      "endurance",
+      "fast",
+      "optimized",
+      "controls",
+    ].includes(s.objective) ||
+    (s.objective === "controls" && !piston(selected)) ||
+    ![s.autoClimbSpeed, s.autoDescentFuel, s.autoDescentSpeed].every(
+      (x) => typeof x === "boolean",
+    ) ||
     !["economy", "power", "rich"].includes(s.mixture) ||
     typeof s.gearDown !== "boolean"
   )

@@ -589,6 +589,7 @@ select {
 }
 .propeller-results {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -1595,29 +1596,11 @@ input[type="checkbox"] {
   font-size: 0.692308rem;
   margin-top: 4px;
 }
-.inspection-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0 16px;
-  align-items: end;
-}
 .point-actions {
   display: flex;
   gap: 16px;
   justify-content: flex-end;
   padding: 8px 0 12px;
-}
-.inspection-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 14px;
-}
-.inspection-metrics .metric-value {
-  font-size: 1.230769rem;
-}
-.inspection-metrics .metric-value > span {
-  font-size: 0.692308rem;
 }
 .icing-results table {
   min-width: 900px;
@@ -1714,17 +1697,10 @@ input[type="checkbox"] {
   .envelope-plot-card {
     padding: 10px 3px 0;
   }
-  .inspection-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .point-actions {
     grid-column: 1 / -1;
     justify-content: flex-start;
     padding-bottom: 0;
-  }
-  .inspection-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
   }
   .cruise-settings {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1741,10 +1717,6 @@ input[type="checkbox"] {
   .icing-inputs,
   .airdata-grid {
     gap: 0 12px;
-  }
-  .inspection-metrics .metric-value > span {
-    display: block;
-    margin: 3px 0 0;
   }
   .airdata-field-label {
     flex-wrap: wrap;
@@ -1864,4 +1836,48 @@ input[type="checkbox"] {
 }
 .flight-tools .speed-axis {
   flex-shrink: 0;
+}
+
+.inspection-panel .airdata-grid {
+  margin-top: 14px;
+}
+.inspection-panel .point-actions:empty {
+  display: none;
+}
+
+.auto-field-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  justify-content: space-between;
+}
+.auto-field-title .text-button {
+  font-size: 0.78rem;
+  padding: 0;
+  min-height: auto;
+}
+.auto-field-title .text-button:disabled {
+  opacity: 1;
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+.probe-panel input[type="file"] {
+  max-width: 100%;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.probe-panel .view-actions {
+  margin-top: 10px;
+}
+.probe-panel .table-scroll {
+  max-height: 360px;
+}
+.probe-panel table {
+  min-width: 710px;
+}
+.probe-panel th {
+  position: sticky;
+  top: 0;
 }

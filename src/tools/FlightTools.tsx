@@ -11,16 +11,21 @@ import {
   testLayers,
   totalTemperature,
 } from "./testConditions";
+import { ProbePanel } from "./ProbePanel";
+import type { ProbeLibrary } from "./probeCases";
 import { toolUnits } from "./toolUnits";
 import { Field, Metric, NumberField } from "../components/Fields";
 import { U } from "../core/units";
-import { AirDataCalculator } from "./AirDataCalculator";
-import type { CalculatorState } from "./airdata";
-import { airDataFields, standardAtmosphere, maxMach } from "./airdata";
+import {
+  AirDataCalculator,
+  AirDataInputs,
+  solveCalculator,
+} from "./AirDataCalculator";
+import type { CalculatorState, AirDataResult } from "./airdata";
+import { standardAtmosphere } from "./airdata";
 import type { AirDataPoint } from "./airdata";
 import { EnvelopeChart, icingColors } from "./EnvelopeChart";
 import {
-  axisMach,
   axisSpeed,
   speedAxes,
   cruisePoints,
@@ -38,7 +43,6 @@ import {
   icingConditions,
   icingSources,
   icingWindows,
-  probeAltitudeClass,
   probeCondition,
   validateIcing,
 } from "./icing";
@@ -97,7 +101,22 @@ export function FlightTools({
   const [query, setQuery] = useState("");
   const matches = searchAircraft(query);
   const [initial] = useState(readToolSession);
-  const [settings, setSettings] = useState<EnvelopeSettings>(initial.settings);
+  // Private case inputs stay in this tab's memory and out of saved sessions.
+  const [probeLibrary, setProbeLibrary] = useState<ProbeLibrary | null>(null);
+  const [savedSettings, setSettings] = useState<EnvelopeSettings>(
+    initial.settings,
+  );
+  type Inspection = PlotPoint & { probeOffset?: number };
+  const [inspection, selectPoint] = useState<Inspection | null>(null);
+  const probeOffset = inspection?.probeOffset;
+  // A probe preview supplies its own atmosphere without changing the saved profile.
+  const settings = useMemo(
+    () =>
+      probeOffset === undefined
+        ? savedSettings
+        : { ...savedSettings, isaOffsetC: probeOffset },
+    [savedSettings, probeOffset],
+  );
   const [icing, setIcing] = useState<IcingSettings>(initial.icing);
   const [calculator, setCalculator] = useState<CalculatorState>(
     initial.calculator,
@@ -139,19 +158,26 @@ export function FlightTools({
       window.scrollTo({ top: 0 });
     },
   }));
-  const [inspection, setInspection] = useState<PlotPoint | null>(null);
+  const [draft, setDraft] = useState<{
+    state: CalculatorState;
+    result: AirDataResult;
+  } | null>(null);
+  function setInspection(point: Inspection | null) {
+    selectPoint(point);
+    setDraft(null);
+  }
   const [visibleIcing, setVisibleIcing] = useState<string[]>(
     initial.visibleIcing,
   );
   useEffect(() => {
     saveToolSession({
-      settings,
+      settings: savedSettings,
       icing,
       calculator,
       calculatorPoint,
       visibleIcing,
     });
-  }, [settings, icing, calculator, calculatorPoint, visibleIcing]);
+  }, [savedSettings, icing, calculator, calculatorPoint, visibleIcing]);
   const a =
     envelopeAircraft.find((x) => x.id === settings.aircraftId) ??
     defaultEnvelopeAircraft;
@@ -170,7 +196,7 @@ export function FlightTools({
             settings,
             inspection.mach,
             inspection.altitudeFt,
-            calculator.recovery,
+            inspection.probeOffset !== undefined ? 1 : calculator.recovery,
           ),
           error: "",
         };
@@ -180,7 +206,7 @@ export function FlightTools({
     }
     return { point: marker, error: "" };
   }, [inspection, settings, calculator.recovery, marker]);
-  const activePoint = inspectionResult.point;
+  const activePoint = draft ? draft.result.point : inspectionResult.point;
   const conditions = useMemo(
     () => (activePoint ? icingConditions(activePoint, icing) : []),
     [activePoint, icing],
@@ -205,14 +231,19 @@ export function FlightTools({
     const chosen = envelopeAircraft.find((x) => x.id === id)!;
     // Keep the atmospheric condition when comparing it against a new airframe.
     if (tab !== "icing") setInspection(null);
-    else if (activePoint && !calculatorPoint)
+    else if (
+      activePoint &&
+      !calculatorPoint &&
+      !draft &&
+      probeOffset === undefined
+    )
       setInspection({
         mach: activePoint.mach,
         altitudeFt: activePoint.pressureAltitude,
         name: "Selected Point",
       });
     setSnapshot(null);
-    setSettings(settingsForAircraft(chosen, settings));
+    setSettings(settingsForAircraft(chosen, savedSettings));
   };
   const makes = [...new Set(envelopeAircraft.map((x) => x.make))].sort();
   const models = [
@@ -227,6 +258,10 @@ export function FlightTools({
     setCalculatorPoint(point);
     setSnapshot(null);
     setInspection(null);
+    setDraft({
+      state: calculator,
+      result: { point, status: "solved", conflicts: [], message: "" },
+    });
     set({ isaOffsetC: temperatureOffset(point) });
     onNavigate(target);
     window.scrollTo({ top: 0 });
@@ -245,18 +280,49 @@ export function FlightTools({
   const mode = tab as "envelope" | "icing";
   const safeInspection = inspection && activePoint ? inspection : null;
   const axis = settings.speedAxis;
-  const inspectSpeed = activePoint?.[axis] ?? inspection?.[axis] ?? NaN,
-    inspectAltitude =
-      inspection?.altitudeFt ?? activePoint?.pressureAltitude ?? NaN;
-  function inspectAt(value: number, altitudeFt: number) {
-    const mach = axisMach(settings, value, altitudeFt);
-    // Preserve the typed speed while the altitude field is temporarily blank.
-    setInspection({
-      mach,
-      ...(axis !== "mach" && !Number.isFinite(mach) ? { [axis]: value } : {}),
-      altitudeFt,
-      name: "Selected Point",
-    });
+  const isa =
+    Math.abs(
+      activePoint ? temperatureOffset(activePoint) : settings.isaOffsetC,
+    ) < 1e-6;
+  const coordinate = (v: number) => String(Number(v.toFixed(5)));
+  const editor: CalculatorState = draft?.state ?? {
+    values: activePoint
+      ? {
+          [axis]: coordinate(activePoint[axis]),
+          pressureAltitude: coordinate(activePoint.pressureAltitude),
+          ...(!isa ? { sat: coordinate(activePoint.sat) } : {}),
+        }
+      : {},
+    assumeIsa: isa,
+    recovery: activePoint?.recovery ?? calculator.recovery,
+  };
+  function editPoint(state: CalculatorState) {
+    const result = solveCalculator(state);
+    setDraft({ state, result });
+    const p = result.point;
+    if (!p) return;
+    if (probeOffset !== undefined && inspection) {
+      selectPoint({
+        ...inspection,
+        mach: p.mach,
+        altitudeFt: p.pressureAltitude,
+        probeOffset: temperatureOffset(p),
+      });
+      return;
+    }
+    set({ isaOffsetC: state.assumeIsa ? 0 : temperatureOffset(p) });
+    if (calculatorPoint && !inspection) {
+      setCalculator(state);
+      setCalculatorPoint(p);
+    } else {
+      if (state.recovery !== calculator.recovery)
+        setCalculator({ ...calculator, recovery: state.recovery });
+      selectPoint({
+        mach: p.mach,
+        altitudeFt: p.pressureAltitude,
+        name: "Selected Point",
+      });
+    }
   }
   const checkbox = (id: string, name: string, color: string) => (
     <label className="checkbox-field" key={id}>
@@ -299,7 +365,10 @@ export function FlightTools({
               key={key}
               aria-pressed={axis === key}
               className={axis === key ? "active" : ""}
-              onClick={() => set({ speedAxis: key })}
+              onClick={() => {
+                if (activePoint && key !== axis) setDraft(null);
+                set({ speedAxis: key });
+              }}
             >
               {speedAxes[key]}
             </button>
@@ -390,7 +459,12 @@ export function FlightTools({
           factor={u.temperatureScale}
           label="ISA temperature offset"
           value={settings.isaOffsetC}
-          onChange={(isaOffsetC) => set({ isaOffsetC })}
+          onChange={(isaOffsetC) => {
+            setDraft(null);
+            if (inspection && probeOffset !== undefined)
+              selectPoint({ ...inspection, probeOffset: undefined });
+            set({ isaOffsetC });
+          }}
           unit={u.temperatureName}
           min={-180}
           max={200}
@@ -512,28 +586,14 @@ export function FlightTools({
               checkbox(layer.id, layer.name, layer.color),
             )}
           </div>
-          {(visibleIcing.includes("engine-ice") ||
-            visibleIcing.includes("amc-probe")) && (
+          {visibleIcing.includes("engine-ice") && (
             <div className="test-legend">
-              {visibleIcing.includes("engine-ice") &&
-                Object.values(engineBands).map((b) => (
-                  <span key={b.name}>
-                    <i style={{ background: b.color }} />
-                    {b.name}
-                  </span>
-                ))}
-              {visibleIcing.includes("amc-probe") && (
-                <>
-                  <span>
-                    <i style={{ background: "var(--icing-mixed)" }} />
-                    Mixed phase
-                  </span>
-                  <span>
-                    <i style={{ background: "var(--icing-amc)" }} />
-                    Glaciated
-                  </span>
-                </>
-              )}
+              {Object.values(engineBands).map((b) => (
+                <span key={b.name}>
+                  <i style={{ background: b.color }} />
+                  {b.name}
+                </span>
+              ))}
             </div>
           )}
         </>
@@ -548,11 +608,15 @@ export function FlightTools({
             visibleIcing={visibleIcing}
             includeExtension={icing.includeExtension}
             takeoffSurfaceFt={icing.takeoffSurfaceFt}
-            calculatorPoint={marker}
+            calculatorPoint={
+              draft && !activePoint && !inspection ? null : marker
+            }
             markerLabel={snapshot ? "Cruise" : "Calculator"}
             trace={tracing ? snapshot!.trace : undefined}
             inspection={safeInspection}
-            onInspect={setInspection}
+            onInspect={(point) =>
+              setInspection(point && { ...point, probeOffset })
+            }
           />
         </div>
       )}
@@ -611,7 +675,10 @@ export function FlightTools({
                     ? "Calculator Point"
                     : "Inspect Flight Condition")}
             </h3>
-            <p>Click the chart, use its arrow keys, or enter coordinates.</p>
+            <p>
+              Click the chart or edit a value below. Clear inputs to use a
+              different combination.
+            </p>
           </div>
           {activePoint && !errors.length && (
             <span className="badge">
@@ -621,37 +688,23 @@ export function FlightTools({
             </span>
           )}
         </div>
-        <div className="inspection-controls">
-          <NumberField
-            label={"Inspect " + speedAxes[axis]}
-            value={inspectSpeed}
-            onChange={(value) => {
-              const altitudeFt = Number.isFinite(inspectAltitude)
-                ? inspectAltitude
-                : a.ceilingFt * 0.6;
-              inspectAt(value, altitudeFt);
-            }}
-            min={0}
-            max={axis === "mach" ? maxMach : undefined}
-          />
-          <ScaledField
-            factor={u.height}
-            label="Inspect pressure altitude"
-            value={inspectAltitude}
-            onChange={(altitudeFt) => {
-              if (Number.isFinite(inspectSpeed))
-                inspectAt(inspectSpeed, altitudeFt);
-              else
-                setInspection({
-                  mach: 0.6,
-                  altitudeFt,
-                  name: "Selected Point",
-                });
-            }}
-            unit={u.altitudeName}
+        <div data-testid="inspected-airdata">
+          <AirDataInputs
+            inline
+            units={units}
+            state={editor}
+            onChange={editPoint}
+            result={
+              draft?.result ?? {
+                point: activePoint,
+                status: activePoint ? "solved" : "incomplete",
+                message: inspectionResult.error,
+                conflicts: [],
+              }
+            }
           />
           <div className="point-actions">
-            {inspection && (
+            {(inspection || (draft && !calculatorPoint)) && (
               <button
                 className="text-button"
                 onClick={() => setInspection(null)}
@@ -660,21 +713,30 @@ export function FlightTools({
               </button>
             )}
             {snapshot && (
-              <button className="text-button" onClick={() => setSnapshot(null)}>
+              <button
+                className="text-button"
+                onClick={() => {
+                  setSnapshot(null);
+                  setDraft(null);
+                }}
+              >
                 Clear scenario
               </button>
             )}
             {calculatorPoint && (
               <button
                 className="text-button"
-                onClick={() => setCalculatorPoint(null)}
+                onClick={() => {
+                  setCalculatorPoint(null);
+                  setDraft(null);
+                }}
               >
                 Clear calculator point
               </button>
             )}
           </div>
         </div>
-        {inspection && !activePoint && (
+        {!draft && inspection && !activePoint && (
           <p className="notice" role="status">
             {inspectionResult.error}
           </p>
@@ -693,21 +755,6 @@ export function FlightTools({
               differs from the current overlay temperature profile.
             </p>
           )}
-        {activePoint && (
-          <div className="inspection-metrics" data-testid="inspected-airdata">
-            {airDataFields.map(u.field).map((field) => (
-              <Metric
-                key={field.key}
-                label={field.label}
-                value={number(
-                  u.convert(field.key, activePoint[field.key]),
-                  field.key === "massFlux" ? 6 : field.key === "mach" ? 4 : 1,
-                )}
-                unit={field.unit}
-              />
-            ))}
-          </div>
-        )}
       </div>
       {mode === "icing" && (
         <>
@@ -961,21 +1008,37 @@ export function FlightTools({
               )}
             </div>
           )}
+          <ProbePanel
+            key={a.id}
+            library={probeLibrary}
+            onLoad={(library) => {
+              setProbeLibrary(library);
+              if (!library && probeOffset !== undefined) setInspection(null);
+            }}
+            units={units}
+            cruiseFt={Math.min(a.ceilingFt, settings.cruiseAltitudeFt)}
+            onPlot={(point) => {
+              setInspection({
+                probeOffset: temperatureOffset(point),
+                name: "Probe Test Point",
+                mach: point.mach,
+                altitudeFt: point.pressureAltitude,
+              });
+              document
+                .querySelector('[data-testid="icing-chart"]')
+                ?.scrollIntoView({ block: "center" });
+            }}
+          />
           <div className="card probe-panel">
             <div className="card-heading">
               <div>
-                <h3>Probe Icing · AS5562 / Public FAA Guidance</h3>
+                <h3>FAA Peak Water and Custom Probe Cases</h3>
                 <p>
-                  Altitude band {probeAltitudeClass(a.ceilingFt)} for this
-                  aircraft’s catalog ceiling. Application and installation
-                  determine the qualification class.
+                  Exploratory conditions at the selected flight point. AS5562
+                  reference cases use the separate panel above.
                 </p>
               </div>
             </div>
-            <p className="reference-note">
-              The full AS5562 numerical test tables are not included. This view
-              uses public FAA peak-water guidance and editable probe conditions.
-            </p>
             <div className="icing-inputs">
               <NumberField
                 label="Installation concentration factor"
@@ -1026,10 +1089,7 @@ export function FlightTools({
             )}
             {probe && (
               <>
-                <div
-                  className="inspection-metrics"
-                  data-testid="probe-condition"
-                >
+                <div className="icing-inputs" data-testid="probe-condition">
                   <Metric
                     label="Freestream LWC"
                     value={number(probe.lwc, 3)}

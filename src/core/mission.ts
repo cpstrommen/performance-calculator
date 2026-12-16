@@ -2,6 +2,9 @@ import { atmosphereAt } from "./atmosphere";
 import { loading } from "./loading";
 import {
   aeroModel,
+  bestClimb,
+  modelSpeedBound,
+  availablePower,
   climbPower,
   fuelFlow,
   requiredPower,
@@ -11,7 +14,104 @@ import {
   validateScenario,
 } from "./performance";
 import type { Aircraft, Engine, Scenario } from "./types";
-import { U } from "./units";
+import { U, clamp } from "./units";
+
+// Defaults are independent. A manual descent speed still drives automatic flow.
+export function tripDefaults(
+  a: Aircraft,
+  stock: Engine,
+  e: Engine,
+  s: Scenario,
+): Scenario {
+  if (
+    e.kind === "jet" ||
+    (!s.autoClimbSpeed && !s.autoDescentSpeed && !s.autoDescentFuel)
+  )
+    return s;
+  // When an emptied manual field returns to automatic mode, its old
+  // contents must not block validation of the inputs used to compute it.
+  const next = { ...s };
+  if (s.autoClimbSpeed && !(s.climbSpeedEASMs > 0))
+    next.climbSpeedEASMs =
+      a.cleanStallEASMs ?? a.cleanStallCASMs ?? 50 * U.knot;
+  if (s.autoDescentSpeed && !(s.descentSpeedMs > 0))
+    next.descentSpeedMs = a.reference?.tasMs ?? 100 * U.knot;
+  if (s.autoDescentFuel && !(s.descentFuelM3s >= 0)) next.descentFuelM3s = 0;
+  const departure = s.atmosphere.fieldElevationM,
+    destination = departure + s.destinationDeltaM;
+  if (
+    destination < -2000 ||
+    destination > s.altitudeM ||
+    validateScenario(a, next).length
+  )
+    return next;
+  try {
+    const m = aeroModel(a, stock, s);
+    const mass = loading(a, s, Math.max(0, s.fuelM3 - s.taxiFuelM3)).massKg;
+    const cruiseAt = atmosphereAt(s.atmosphere, s.altitudeM);
+    const margin = 1.2 * stallEAS(mass, a, m);
+    const installed: Scenario = {
+      ...s,
+      manualPowerW: null,
+      manualFuelM3s: null,
+    };
+    if (s.autoClimbSpeed) {
+      const at = atmosphereAt(s.atmosphere, (departure + s.altitudeM) / 2);
+      const best = bestClimb(a, e, m, mass, at, installed, stock);
+      const upper =
+        Math.min(speedLimit(a, cruiseAt), modelSpeedBound(cruiseAt)) *
+        Math.sqrt(cruiseAt.densityRatio);
+      next.climbSpeedEASMs = Math.max(
+        margin + 0.01,
+        Math.min(
+          upper * 0.98,
+          (best?.speedMs ?? 0) * Math.sqrt(at.densityRatio),
+        ),
+      );
+    }
+    if (!s.autoDescentSpeed && !s.autoDescentFuel) return next;
+    const at = atmosphereAt(s.atmosphere, (destination + s.altitudeM) / 2);
+    const end = atmosphereAt(s.atmosphere, destination);
+    const count = a.engineCount ?? 1,
+      available = availablePower(e, at, installed) ?? 0;
+    const cruise = solveCruise(a, e, m, mass, cruiseAt, installed);
+    const eta = clamp(
+      cruise?.propeller.efficiency ?? s.propEfficiency,
+      0.4,
+      0.94,
+    );
+    const gravity = mass * U.g * s.descentRateMs;
+    const dragPower = (v: number) => requiredPower(v, mass, a, m, at, 1);
+    if (s.autoDescentSpeed) {
+      // Split the potential-energy release between higher speed and reduced power.
+      const target =
+        0.65 * (cruise?.powerW ?? available * count) * eta + 0.5 * gravity;
+      let lo = margin / Math.sqrt(cruiseAt.densityRatio),
+        hi =
+          0.98 *
+          Math.min(
+            modelSpeedBound(cruiseAt),
+            speedLimit(a, end),
+            speedLimit(a, cruiseAt),
+          );
+      for (let i = 0; i < 32 && hi > lo; i++) {
+        const v = (lo + hi) / 2;
+        if (dragPower(v) < target) lo = v;
+        else hi = v;
+      }
+      next.descentSpeedMs = lo;
+    }
+    if (s.autoDescentFuel) {
+      const required = (dragPower(next.descentSpeedMs) - gravity) / eta / count;
+      const floor = e.kind === "turboprop" ? 0 : 0.08 * e.ratedPowerW;
+      next.descentFuelM3s =
+        count * fuelFlow(clamp(required, floor, available), e, installed);
+    }
+  } catch {
+    // Keep editable fields during invalid intermediate inputs. planTrip reports the cause.
+  }
+  return next;
+}
 
 export interface ProfilePoint {
   altitudeM: number;
@@ -154,9 +254,34 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       error: "Wind prevents forward progress in cruise.",
       summary: null,
     };
-  // Descent holds the initial cruise TAS used to budget its ground distance.
+  const descentGroundSpeed =
+    Math.sqrt(s.descentSpeedMs ** 2 - s.descentRateMs ** 2) + s.windMs;
+  if (destinationM < s.altitudeM && !(descentGroundSpeed > 0))
+    return {
+      points,
+      error: "Check descent speed, rate and wind for forward progress.",
+      summary: null,
+    };
+  if (
+    destinationM < s.altitudeM &&
+    (s.descentSpeedMs * Math.sqrt(at.densityRatio) <
+      1.2 * stallEAS(initial.massKg - burn * s.fuelDensityKgM3, a, model) ||
+      s.descentSpeedMs >
+        Math.min(
+          speedLimit(a, at),
+          speedLimit(a, atmosphereAt(s.atmosphere, destinationM)),
+          modelSpeedBound(at),
+        ))
+  )
+    return {
+      points,
+      error: "Descent TAS is outside the modeled speed limits.",
+      summary: null,
+    };
   const descentSeconds = (s.altitudeM - destinationM) / s.descentRateMs;
-  const descentDistance = groundSpeed * descentSeconds;
+  const descentDistance = descentSeconds
+    ? descentGroundSpeed * descentSeconds
+    : 0;
   const cruiseDistance = s.missionDistanceM - distance - descentDistance;
   if (cruiseDistance < 0)
     return {
@@ -231,7 +356,7 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
         ? destinationM
         : s.altitudeM - ((s.altitudeM - destinationM) * i) / descentSteps,
       last ? "Arrival" : "Descent",
-      cruise.speedMs,
+      s.descentSpeedMs,
     );
   }
   const reserveM3 = cruise.fuelM3s * s.reserveSeconds;

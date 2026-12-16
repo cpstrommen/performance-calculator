@@ -107,6 +107,7 @@ export function propellerPoint(
   speed: number,
   requested: number,
   maximum = e.ratedPowerW,
+  optimize = false,
 ): PropellerPoint {
   const p = propellers.find((p) => p.id === s.propellerId)!;
   const diameter = s.propDiameterM,
@@ -167,7 +168,64 @@ export function propellerPoint(
     }
     return { ...evaluate((lo + hi) / 2, pitch), state };
   };
-  if (s.propControl !== "constant-speed")
+  if (optimize && s.propControl !== "fixed" && requested > 0) {
+    // The blade map is piecewise linear in pitch. Invert each feasible
+    // power interval, then compare thrust at equal delivered shaft power.
+    let best: PropellerPoint | undefined;
+    const sample = (rpm: number) => {
+      if (rpm < 300 || rpm > maxRPM || powerAt(rpm) < requested - 1e-6) return;
+      const n = rpm / 60,
+        j = speed / (n * diameter);
+      const cp = requested / (at.density * n ** 3 * diameter ** 5);
+      let left = s.propMinPitchDeg,
+        lo = coefficients(p, left, j).cp;
+      while (left < s.propMaxPitchDeg) {
+        const right = Math.min(
+          s.propMaxPitchDeg,
+          (Math.floor(left / 5) + 1) * 5,
+        );
+        const hi = coefficients(p, right, j).cp;
+        if (lo <= cp && cp <= hi && hi > lo) {
+          const result = evaluate(
+            rpm,
+            left + ((right - left) * (cp - lo)) / (hi - lo),
+          );
+          if (!best || result.thrustN > best.thrustN)
+            best = { ...result, state: "Optimized" };
+        }
+        left = right;
+        lo = hi;
+      }
+    };
+    const minimum = Math.max(
+      300,
+      e.maxShaftTorqueNm !== undefined
+        ? (requested * 60) /
+            (2 * Math.PI * e.maxShaftTorqueNm * s.reductionRatio)
+        : ((requested / maximum) *
+            Math.min(e.ratedRPM ?? 2700, normalizerRPM) *
+            0.95) /
+            s.reductionRatio,
+    );
+    const step = (maxRPM - minimum) / 12;
+    if (step >= 0) {
+      sample(Math.min(s.propRPM, maxRPM));
+      for (let i = 0; i <= 12; i++)
+        sample(i === 12 ? maxRPM : minimum + i * step);
+      for (let width = step / 2; best && width > 0.5; width /= 2) {
+        const center: number = best.rpm;
+        sample(center - width);
+        sample(center + width);
+      }
+    }
+    if (best) return best;
+    // If the requested power cannot be absorbed, solve at the governing
+    // stops and report the resulting limitation via the regular model.
+  }
+  if (
+    s.propControl !== "constant-speed" &&
+    !(optimize && s.propControl !== "fixed")
+  )
     return fixed(
       s.propPitchDeg,
       s.propControl === "variable-pitch" ? "Pitch selected" : "Fixed pitch",

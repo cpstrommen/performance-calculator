@@ -14,7 +14,7 @@ import { defaultIcingSettings, validateIcing } from "./icing";
 import type { IcingSettings } from "./icing";
 
 export const TOOL_STORAGE = "aerfec.flight-tools.v1";
-const sessionVersion = 3;
+const sessionVersion = 4;
 export const standardWindowIds = [
   "c-continuous",
   "c-intermittent",
@@ -39,7 +39,7 @@ function defaults(): ToolSession {
       values: { ...defaultCalculatorState.values },
     },
     calculatorPoint: null,
-    visibleIcing: [...standardWindowIds, "engine-ice"],
+    visibleIcing: [...standardWindowIds],
   };
 }
 export function readToolSession(): ToolSession {
@@ -48,7 +48,7 @@ export function readToolSession(): ToolSession {
     const raw = localStorage.getItem(TOOL_STORAGE);
     if (!raw) return result;
     const saved = JSON.parse(raw);
-    if (!saved || ![1, 2, sessionVersion].includes(saved.version))
+    if (!saved || ![1, 2, 3, sessionVersion].includes(saved.version))
       return result;
     const settings = {
       ...result.settings,
@@ -105,12 +105,13 @@ export function readToolSession(): ToolSession {
       };
     }
     // Adopt the new layer defaults once, keeping older aircraft and probe inputs.
-    if (saved.version < sessionVersion)
+    if (saved.version < 3)
       result.icing.includeExtension = defaultIcingSettings.includeExtension;
     else if (Array.isArray(saved.visibleIcing))
       result.visibleIcing = saved.visibleIcing.filter(
         (id: unknown) =>
           typeof id === "string" &&
+          !(saved.version === 3 && id === "engine-ice") &&
           (standardWindowIds.includes(id) ||
             testLayers.some((layer) => layer.id === id)),
       );

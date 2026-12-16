@@ -379,11 +379,14 @@ export function probeCondition(point: AirDataPoint, settings: IcingSettings) {
   };
 }
 export function probeAltitudeClass(cruiseAltitudeFt: number) {
-  return cruiseAltitudeFt <= 23000
-    ? "1"
-    : cruiseAltitudeFt <= 31000
-      ? "2 (2a / 2b by application)"
-      : cruiseAltitudeFt <= 42000
-        ? "3"
-        : "4";
+  if (!Number.isFinite(cruiseAltitudeFt) || cruiseAltitudeFt < 0) return null;
+  return (
+    icing.probeAltitudeClasses
+      .find(
+        ([, limit]) =>
+          limit === null ||
+          (typeof limit === "number" && cruiseAltitudeFt <= limit),
+      )?.[0]
+      ?.toString() ?? null
+  );
 }

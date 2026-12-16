@@ -1,5 +1,6 @@
 export type Units = "aviation" | "imperial" | "metric";
-export type Objective = "selected" | "range" | "endurance" | "fast";
+export type Objective =
+  "selected" | "controls" | "optimized" | "range" | "endurance" | "fast";
 export type Mixture = "economy" | "power" | "rich";
 export interface Source {
   title: string;
@@ -145,6 +146,8 @@ export interface Scenario {
   reserveSeconds: number;
   powerFraction: number;
   objective: Objective;
+  manifoldPressurePa: number;
+  ratedManifoldPa: number;
   mixture: Mixture;
   bsfcLbHpHr: number;
   propEfficiency: number;
@@ -171,6 +174,10 @@ export interface Scenario {
   bankDeg: number;
   taxiFuelM3: number;
   destinationDeltaM: number;
+  autoClimbSpeed: boolean;
+  autoDescentSpeed: boolean;
+  autoDescentFuel: boolean;
+  descentSpeedMs: number;
   descentRateMs: number;
   descentFuelM3s: number;
 }
@@ -232,6 +239,7 @@ export interface PropellerPoint {
   advanceRatio: number;
   tipMach: number;
   state:
+    | "Optimized"
     | "Governing"
     | "Fixed pitch"
     | "Pitch selected"

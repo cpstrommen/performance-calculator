@@ -121,7 +121,7 @@ test("accepts non-ISA input combinations, rejects conflicts and transfers the ac
   await page
     .getByRole("button", { name: "Show in Icing", exact: true })
     .click();
-  await expect(page.getByTestId("inspected-airdata")).toContainText("-10");
+  await expect(page.getByTestId("airdata-sat")).toHaveValue("-10");
   expect(
     Number(
       await page
@@ -131,7 +131,7 @@ test("accepts non-ISA input combinations, rejects conflicts and transfers the ac
   ).toBeCloseTo(14.624, 2);
 });
 
-test("clicks an icing point, changes droplet size, and supports a custom AS5562 probe case", async ({
+test("clicks an icing point, changes droplet size, and supports a custom freestream probe case", async ({
   page,
 }) => {
   await navigate(page, "Icing");
@@ -252,6 +252,14 @@ test("keeps both Appendix D intervals shaded and inspectable", async ({
     if (h !== 35000)
       expect(Number(await row.nth(4).innerText())).toBeGreaterThan(0);
   }
+  // A warmer profile crosses the cold edge at neither end of the ISA gap.
+  await page.getByLabel("ISA temperature offset", { exact: true }).fill("5");
+  await expect(page.locator('[data-icing-window="d-crystal"] > g')).toHaveCount(
+    1,
+  );
+  await expect(
+    page.locator('[data-icing-condition="d-crystal"] td').nth(1),
+  ).toHaveText("Inside");
 });
 
 test("converts air flux and mixed-unit inputs, chart points and icing distances without changing the solution", async ({
@@ -491,15 +499,7 @@ test("clips crystal shading to a GA ceiling and persists optional layers", async
   await page.reload();
   for (const layer of await tests.getByRole("checkbox").all())
     await expect(layer).toBeChecked();
-  for (const name of [
-    "engine-glaze",
-    "engine-rime",
-    "amc-mixed",
-    "amc-glaciated",
-    "heavy-rain",
-    "b-rain",
-    "b-hail",
-  ])
+  for (const name of ["engine-glaze", "engine-rime", "b-rain", "b-hail"])
     await expect(
       chart.locator('[data-icing-window="' + name + '"]'),
     ).toBeVisible();
@@ -556,7 +556,7 @@ test("applies the requested layer defaults once to older sessions", async ({
     true,
     true,
     true,
-    true,
+    false,
     false,
     false,
     false,
@@ -620,6 +620,8 @@ test("paints both Appendix D regions and confines all fills to the E175 outline"
         [0.04, 14500],
         [0.7, 43000],
         [0.88, 20000],
+        [0.4, 8300], // rain only
+        [0.4, 9550], // intersection of rain and probe
       ].map(([mach, h]) => {
         const x = left + ((right - left) * mach) / 0.9,
           y = bottom - ((bottom - top) * h) / 45000;
@@ -647,13 +649,30 @@ test("paints both Appendix D regions and confines all fills to the E175 outline"
     a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
   for (const i of [0, 1])
     expect(difference(enabled[i], disabled[i])).toBeGreaterThan(3);
-  expect(enabled.slice(2)).toEqual(disabled.slice(2));
+  expect(enabled.slice(2, 7)).toEqual(disabled.slice(2, 7));
   const layers = await page.locator(".icing-layer-controls input").all();
   for (const input of layers) await input.check();
   const all = await samples();
   for (const input of layers) await input.uncheck();
   const none = await samples();
-  expect(all.slice(3)).toEqual(none.slice(3));
+  expect(all.slice(3, 6)).toEqual(none.slice(3, 6));
+  expect(all[0]).toEqual(none[0]);
+  expect(all[6]).toEqual(none[6]);
+  expect(difference(all[7], none[7])).toBeGreaterThan(3);
+  // A filter alone paints nothing. Apply each to a cloud that spans both edges.
+  const probe = page.getByRole("checkbox", { name: /AMC 25.1324/ });
+  const rain = page.getByRole("checkbox", { name: /25.1323/ });
+  await probe.check();
+  expect(await samples()).toEqual(none);
+  await layers[0].check();
+  const probeOnly = await samples();
+  expect(probeOnly[6]).toEqual(none[6]);
+  expect(difference(probeOnly[0], none[0])).toBeGreaterThan(2);
+  await probe.uncheck();
+  await rain.check();
+  const rainOnly = await samples();
+  expect(rainOnly[0]).toEqual(none[0]);
+  expect(difference(rainOnly[6], none[6])).toBeGreaterThan(2);
 });
 
 test("shares the speed axis and preserves a supersonic inspection across conversions", async ({
@@ -702,4 +721,98 @@ test("shares the speed axis and preserves a supersonic inspection across convers
   await axis("Mach").click();
   await expect(speed("Mach")).toHaveValue("2");
   await expect(altitude).toHaveValue("55000");
+});
+
+test("edits a calculator handoff in either inspector and recalculates the plotted point", async ({
+  page,
+}) => {
+  await navigate(page, "Calculator");
+  await page.getByRole("button", { name: "Show in Icing" }).click();
+  const field = (key: string) => page.getByTestId("airdata-" + key);
+  await expect(
+    page.locator(".inspection-panel .airdata-grid input"),
+  ).toHaveCount(8);
+  await field("pressureAltitude").fill("15000");
+  await field("ktas").fill("280");
+  await field("sat").fill("-10");
+  await expect(page.getByLabel("Assume ISA")).not.toBeChecked();
+  await expect(field("mach")).toHaveAttribute("data-value-kind", "calculated");
+  expect(Number(await field("mach").inputValue())).toBeCloseTo(0.44295, 4);
+  await expect(page.getByTestId("calculator-marker")).toBeVisible();
+  await expect(page.getByTestId("icing-conditions")).toBeVisible();
+  const tat = Number(await field("tat").inputValue());
+  await navigate(page, "Envelope");
+  await page.getByLabel("TAT recovery factor").fill("0.9");
+  expect(Number(await field("tat").inputValue())).toBeLessThan(tat);
+  await field("massFlux").fill("25");
+  await expect(field("ktas")).toHaveAttribute("data-value-kind", "calculated");
+  await navigate(page, "Calculator");
+  await expect(field("massFlux")).toHaveValue("25");
+  await navigate(page, "Envelope");
+  await page.getByRole("button", { name: "Clear inputs" }).click();
+  await expect(page.getByTestId("calculator-marker")).toHaveCount(0);
+  await field("mach").fill("0.55");
+  await expect(page.getByTestId("airdata-status")).toContainText("Enter three");
+  await field("sat").fill("-12");
+  await field("densityAltitude").fill("18000");
+  await expect(page.getByTestId("calculator-marker")).toBeVisible();
+});
+
+test("local probe cases use a temporary atmosphere and stay out of the saved session", async ({
+  page,
+}) => {
+  await navigate(page, "Icing");
+  const panel = page.getByTestId("probe-reference");
+  const field = (label: string) => panel.getByLabel(label, { exact: true });
+  const saved = () =>
+    page.evaluate(() => localStorage.getItem("aerfec.flight-tools.v1"));
+  const before = await saved();
+  expect(before).toBeTruthy();
+  await field("Application cruise altitude").fill("27000");
+  await expect(panel.getByText(/Choose 2a or 2b/)).toBeVisible();
+  await field("Probe class").selectOption("3");
+  const data = {
+    format: "aerfec-probe-v1",
+    review: { mach: 0.5, speedRatio: 0.8, machDrop: 0.15 },
+    cases: [
+      {
+        name: "Synthetic",
+        kind: "mixed",
+        group: "3",
+        pitot: [0, 9, -9],
+        combined: [0, 8, -8],
+        altitudeFt: 19000,
+        ktas: 230,
+        sat: -15,
+        mach: 0.37,
+        mmd: [120, 180],
+        mvd: [25, 25],
+        stages: [{ lwc: 0.7, iwc: 2.2, seconds: 90 }],
+      },
+    ],
+  };
+  await field("Local reference cases").setInputFiles({
+    name: "synthetic.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(data)),
+  });
+  await expect(panel.getByText("0°, 9°, -9°")).toBeVisible();
+  await field("Probe type").selectOption("combined");
+  await expect(panel.getByText("0°, 8°, -8°")).toBeVisible();
+  const local = panel.getByTestId("probe-stages").locator("tbody td").nth(4);
+  await expect(local).toHaveText("—");
+  await field("Case concentration factor").fill("1.5");
+  await expect(local).toHaveText("1.05 / 3.3");
+  await field("Tunnel constraint").selectOption("speed");
+  await field("Tunnel TAS").fill("150");
+  await expect(panel.getByRole("alert")).toContainText("Re-evaluate");
+  await panel.getByRole("button", { name: "Plot tunnel point" }).click();
+  await expect(page.getByTestId("airdata-ktas")).toHaveValue(/^150(\.0*)?$/);
+  expect(await saved()).toBe(before);
+  await panel.getByRole("button", { name: "Unload cases" }).click();
+  await expect(field("Local reference cases")).toBeVisible();
+  await expect(
+    page.getByLabel("ISA temperature offset", { exact: true }),
+  ).toHaveValue(/^0(\.0*)?$/);
+  await expect(panel.getByTestId("probe-stages")).toHaveCount(0);
 });
