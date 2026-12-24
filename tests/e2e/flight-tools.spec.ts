@@ -1,3 +1,4 @@
+import required from "../../data/catalog-requirements.json" with { type: "json" };
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
@@ -178,7 +179,7 @@ test("every envelope catalog make and model renders without invalid SVG coordina
   page,
 }) => {
   await navigate(page, "Envelope");
-  test.setTimeout(90000);
+  test.setTimeout(180000);
   const makes = await page
     .getByLabel("Aircraft make", { exact: true })
     .locator("option")
@@ -331,7 +332,7 @@ test("finds a variant across makes, shares it with Icing and preserves the GA-on
   await navigate(page, "Performance");
   await expect(
     page.getByLabel("Reference aircraft", { exact: true }).locator("option"),
-  ).toHaveCount(212);
+  ).toHaveCount(Object.values(required.aircraft).flat().length);
 });
 
 test("transfers scenario cruise and the full trip and shows actual loading endpoints", async ({
@@ -353,6 +354,9 @@ test("transfers scenario cruise and the full trip and shows actual loading endpo
       .click();
     await expect(page.getByTestId("scenario-marker")).toBeVisible();
     await expect(
+      page.getByRole("heading", { name: "Flight Condition", exact: true }),
+    ).toBeVisible();
+    await expect(
       page.getByLabel("Aircraft model", { exact: true }),
     ).toHaveValue("RV-7");
     expect(
@@ -363,13 +367,46 @@ test("transfers scenario cruise and the full trip and shows actual loading endpo
     await navigate(page, "Performance");
   }
   await navigate(page, "Climb & Trip");
-  await page.getByLabel("Dest Elev − Dep Elev").fill("2500");
+  await page.getByLabel("Dep Elev", { exact: true }).fill("1250");
+  await page.getByLabel("Dest Elev").fill("2500");
+  await page.getByLabel("Descent speed (TAS)", { exact: true }).fill("145");
   await expect(page.locator("tbody tr").last()).toContainText("2,500");
   await page
     .getByRole("button", { name: "View in Envelope", exact: true })
     .click();
   const trace = page.getByTestId("trip-trace");
   await expect(trace.locator("path")).toHaveCount(3);
+  for (const axis of ["KTAS", "KCAS", "Mach"]) {
+    await page
+      .getByRole("group", { name: "Horizontal axis" })
+      .getByRole("button", { name: axis, exact: true })
+      .click();
+    const { top, middle, end, cruise, start } = await trace.evaluate((g) => {
+      const path = (phase: string) =>
+        g.querySelector<SVGPathElement>(`[data-phase="${phase}"]`)!;
+      const descent = path("Descent");
+      const x = (fraction: number) =>
+        descent.getPointAtLength(descent.getTotalLength() * fraction).x;
+      return {
+        top: x(0),
+        middle: x(0.5),
+        end: x(1),
+        cruise: path("Cruise").getPointAtLength(0).y,
+        start: descent.getPointAtLength(0).y,
+      };
+    });
+    expect(start).toBeCloseTo(cruise, 3);
+    if (axis === "KTAS") {
+      expect(top).toBeCloseTo(middle, 3);
+      expect(top).toBeCloseTo(end, 3);
+    } else if (axis === "KCAS") {
+      expect(top).toBeLessThan(middle);
+      expect(middle).toBeLessThan(end);
+    } else {
+      expect(top).toBeGreaterThan(middle);
+      expect(middle).toBeGreaterThan(end);
+    }
+  }
   expect(
     Number(await trace.locator("circle").first().getAttribute("cy")),
   ).toBeGreaterThan(
@@ -384,7 +421,7 @@ test("transfers scenario cruise and the full trip and shows actual loading endpo
     Number(await takeoff.getAttribute("cy")),
   );
   await navigate(page, "Climb & Trip");
-  await page.getByLabel("Dest Elev − Dep Elev").fill("9500");
+  await page.getByLabel("Dest Elev").fill("9500");
   await expect(
     page.getByRole("button", { name: "View in Envelope", exact: true }),
   ).toBeDisabled();
@@ -758,61 +795,14 @@ test("edits a calculator handoff in either inspector and recalculates the plotte
   await expect(page.getByTestId("calculator-marker")).toBeVisible();
 });
 
-test("local probe cases use a temporary atmosphere and stay out of the saved session", async ({
+test("hides the parked probe panel but keeps the FAA water calculator", async ({
   page,
 }) => {
   await navigate(page, "Icing");
-  const panel = page.getByTestId("probe-reference");
-  const field = (label: string) => panel.getByLabel(label, { exact: true });
-  const saved = () =>
-    page.evaluate(() => localStorage.getItem("aerfec.flight-tools.v1"));
-  const before = await saved();
-  expect(before).toBeTruthy();
-  await field("Application cruise altitude").fill("27000");
-  await expect(panel.getByText(/Choose 2a or 2b/)).toBeVisible();
-  await field("Probe class").selectOption("3");
-  const data = {
-    format: "aerfec-probe-v1",
-    review: { mach: 0.5, speedRatio: 0.8, machDrop: 0.15 },
-    cases: [
-      {
-        name: "Synthetic",
-        kind: "mixed",
-        group: "3",
-        pitot: [0, 9, -9],
-        combined: [0, 8, -8],
-        altitudeFt: 19000,
-        ktas: 230,
-        sat: -15,
-        mach: 0.37,
-        mmd: [120, 180],
-        mvd: [25, 25],
-        stages: [{ lwc: 0.7, iwc: 2.2, seconds: 90 }],
-      },
-    ],
-  };
-  await field("Local reference cases").setInputFiles({
-    name: "synthetic.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify(data)),
-  });
-  await expect(panel.getByText("0°, 9°, -9°")).toBeVisible();
-  await field("Probe type").selectOption("combined");
-  await expect(panel.getByText("0°, 8°, -8°")).toBeVisible();
-  const local = panel.getByTestId("probe-stages").locator("tbody td").nth(4);
-  await expect(local).toHaveText("—");
-  await field("Case concentration factor").fill("1.5");
-  await expect(local).toHaveText("1.05 / 3.3");
-  await field("Tunnel constraint").selectOption("speed");
-  await field("Tunnel TAS").fill("150");
-  await expect(panel.getByRole("alert")).toContainText("Re-evaluate");
-  await panel.getByRole("button", { name: "Plot tunnel point" }).click();
-  await expect(page.getByTestId("airdata-ktas")).toHaveValue(/^150(\.0*)?$/);
-  expect(await saved()).toBe(before);
-  await panel.getByRole("button", { name: "Unload cases" }).click();
-  await expect(field("Local reference cases")).toBeVisible();
+  await expect(page.getByTestId("probe-reference")).toHaveCount(0);
   await expect(
-    page.getByLabel("ISA temperature offset", { exact: true }),
-  ).toHaveValue(/^0(\.0*)?$/);
-  await expect(panel.getByTestId("probe-stages")).toHaveCount(0);
+    page.getByRole("heading", {
+      name: "FAA Peak Water and Custom Probe Cases",
+    }),
+  ).toBeVisible();
 });

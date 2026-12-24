@@ -55,32 +55,32 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --text: #1f1f1f;
-  --background: #fff;
-  --border: #d0d0d0;
-  --muted: #626262;
-  --panel: #fff;
-  --sidebar: #fff;
+  --background: #e5e7e9;
+  --border: #bfc3c7;
+  --muted: #5c5c5c;
+  --panel: #ebedef;
+  --sidebar: var(--background);
   --accent: #294b78;
-  --button-background: #fff;
-  --button-hover: #f0f0f0;
+  --button-background: var(--background);
+  --button-hover: #d7dadd;
   --selected-background: #1f1f1f;
-  --selected-text: #fff;
+  --selected-text: #f3f4f5;
   --text-secondary: #444;
   --text-subtle: #555;
-  --text-dim: #666;
-  --separator: #ddd;
-  --input-background: #fff;
-  --input-border: #c4c4c4;
+  --text-dim: #606060;
+  --separator: #cdd0d3;
+  --input-background: #f0f1f2;
+  --input-border: #b4b8bc;
   --focus: #294b78;
   --badge-border: #b8b8b8;
   --warning-border: #cdb783;
-  --warning-background: #fff8eb;
+  --warning-background: #f2eadd;
   --error-border: #c79797;
-  --error-background: #fff0f0;
-  --message-background: #f0f0f0;
-  --note-background: #f7f7f7;
+  --error-background: #f2e3e3;
+  --message-background: #dfe2e5;
+  --note-background: var(--panel);
   --note-border: #888;
-  --table-border: #ddd;
+  --table-border: var(--separator);
   --positive: #35663a;
   --negative: #9c3434;
   --chart-reference: #737373;
@@ -240,7 +240,7 @@ small,
   text-underline-offset: 3px;
 }
 .page-intro {
-  padding: 8px 22px;
+  margin-left: auto;
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -278,7 +278,16 @@ small,
   border-bottom: 1px solid var(--border);
   gap: 4px;
 }
+.view-tabs {
+  display: flex;
+  flex: 1;
+  gap: inherit;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
 .main-tabs button {
+  flex-shrink: 0;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -286,13 +295,9 @@ small,
   padding: 10px 16px;
   color: var(--muted);
 }
-.main-tabs button.active {
+.main-tabs button[aria-current="page"] {
   border-bottom-color: var(--text);
   color: var(--text);
-}
-.tab-number,
-.tab-count {
-  display: none;
 }
 .workspace {
   display: grid;
@@ -1061,17 +1066,18 @@ input[type="checkbox"] {
   .header-actions button span {
     display: none;
   }
-  .page-intro {
-    padding: 7px 12px;
-  }
   .main-tabs {
     padding: 0 6px;
     gap: 0;
-    justify-content: space-between;
   }
   .main-tabs button {
     font-size: 0.769231rem;
     padding: 10px 8px;
+  }
+  .main-tabs > button {
+    border-left: 1px solid var(--border);
+    box-shadow: -6px 0 6px var(--background);
+    position: relative;
   }
   .workspace {
     display: block;
@@ -1294,22 +1300,6 @@ input[type="checkbox"] {
   padding: 30px;
 }
 
-@media (min-width: 1400px) {
-  .app-shell {
-    position: relative;
-  }
-  .page-intro {
-    position: absolute;
-    right: 0;
-    top: 72px;
-    padding: 0 22px;
-    z-index: 2;
-  }
-  .main-tabs {
-    padding-right: 300px;
-  }
-}
-
 .site-header {
   padding: 6px 22px;
   min-height: 66px;
@@ -1352,9 +1342,15 @@ input[type="checkbox"] {
   color: var(--text-subtle);
   max-width: 340px;
 }
-@media (min-width: 1400px) {
+@media (max-width: 1100px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
   .page-intro {
-    top: calc(var(--header-height) + 6px);
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 760px) {
@@ -1420,10 +1416,6 @@ input[type="checkbox"] {
   fill: var(--chart-marker);
 }
 @media (max-width: 760px) {
-  .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
   .brand {
     min-width: 0;
   }
@@ -1471,14 +1463,6 @@ input[type="checkbox"] {
   --icing-drizzle: #b17b16;
   --icing-rain: #bc4c4c;
   --icing-crystal: #16838c;
-}
-.main-tabs {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-.main-tabs button {
-  flex-shrink: 0;
 }
 .flight-tools,
 .airdata-calculator {
@@ -1686,9 +1670,6 @@ input[type="checkbox"] {
   }
 }
 @media (max-width: 760px) {
-  .main-tabs {
-    justify-content: flex-start;
-  }
   .envelope-controls,
   .icing-layer-controls,
   .envelope-summary {

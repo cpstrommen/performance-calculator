@@ -943,5 +943,271 @@
     "sources": [
       "CESSNA_172_TCDS"
     ]
+  },
+  {
+    "id": "a65",
+    "name": "Continental A-65",
+    "hp": 65,
+    "rpm": 2300,
+    "sources": [
+      "RU_8"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "c85",
+    "name": "Continental C-85",
+    "hp": 85,
+    "rpm": 2575,
+    "sources": [
+      "RU_310"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "c125",
+    "name": "Continental C-125",
+    "hp": 125,
+    "rpm": 2550,
+    "sources": [
+      "SWIFT_DATA"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "go300",
+    "name": "Continental GO-300",
+    "hp": 175,
+    "rpm": 3200,
+    "sources": [
+      "RU_279"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs.",
+    "reductionRatio": 1.3333333333333333
+  },
+  {
+    "id": "franklin165",
+    "name": "Franklin 6A4",
+    "hp": 165,
+    "rpm": 2800,
+    "sources": [
+      "STINSON_DATA"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "franklin150",
+    "name": "Franklin 6A4",
+    "hp": 150,
+    "rpm": 2600,
+    "sources": [
+      "STINSON_DATA"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "jacobs300",
+    "name": "Jacobs R-755 reference",
+    "hp": 300,
+    "rpm": 2200,
+    "sources": [
+      "RU_236"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs.",
+    "category": "Other"
+  },
+  {
+    "id": "w670",
+    "name": "Continental W-670 reference",
+    "hp": 220,
+    "rpm": 2075,
+    "sources": [
+      "STEARMAN_DATA"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs.",
+    "category": "Other"
+  },
+  {
+    "id": "ae300",
+    "name": "Austro AE300",
+    "hp": 168,
+    "rpm": 3880,
+    "sources": [
+      "DA_NG"
+    ],
+    "kind": "turbo",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs.",
+    "reductionRatio": 1.69,
+    "automaticFuelControl": true,
+    "fuelDensityKgM3": 800,
+    "defaultBSFC": 0.38,
+    "criticalAltitudeM": 3048,
+    "category": "Electronic Ignition (Rotax et al)"
+  },
+  {
+    "id": "io390-c",
+    "name": "Lycoming IO-390-C",
+    "hp": 215,
+    "rpm": 2700,
+    "sources": [
+      "AOPA_CIRRUS_SR20"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "io240",
+    "name": "Continental IO-240-B",
+    "hp": 125,
+    "rpm": 2800,
+    "sources": [
+      "AOPA_DIAMOND_DA20"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "o290-d",
+    "name": "Lycoming O-290-D",
+    "hp": 125,
+    "rpm": 2600,
+    "sources": [
+      "RU_454"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "o235-112",
+    "name": "Lycoming O-235 · Tomahawk",
+    "hp": 112,
+    "rpm": 2600,
+    "sources": [
+      "RU_442"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "o235-108",
+    "name": "Lycoming O-235 · Colt",
+    "hp": 108,
+    "rpm": 2600,
+    "sources": [
+      "RU_452"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "o540-250",
+    "name": "Lycoming O-540 · Comanche",
+    "hp": 250,
+    "rpm": 2575,
+    "sources": [
+      "RU_405"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "io540-250",
+    "name": "Lycoming IO-540 · Aztec",
+    "hp": 250,
+    "rpm": 2575,
+    "sources": [
+      "RU_381"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "io360-195",
+    "name": "Continental IO-360 · Hawk XP",
+    "hp": 195,
+    "rpm": 2600,
+    "sources": [
+      "RU_282"
+    ],
+    "kind": "na",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "tsio520-325",
+    "name": "Continental TSIO-520 · 58P",
+    "hp": 325,
+    "rpm": 2700,
+    "sources": [
+      "RU_76"
+    ],
+    "kind": "turbo",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs.",
+    "criticalAltitudeM": 6100
+  },
+  {
+    "id": "tsio360-220",
+    "name": "Continental TSIO-360 · Seneca III",
+    "hp": 220,
+    "rpm": 2800,
+    "sources": [
+      "RU_385"
+    ],
+    "kind": "turbo",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs.",
+    "criticalAltitudeM": 4572
+  },
+  {
+    "id": "tsio550-k",
+    "name": "Continental TSIO-550-K",
+    "hp": 315,
+    "rpm": 2500,
+    "sources": [
+      "SR22T_DATA"
+    ],
+    "kind": "turbo",
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs.",
+    "criticalAltitudeM": 6096
+  },
+  {
+    "id": "o540-l3c5d",
+    "name": "Lycoming O-540-L3C5D · TR182",
+    "hp": 235,
+    "rpm": 2400,
+    "kind": "turbo",
+    "sources": [
+      "TR182_POH"
+    ],
+    "criticalAltitudeM": 3048,
+    "notes": "Turbocharged installation. 10,000 ft critical altitude is a modeling input."
+  },
+  {
+    "id": "a75",
+    "name": "Continental A-75",
+    "hp": 75,
+    "rpm": 2600,
+    "kind": "na",
+    "sources": [
+      "J5A"
+    ],
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "io520-k",
+    "name": "Continental IO-520-K · Viking",
+    "hp": 300,
+    "rpm": 2850,
+    "kind": "na",
+    "sources": [
+      "RU_41"
+    ],
+    "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
   }
 ]

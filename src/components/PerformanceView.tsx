@@ -557,7 +557,10 @@ export function MissionView({
           />
           <NumberField
             label="Descent fuel flow"
-            value={s.descentFuelM3s / u.flow}
+            value={
+              (s.autoDescentFuel && x ? x.descentFuelM3s : s.descentFuelM3s) /
+              u.flow
+            }
             automatic={s.autoDescentFuel}
             onAuto={() => set({ autoDescentFuel: true })}
             onChange={(n) =>
@@ -572,12 +575,43 @@ export function MissionView({
             unit={u.volumeName}
           />
           <NumberField
-            label="Dest Elev − Dep Elev"
-            value={s.destinationDeltaM / u.altitude}
-            onChange={(n) => set({ destinationDeltaM: n * u.altitude })}
+            label="Dep Elev"
+            value={s.atmosphere.fieldElevationM / u.altitude}
+            onChange={(n) =>
+              set({
+                atmosphere: {
+                  ...s.atmosphere,
+                  fieldElevationM: n * u.altitude,
+                },
+              })
+            }
+            unit={u.altitudeName}
+          />
+          <NumberField
+            label="Dest Elev"
+            value={s.destinationElevationM / u.altitude}
+            onChange={(n) => set({ destinationElevationM: n * u.altitude })}
             unit={u.altitudeName}
           />
         </div>
+        {(s.autoDescentSpeed || s.autoDescentFuel) && (
+          <p className="muted">
+            {s.autoDescentSpeed &&
+              "Auto speed shows top-of-descent TAS. The profile holds calibrated speed, then slows near the destination. "}
+            {s.autoDescentFuel && "Auto fuel flow is the descent average."}
+          </p>
+        )}
+        {x?.extraDrag && (
+          <p className="muted">
+            Parts of this descent require extra drag at idle.
+          </p>
+        )}
+        {x?.excessPower && (
+          <p className="notice">
+            Descent requires more than available power. Reduce speed or increase
+            descent rate.
+          </p>
+        )}
       </div>
       {result.error && (
         <div className="notice" role="status">

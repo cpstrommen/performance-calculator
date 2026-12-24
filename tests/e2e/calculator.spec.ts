@@ -57,7 +57,7 @@ test("every scoped aircraft profile produces a reference scenario", async ({
       options.map((o) => (o as HTMLOptionElement).value),
     );
   expect(ids.length).toBe(Object.values(required.aircraft).flat().length);
-  test.setTimeout(90000);
+  test.setTimeout(180000);
   for (const id of ids) {
     await page.getByLabel("Reference aircraft").selectOption(id);
     if (id === "subsonex")
@@ -69,10 +69,42 @@ test("every scoped aircraft profile produces a reference scenario", async ({
   }
 });
 
+test("keeps Datasets at the right edge of the ordered view tabs", async ({
+  page,
+}) => {
+  const nav = page.getByRole("navigation", { name: "Calculator views" });
+  const buttons = nav.getByRole("button");
+  await expect(buttons).toHaveText([
+    "Envelope",
+    "Icing",
+    "Performance",
+    "Climb & Trip",
+    "Weight & Balance",
+    "Calculator",
+    "Datasets",
+  ]);
+  const datasets = buttons.last();
+  const bounds = await nav.boundingBox();
+  const first = await buttons.first().boundingBox();
+  const last = await datasets.boundingBox();
+  expect(first!.y).toBe(last!.y);
+  expect(first!.x - bounds!.x).toBeLessThan(24);
+  expect(bounds!.x + bounds!.width - last!.x - last!.width).toBeLessThan(24);
+  await view(page, "Calculator");
+  await expect(datasets).toBeInViewport({ ratio: 1 });
+  await datasets.click();
+  await expect(page).toHaveURL(/#data$/);
+  await page.reload();
+  await expect(datasets).toHaveAttribute("aria-current", "page");
+  await expect(
+    page.getByRole("heading", { name: "Datasets", exact: true }),
+  ).toBeVisible();
+});
+
 test("searches the full catalog, exposes gap treatments, and reports held-out references", async ({
   page,
 }) => {
-  await view(page, "Data Library");
+  await view(page, "Datasets");
   await page.getByLabel("Search research catalog").fill("Maule");
   await expect(page.locator(".research-table tbody tr").first()).toContainText(
     "Maule",
@@ -270,7 +302,7 @@ test("changes governed RPM and manual pitch in the live solution and saves prope
 test("groups the expanded engine catalog and gives every shaft engine a working default", async ({
   page,
 }) => {
-  test.setTimeout(90000);
+  test.setTimeout(180000);
   await scenarioPanel(page);
   const select = page.getByLabel("Engine", { exact: true });
   await expect(select.locator("optgroup")).toHaveCount(5);
@@ -353,7 +385,7 @@ test("plots TAS against power setting and uses the AERFEC identity", async ({
     "Performance",
     "Climb & Trip",
     "Weight & Balance",
-    "Data Library",
+    "Datasets",
   ]) {
     await view(page, name);
     await expect(page.locator("body")).not.toContainText(
@@ -700,4 +732,32 @@ test("recalculates automatic trip settings and preserves overrides", async ({
     .getByRole("button", { name: "Auto Descent fuel flow", exact: true })
     .click();
   await expect(flow).not.toHaveValue("4");
+});
+
+test("keeps independent field elevations across units and saved sessions", async ({
+  page,
+}) => {
+  await scenarioPanel(page);
+  await view(page, "Climb & Trip");
+  const dep = page.getByLabel("Dep Elev", { exact: true }),
+    dest = page.getByLabel("Dest Elev", { exact: true });
+  await dep.fill("1500");
+  await dest.fill("2500");
+  await page.getByRole("button", { name: "Metric", exact: true }).click();
+  await expect(dep).toHaveValue("457.2");
+  await expect(dest).toHaveValue("762");
+  await dep.fill("900");
+  await expect(dest).toHaveValue("762");
+  await expect(
+    page.getByLabel("Departure elevation", { exact: true }),
+  ).toHaveValue("900");
+  await expect(page.locator(".autosave")).toHaveText("Saved on this device");
+  await page.reload();
+  await expect(dep).toHaveValue("900");
+  await expect(dest).toHaveValue("762");
+  await dest.fill("5000");
+  await expect(page.getByText(/Destination elevation must/)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "View in Envelope" }),
+  ).toBeDisabled();
 });

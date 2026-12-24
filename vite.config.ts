@@ -16,6 +16,7 @@ export default defineConfig({
         "*[Aa][Ss]5562*.[Pp][Dd][Ff]",
         "**/tmp/pdfs/**",
         "**/private-references/**",
+        "**/docs/PLAN.md",
       ],
     },
   },

@@ -20,6 +20,14 @@ def main():
     missing = sorted(required - air_ids) + sorted(set(manifest['engines']) - engine_ids)
     if missing:
         raise SystemExit('Missing requested catalog options: ' + ', '.join(missing))
+    fleet = read('piston-fleet.json')['ranking']
+    piston = {e['id'] for e in models['engines'] if e['kind'] in ('na', 'turbo')}
+    eligible = {a['id'] for a in models['aircraft'] if a['engineId'] in piston}
+    if (len(fleet) != 200 or len({r['model'] for r in fleet}) != 200
+            or len({r['id'] for r in fleet}) != 200
+            or any(r['id'] not in eligible & required or r['count'] <= 0 for r in fleet)
+            or sorted(fleet, key=lambda r: (-r['count'], r['model'])) != fleet):
+        raise SystemExit('Expected 200 unique ranked piston models with selectable aircraft.')
     catalog = read('catalog.json')
     sources = set(catalog['sources'])
     for item in models['aircraft'] + models['engines'] + read('propellers.json'):

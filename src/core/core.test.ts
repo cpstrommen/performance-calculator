@@ -381,29 +381,41 @@ describe("compressible airspeed and independent climb checks", () => {
     });
 });
 
-it("changes descent time, distance and landing fuel for a signed destination elevation change", () => {
+it("integrates a trip between independent field elevations", () => {
   const a = aircraft[0],
     e = engines.find((e) => e.id === a.engineId)!;
   const base = defaultScenario(a);
   for (const delta of [-500, 0, 2500]) {
-    const s = { ...base, destinationDeltaM: delta * U.ft };
+    const s = {
+      ...base,
+      atmosphere: { ...base.atmosphere, fieldElevationM: 1800 * U.ft },
+      destinationElevationM: delta * U.ft,
+    };
     const trip = mission(a, e, e, s);
+    expect(trip.points[0].altitudeM).toBe(1800 * U.ft);
     const arrival = trip.points.at(-1)!;
-    expect(arrival.altitudeM).toBeCloseTo(
-      s.atmosphere.fieldElevationM + s.destinationDeltaM,
-      8,
-    );
+    expect(arrival.altitudeM).toBeCloseTo(s.destinationElevationM, 8);
     const cruise = trip.points.filter((p) => p.phase === "Cruise").at(-1)!;
     const dt = (s.altitudeM - arrival.altitudeM) / s.descentRateMs;
     expect(arrival.timeSeconds - cruise.timeSeconds).toBeCloseTo(dt, 7);
     expect(arrival.fuelBurnM3 - cruise.fuelBurnM3).toBeCloseTo(
-      dt * s.descentFuelM3s,
+      dt * trip.summary!.descentFuelM3s,
       10,
     );
     expect(arrival.distanceM).toBeCloseTo(s.missionDistanceM, 5);
     expect(trip.summary!.landing.massKg).toBeCloseTo(arrival.massKg, 8);
   }
   const saved = saveEnvelope(base);
-  Reflect.deleteProperty(saved.scenario, "destinationDeltaM");
-  expect(decodeScenario(saved).scenario.destinationDeltaM).toBe(0);
+  Reflect.deleteProperty(saved.scenario, "destinationElevationM");
+  saved.scenario.atmosphere.fieldElevationM = 800;
+  expect(decodeScenario(saved).scenario.destinationElevationM).toBe(800);
+  const legacy = {
+    ...saved,
+    modelVersion: "2026.12.12.6",
+    scenario: { ...saved.scenario, destinationDeltaM: -350 },
+  };
+  expect(decodeScenario(legacy).scenario.destinationElevationM).toBe(450);
+  expect(decodeScenario(legacy).scenario).not.toHaveProperty(
+    "destinationDeltaM",
+  );
 });

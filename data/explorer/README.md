@@ -1,12 +1,12 @@
 # Independent flight-tools data
 
-Envelope and Icing offer **1,201 selections**. The [fleet selection table](FLEET.md) lists the 20 most represented ICAO types in each of four covered groups, based on a 14 December 2026 database snapshot. The count is a proxy for common types. It includes inactive registrations and does not establish a worldwide active-fleet ranking.
+Envelope and Icing offer **1,317 selections**. The [fleet selection table](FLEET.md) lists the 20 most represented ICAO types in each of four covered groups, based on a 14 December 2026 database snapshot. The count is a proxy for common types. It includes inactive registrations and does not establish a worldwide active-fleet ranking.
 
 | Data | How the chart uses it |
 | --- | --- |
 | [Detailed aircraft](aircraft.json) | 80 individual entries with their own notes and sources. The table below lists this base set. |
 | [Additional variants and families](families.json) | 95 selections inherit an existing model profile. 814 more selections use 256 sets of reference inputs, grouped by model and variant. |
-| [GA scenarios](../models.json) | All 212 aircraft appear automatically through the [one-way catalog adapter](../../src/tools/aircraft.ts). The performance selector continues to use its original catalog. |
+| [GA scenarios](../models.json) | All 328 aircraft appear automatically through the [one-way catalog adapter](../../src/tools/aircraft.ts). The performance selector draws only from the [scenario catalog](../../docs/CATALOG_COVERAGE.md). |
 | [Icing](icing.json) | FAA and EASA altitude and temperature polygons, rounded water-content curves and source links. Part 33 Appendix D and CS-25 Appendix P share the mixed-phase and ice-crystal window. |
 
 Each make, model and variant combination identifies a selectable entry. Entries can share the same chart shape. Some names identify marketed series, engine options or conversions. The list does not cover every customer code, modification or individual serial number.

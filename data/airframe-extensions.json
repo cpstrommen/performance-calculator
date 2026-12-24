@@ -374,7 +374,8 @@
     "emptyLb": 1450,
     "fuelGal": 48,
     "sources": [
-      "PIPER_28_TCDS"
+      "PIPER_28_TCDS",
+      "DESCENT_PA28_161"
     ],
     "propellerId": "sensenich-74-60",
     "seats": 4,
@@ -398,7 +399,8 @@
     "fuelGal": 48,
     "sources": [
       "PIPER_28_TCDS",
-      "PA28_POH"
+      "PA28_POH",
+      "DESCENT_PA28_181"
     ],
     "propellerId": "sensenich-76-60",
     "seats": 4,
@@ -4932,12 +4934,2738 @@
     "fuelBasis": "capacity",
     "retractable": false,
     "sources": [
-      "PIPER_28_TCDS"
+      "PIPER_28_TCDS",
+      "DESCENT_PA28_236"
     ],
     "dataBasis": "Nominal comparison configuration from the scoped family references; geometry, mass, tank and engine choices require variant/serial reconciliation. Empty mass is a class/example input. CD0 and loading coordinates are model defaults, not a digitized performance or CG chart.",
     "notes": [
       "Nominal comparison configuration from the scoped family references; geometry, mass, tank and engine choices require variant/serial reconciliation. Empty mass is a class/example input. CD0 and loading coordinates are model defaults, not a digitized performance or CG chart.",
       "The linked source establishes the model/family. No independent cruise calibration is claimed. Source-specific observations remain separately identified in the research register."
     ]
+  },
+  {
+    "id": "c120",
+    "name": "Cessna 120",
+    "family": "Cessna",
+    "engineId": "c85",
+    "wingAreaFt2": 159,
+    "spanFt": 33.33,
+    "grossLb": 1450,
+    "emptyLb": 818,
+    "fuelGal": 25,
+    "sources": [
+      "RU_310",
+      "AOPA_CESSNA_120_140",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c140",
+    "name": "Cessna 140",
+    "family": "Cessna",
+    "engineId": "c85",
+    "wingAreaFt2": 159,
+    "spanFt": 33.33,
+    "grossLb": 1450,
+    "emptyLb": 850,
+    "fuelGal": 25,
+    "sources": [
+      "RU_309",
+      "AOPA_CESSNA_120_140",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c140a",
+    "name": "Cessna 140A",
+    "family": "Cessna",
+    "engineId": "c90-12f",
+    "wingAreaFt2": 159,
+    "spanFt": 33.33,
+    "grossLb": 1500,
+    "emptyLb": 850,
+    "fuelGal": 25,
+    "sources": [
+      "RU_308",
+      "AOPA_CESSNA_120_140",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150",
+    "name": "Cessna 150",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1500,
+    "emptyLb": 962,
+    "fuelGal": 26,
+    "sources": [
+      "RU_307",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150d",
+    "name": "Cessna 150D",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 970,
+    "fuelGal": 26,
+    "sources": [
+      "RU_305",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150e",
+    "name": "Cessna 150E",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 970,
+    "fuelGal": 26,
+    "sources": [
+      "RU_305",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150f",
+    "name": "Cessna 150F",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 970,
+    "fuelGal": 26,
+    "sources": [
+      "RU_305",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150g",
+    "name": "Cessna 150G",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 970,
+    "fuelGal": 26,
+    "sources": [
+      "RU_305",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150h",
+    "name": "Cessna 150H",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 1065,
+    "fuelGal": 26,
+    "sources": [
+      "RU_303",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150j",
+    "name": "Cessna 150J",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 1065,
+    "fuelGal": 26,
+    "sources": [
+      "RU_303",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150k",
+    "name": "Cessna 150K",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 1065,
+    "fuelGal": 26,
+    "sources": [
+      "RU_303",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c150l",
+    "name": "Cessna 150L",
+    "family": "Cessna",
+    "engineId": "o200-a",
+    "wingAreaFt2": 160,
+    "spanFt": 32.67,
+    "grossLb": 1600,
+    "emptyLb": 1060,
+    "fuelGal": 26,
+    "sources": [
+      "RU_300",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172a",
+    "name": "Cessna 172A",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2200,
+    "emptyLb": 1260,
+    "fuelGal": 37,
+    "sources": [
+      "RU_296",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172b",
+    "name": "Cessna 172B",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2200,
+    "emptyLb": 1325,
+    "fuelGal": 42,
+    "sources": [
+      "RU_295",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172c",
+    "name": "Cessna 172C",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2250,
+    "emptyLb": 1330,
+    "fuelGal": 42,
+    "sources": [
+      "RU_294",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172d",
+    "name": "Cessna 172D",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1330,
+    "fuelGal": 42,
+    "sources": [
+      "RU_293",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172e",
+    "name": "Cessna 172E",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1330,
+    "fuelGal": 42,
+    "sources": [
+      "RU_293",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172f",
+    "name": "Cessna 172F",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1330,
+    "fuelGal": 42,
+    "sources": [
+      "RU_293",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172g",
+    "name": "Cessna 172G",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1330,
+    "fuelGal": 42,
+    "sources": [
+      "RU_293",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172h",
+    "name": "Cessna 172H",
+    "family": "Cessna",
+    "engineId": "o300-a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1330,
+    "fuelGal": 42,
+    "sources": [
+      "RU_293",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172i",
+    "name": "Cessna 172I",
+    "family": "Cessna",
+    "engineId": "o320-e2d",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1300,
+    "fuelGal": 42,
+    "sources": [
+      "RU_292",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172k",
+    "name": "Cessna 172K",
+    "family": "Cessna",
+    "engineId": "o320-e2d",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1315,
+    "fuelGal": 42,
+    "sources": [
+      "RU_286",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172l",
+    "name": "Cessna 172L",
+    "family": "Cessna",
+    "engineId": "o320-e2d",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2300,
+    "emptyLb": 1315,
+    "fuelGal": 42,
+    "sources": [
+      "RU_286",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "cr172k",
+    "name": "Cessna R172K",
+    "family": "Cessna",
+    "engineId": "io360-195",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2550,
+    "emptyLb": 1572,
+    "fuelGal": 52,
+    "sources": [
+      "RU_282",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c172rg",
+    "name": "Cessna 172RG",
+    "family": "Cessna",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2650,
+    "emptyLb": 1627,
+    "fuelGal": 66,
+    "sources": [
+      "RU_280",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.028,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "c175",
+    "name": "Cessna 175",
+    "family": "Cessna",
+    "engineId": "go300",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2350,
+    "emptyLb": 1312,
+    "fuelGal": 52,
+    "sources": [
+      "RU_279",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c175a",
+    "name": "Cessna 175A",
+    "family": "Cessna",
+    "engineId": "go300",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2350,
+    "emptyLb": 1312,
+    "fuelGal": 52,
+    "sources": [
+      "RU_279",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c180a",
+    "name": "Cessna 180A",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2650,
+    "emptyLb": 1555,
+    "fuelGal": 55,
+    "sources": [
+      "RU_270",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c180h",
+    "name": "Cessna 180H",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1525,
+    "fuelGal": 65,
+    "sources": [
+      "RU_269",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c180j",
+    "name": "Cessna 180J",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1701,
+    "fuelGal": 88,
+    "sources": [
+      "RU_507",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182",
+    "name": "Cessna 182",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2550,
+    "emptyLb": 1540,
+    "fuelGal": 55,
+    "sources": [
+      "RU_263",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182a",
+    "name": "Cessna 182A",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2650,
+    "emptyLb": 1560,
+    "fuelGal": 55,
+    "sources": [
+      "RU_262",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182b",
+    "name": "Cessna 182B",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2650,
+    "emptyLb": 1560,
+    "fuelGal": 55,
+    "sources": [
+      "RU_262",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182c",
+    "name": "Cessna 182C",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2650,
+    "emptyLb": 1560,
+    "fuelGal": 55,
+    "sources": [
+      "RU_262",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182d",
+    "name": "Cessna 182D",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2650,
+    "emptyLb": 1560,
+    "fuelGal": 55,
+    "sources": [
+      "RU_262",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182e",
+    "name": "Cessna 182E",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1610,
+    "fuelGal": 65,
+    "sources": [
+      "RU_261",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182f",
+    "name": "Cessna 182F",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1610,
+    "fuelGal": 65,
+    "sources": [
+      "RU_261",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182g",
+    "name": "Cessna 182G",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1610,
+    "fuelGal": 65,
+    "sources": [
+      "RU_261",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182h",
+    "name": "Cessna 182H",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1610,
+    "fuelGal": 65,
+    "sources": [
+      "RU_261",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182j",
+    "name": "Cessna 182J",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1620,
+    "fuelGal": 65,
+    "sources": [
+      "RU_260",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182k",
+    "name": "Cessna 182K",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1620,
+    "fuelGal": 65,
+    "sources": [
+      "RU_260",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182l",
+    "name": "Cessna 182L",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1620,
+    "fuelGal": 65,
+    "sources": [
+      "RU_260",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182m",
+    "name": "Cessna 182M",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1620,
+    "fuelGal": 65,
+    "sources": [
+      "RU_260",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182n",
+    "name": "Cessna 182N",
+    "family": "Cessna",
+    "engineId": "o470-r",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2950,
+    "emptyLb": 1640,
+    "fuelGal": 65,
+    "sources": [
+      "RU_259",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182q",
+    "name": "Cessna 182Q",
+    "family": "Cessna",
+    "engineId": "o470-u",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 2950,
+    "emptyLb": 1754,
+    "fuelGal": 92,
+    "sources": [
+      "RU_258",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "c182s",
+    "name": "Cessna 182S",
+    "family": "Cessna",
+    "engineId": "io540-ab1a5",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 3100,
+    "emptyLb": 1990,
+    "fuelGal": 92,
+    "sources": [
+      "AOPA_CESSNA_182",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "ctr182",
+    "name": "Cessna TR182",
+    "family": "Cessna",
+    "engineId": "o540-l3c5d",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 3100,
+    "emptyLb": 1846,
+    "fuelGal": 92,
+    "sources": [
+      "RU_254",
+      "FAA_FLEET",
+      "TR182_POH"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.028,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "ca185e",
+    "name": "Cessna A185E",
+    "family": "Cessna",
+    "engineId": "io520-d",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 3300,
+    "emptyLb": 1560,
+    "fuelGal": 65,
+    "sources": [
+      "RU_252",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 6,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "dataScope": "285 hp continuous comparison rating. Separate higher takeoff power is excluded."
+  },
+  {
+    "id": "c195",
+    "name": "Cessna 195",
+    "family": "Cessna",
+    "engineId": "jacobs300",
+    "wingAreaFt2": 218,
+    "spanFt": 36.17,
+    "grossLb": 3350,
+    "emptyLb": 2050,
+    "fuelGal": 80,
+    "sources": [
+      "RU_236",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 5,
+    "cd0": 0.037,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "ca188b",
+    "name": "Cessna A188B",
+    "family": "Cessna",
+    "engineId": "io520-d",
+    "wingAreaFt2": 207,
+    "spanFt": 41.67,
+    "grossLb": 4200,
+    "emptyLb": 2230,
+    "fuelGal": 54,
+    "sources": [
+      "RU_239",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 1,
+    "cd0": 0.049,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "dataScope": "285 hp continuous comparison rating. Separate higher takeoff power is excluded."
+  },
+  {
+    "id": "cu206f",
+    "name": "Cessna U206F",
+    "family": "Cessna",
+    "engineId": "io520-f",
+    "wingAreaFt2": 174,
+    "spanFt": 36,
+    "grossLb": 3600,
+    "emptyLb": 2002,
+    "fuelGal": 92,
+    "sources": [
+      "RU_226",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 6,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "dataScope": "285 hp continuous comparison rating. Separate higher takeoff power is excluded."
+  },
+  {
+    "id": "c210l",
+    "name": "Cessna 210L",
+    "family": "Cessna",
+    "engineId": "io520-l",
+    "wingAreaFt2": 175,
+    "spanFt": 36.75,
+    "grossLb": 3400,
+    "emptyLb": 1960,
+    "fuelGal": 90,
+    "sources": [
+      "RU_207",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 6,
+    "cd0": 0.025,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "ct210l",
+    "name": "Cessna T210L",
+    "family": "Cessna",
+    "engineId": "tsio520-r",
+    "wingAreaFt2": 175,
+    "spanFt": 36.75,
+    "grossLb": 3800,
+    "emptyLb": 2180,
+    "fuelGal": 90,
+    "sources": [
+      "RU_202",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 6,
+    "cd0": 0.025,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "ct210m",
+    "name": "Cessna T210M",
+    "family": "Cessna",
+    "engineId": "tsio520-r",
+    "wingAreaFt2": 175,
+    "spanFt": 36.75,
+    "grossLb": 3800,
+    "emptyLb": 2306,
+    "fuelGal": 90,
+    "sources": [
+      "RU_201",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 6,
+    "cd0": 0.025,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true,
+    "dataScope": "285 hp continuous comparison rating. Separate higher takeoff power is excluded."
+  },
+  {
+    "id": "c310q",
+    "name": "Cessna 310Q",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5300,
+    "emptyLb": 3214,
+    "fuelGal": 102,
+    "sources": [
+      "RU_173",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310r",
+    "name": "Cessna 310R",
+    "family": "Cessna",
+    "engineId": "io520-bb",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5500,
+    "emptyLb": 3603,
+    "fuelGal": 102,
+    "sources": [
+      "RU_172",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c340a",
+    "name": "Cessna 340A",
+    "family": "Cessna",
+    "engineId": "tsio520-be",
+    "wingAreaFt2": 184,
+    "spanFt": 38.08,
+    "grossLb": 5990,
+    "emptyLb": 4184,
+    "fuelGal": 102,
+    "sources": [
+      "RU_163",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c414",
+    "name": "Cessna 414",
+    "family": "Cessna",
+    "engineId": "tsio520-be",
+    "wingAreaFt2": 196,
+    "spanFt": 39.9,
+    "grossLb": 6350,
+    "emptyLb": 4039,
+    "fuelGal": 102,
+    "sources": [
+      "RU_156",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 8,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c414a",
+    "name": "Cessna 414A",
+    "family": "Cessna",
+    "engineId": "tsio520-be",
+    "wingAreaFt2": 215,
+    "spanFt": 44.13,
+    "grossLb": 6750,
+    "emptyLb": 4543,
+    "fuelGal": 213,
+    "sources": [
+      "RU_155",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 8,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c421b",
+    "name": "Cessna 421B",
+    "family": "Cessna",
+    "engineId": "gtsio520-s",
+    "wingAreaFt2": 196,
+    "spanFt": 41.4,
+    "grossLb": 7450,
+    "emptyLb": 4426,
+    "fuelGal": 175,
+    "sources": [
+      "RU_152",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 8,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true,
+    "dataScope": "Geared 375 hp class. Uses the catalog GTSIO-520-S rating and reduction as a proxy."
+  },
+  {
+    "id": "c421c",
+    "name": "Cessna 421C",
+    "family": "Cessna",
+    "engineId": "gtsio520-s",
+    "wingAreaFt2": 215,
+    "spanFt": 41.75,
+    "grossLb": 7450,
+    "emptyLb": 5048,
+    "fuelGal": 213,
+    "sources": [
+      "RU_151",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 8,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true,
+    "dataScope": "Geared 375 hp class. Uses the catalog GTSIO-520-S rating and reduction as a proxy."
+  },
+  {
+    "id": "j3c-65",
+    "name": "Piper J3C-65 Cub",
+    "family": "Piper",
+    "engineId": "a65",
+    "wingAreaFt2": 178.5,
+    "spanFt": 35.25,
+    "grossLb": 1220,
+    "emptyLb": 680,
+    "fuelGal": 12,
+    "sources": [
+      "AOPA_PIPER_J3_CUB",
+      "RU_464",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.045,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa11",
+    "name": "Piper PA-11 Cub Special",
+    "family": "Piper",
+    "engineId": "c90-12f",
+    "wingAreaFt2": 178.5,
+    "spanFt": 35.25,
+    "grossLb": 1220,
+    "emptyLb": 730,
+    "fuelGal": 18,
+    "sources": [
+      "RU_463",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.04,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa12",
+    "name": "Piper PA-12 Super Cruiser",
+    "family": "Piper",
+    "engineId": "o235-108",
+    "wingAreaFt2": 179,
+    "spanFt": 35.5,
+    "grossLb": 1750,
+    "emptyLb": 990,
+    "fuelGal": 30,
+    "sources": [
+      "RU_462",
+      "FAA_FLEET",
+      "PA12_LATE"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 3,
+    "cd0": 0.038,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "dataScope": "Later 108 hp O-235 class in the 100 hp airframe reference."
+  },
+  {
+    "id": "pa16",
+    "name": "Piper PA-16 Clipper",
+    "family": "Piper",
+    "engineId": "o235-c",
+    "wingAreaFt2": 147.5,
+    "spanFt": 29.33,
+    "grossLb": 1650,
+    "emptyLb": 850,
+    "fuelGal": 36,
+    "sources": [
+      "RU_460",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa18a-150",
+    "name": "Piper PA-18A 150 Super Cub agricultural",
+    "family": "Piper",
+    "engineId": "o320-a1a",
+    "wingAreaFt2": 178.5,
+    "spanFt": 35.25,
+    "grossLb": 1750,
+    "emptyLb": 983,
+    "fuelGal": 36,
+    "sources": [
+      "RU_455",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-74-56",
+    "seats": 1,
+    "cd0": 0.043,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "j5a",
+    "name": "Piper J5A Cub Cruiser",
+    "family": "Piper",
+    "engineId": "a75",
+    "wingAreaFt2": 178.5,
+    "spanFt": 35.25,
+    "grossLb": 1450,
+    "emptyLb": 818,
+    "fuelGal": 17,
+    "sources": [
+      "AOPA_PIPER_J3_CUB",
+      "FAA_FLEET",
+      "J5A"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 3,
+    "cd0": 0.043,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "dataScope": "Cub family comparison, J5A values modeled separately."
+  },
+  {
+    "id": "pa20",
+    "name": "Piper PA-20 Pacer",
+    "family": "Piper",
+    "engineId": "o290-d",
+    "wingAreaFt2": 147.5,
+    "spanFt": 29.33,
+    "grossLb": 1800,
+    "emptyLb": 1005,
+    "fuelGal": 36,
+    "sources": [
+      "RU_454",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-54",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa22-108",
+    "name": "Piper PA-22-108 Colt",
+    "family": "Piper",
+    "engineId": "o235-108",
+    "wingAreaFt2": 147.5,
+    "spanFt": 29.33,
+    "grossLb": 1650,
+    "emptyLb": 940,
+    "fuelGal": 36,
+    "sources": [
+      "RU_452",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-54",
+    "seats": 2,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa22-135",
+    "name": "Piper PA-22-135 Tri-Pacer",
+    "family": "Piper",
+    "engineId": "o290-d2",
+    "wingAreaFt2": 147.5,
+    "spanFt": 29.33,
+    "grossLb": 1850,
+    "emptyLb": 1060,
+    "fuelGal": 36,
+    "sources": [
+      "RU_451",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-54",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa22-150",
+    "name": "Piper PA-22-150 Tri-Pacer",
+    "family": "Piper",
+    "engineId": "o320-a1a",
+    "wingAreaFt2": 147.5,
+    "spanFt": 29.33,
+    "grossLb": 1950,
+    "emptyLb": 1060,
+    "fuelGal": 36,
+    "sources": [
+      "RU_450",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-54",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa22-160",
+    "name": "Piper PA-22-160 Tri-Pacer",
+    "family": "Piper",
+    "engineId": "o320-b2b",
+    "wingAreaFt2": 147.5,
+    "spanFt": 29.33,
+    "grossLb": 2000,
+    "emptyLb": 1110,
+    "fuelGal": 36,
+    "sources": [
+      "RU_449",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-54",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa24-180",
+    "name": "Piper PA-24-180 Comanche",
+    "family": "Piper",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 178,
+    "spanFt": 36,
+    "grossLb": 2550,
+    "emptyLb": 1530,
+    "fuelGal": 60,
+    "sources": [
+      "RU_406",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.023,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "pa24-250",
+    "name": "Piper PA-24-250 Comanche",
+    "family": "Piper",
+    "engineId": "o540-250",
+    "wingAreaFt2": 178,
+    "spanFt": 36,
+    "grossLb": 2800,
+    "emptyLb": 1690,
+    "fuelGal": 60,
+    "sources": [
+      "RU_405",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.023,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "pa25-235",
+    "name": "Piper PA-25-235 Pawnee",
+    "family": "Piper",
+    "engineId": "o540-b4b5",
+    "wingAreaFt2": 183,
+    "spanFt": 36,
+    "grossLb": 2900,
+    "emptyLb": 1576,
+    "fuelGal": 36,
+    "sources": [
+      "RU_447",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 1,
+    "cd0": 0.051,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa28-151",
+    "name": "Piper PA-28-151 Warrior",
+    "family": "Piper",
+    "engineId": "o320-e2d",
+    "wingAreaFt2": 170,
+    "spanFt": 35,
+    "grossLb": 2325,
+    "emptyLb": 1336,
+    "fuelGal": 48,
+    "sources": [
+      "RU_437",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.032,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa38-112",
+    "name": "Piper PA-38-112 Tomahawk",
+    "family": "Piper",
+    "engineId": "o235-112",
+    "wingAreaFt2": 124.7,
+    "spanFt": 34,
+    "grossLb": 1670,
+    "emptyLb": 1128,
+    "fuelGal": 30,
+    "sources": [
+      "RU_442",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa23-250",
+    "name": "Piper PA-23-250 Aztec",
+    "family": "Piper",
+    "engineId": "io540-250",
+    "wingAreaFt2": 207,
+    "spanFt": 37.17,
+    "grossLb": 5200,
+    "emptyLb": 3042,
+    "fuelGal": 144,
+    "sources": [
+      "RU_381",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 6,
+    "cd0": 0.038,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa30",
+    "name": "Piper PA-30 Twin Comanche",
+    "family": "Piper",
+    "engineId": "o320-b2b",
+    "wingAreaFt2": 178,
+    "spanFt": 36,
+    "grossLb": 3600,
+    "emptyLb": 2210,
+    "fuelGal": 90,
+    "sources": [
+      "RU_396",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.027,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa44-180",
+    "name": "Piper PA-44-180 Seminole",
+    "family": "Piper",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 183.8,
+    "spanFt": 38.67,
+    "grossLb": 3800,
+    "emptyLb": 2406,
+    "fuelGal": 108,
+    "sources": [
+      "RU_390",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa34-200t",
+    "name": "Piper PA-34-200T Seneca II",
+    "family": "Piper",
+    "engineId": "tsio360-fb",
+    "wingAreaFt2": 208.7,
+    "spanFt": 38.92,
+    "grossLb": 4570,
+    "emptyLb": 2841,
+    "fuelGal": 93,
+    "sources": [
+      "RU_386",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 6,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa34-220t",
+    "name": "Piper PA-34-220T Seneca III",
+    "family": "Piper",
+    "engineId": "tsio360-220",
+    "wingAreaFt2": 208.7,
+    "spanFt": 38.92,
+    "grossLb": 4750,
+    "emptyLb": 2852,
+    "fuelGal": 123,
+    "sources": [
+      "RU_385",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 6,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "b55",
+    "name": "Beechcraft Baron 95-B55 (T42A)",
+    "family": "Beechcraft",
+    "engineId": "io470-n",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 5000,
+    "emptyLb": 3075,
+    "fuelGal": 112,
+    "sources": [
+      "RU_485",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "baron58",
+    "name": "Beechcraft Baron 58",
+    "family": "Beechcraft",
+    "engineId": "io520-bb",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 5400,
+    "emptyLb": 3361,
+    "fuelGal": 136,
+    "sources": [
+      "RU_82",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "baron58p",
+    "name": "Beechcraft Baron 58P",
+    "family": "Beechcraft",
+    "engineId": "tsio520-325",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 6200,
+    "emptyLb": 4026,
+    "fuelGal": 166,
+    "sources": [
+      "RU_76",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "barone55",
+    "name": "Beechcraft Baron E-55",
+    "family": "Beechcraft",
+    "engineId": "io520-bb",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 5300,
+    "emptyLb": 3291,
+    "fuelGal": 100,
+    "sources": [
+      "RU_85",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c23",
+    "name": "Beechcraft C23 Sundowner",
+    "family": "Beechcraft",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 146,
+    "spanFt": 32.75,
+    "grossLb": 2450,
+    "emptyLb": 1494,
+    "fuelGal": 52,
+    "sources": [
+      "RU_476",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "viking",
+    "name": "Bellanca 17-30A Super Viking",
+    "family": "Bellanca",
+    "engineId": "io520-k",
+    "wingAreaFt2": 161.5,
+    "spanFt": 34.17,
+    "grossLb": 3325,
+    "emptyLb": 2185,
+    "fuelGal": 68,
+    "sources": [
+      "RU_41",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.025,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "7gcaa",
+    "name": "Champion / Bellanca 7GCAA Citabria",
+    "family": "Champion / Bellanca",
+    "engineId": "o320-a1a",
+    "wingAreaFt2": 180,
+    "spanFt": 33.5,
+    "grossLb": 1650,
+    "emptyLb": 1140,
+    "fuelGal": 39,
+    "sources": [
+      "RU_26",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-74-56",
+    "seats": 2,
+    "cd0": 0.04,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "7kcab",
+    "name": "Champion / Bellanca 7KCAB Citabria",
+    "family": "Champion / Bellanca",
+    "engineId": "o320-a1a",
+    "wingAreaFt2": 180,
+    "spanFt": 33.5,
+    "grossLb": 1650,
+    "emptyLb": 1140,
+    "fuelGal": 39,
+    "sources": [
+      "RU_24",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-74-56",
+    "seats": 2,
+    "cd0": 0.04,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "8gcbc",
+    "name": "Champion / Bellanca 8GCBC Scout",
+    "family": "Champion / Bellanca",
+    "engineId": "o360-c1f",
+    "wingAreaFt2": 183,
+    "spanFt": 36,
+    "grossLb": 2150,
+    "emptyLb": 1315,
+    "fuelGal": 35,
+    "sources": [
+      "RU_23",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-74-56",
+    "seats": 2,
+    "cd0": 0.04,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "aeronca7ac",
+    "name": "Aeronca 7AC Champ",
+    "family": "Aeronca",
+    "engineId": "a65",
+    "wingAreaFt2": 170,
+    "spanFt": 35,
+    "grossLb": 1220,
+    "emptyLb": 740,
+    "fuelGal": 14,
+    "sources": [
+      "RU_8",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "aeronca11ac",
+    "name": "Aeronca 11AC Chief",
+    "family": "Aeronca",
+    "engineId": "a65",
+    "wingAreaFt2": 170,
+    "spanFt": 36,
+    "grossLb": 1250,
+    "emptyLb": 786,
+    "fuelGal": 15,
+    "sources": [
+      "RU_9",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "luscombe8a",
+    "name": "Luscombe 8A Silvaire",
+    "family": "Luscombe",
+    "engineId": "a65",
+    "wingAreaFt2": 140,
+    "spanFt": 35,
+    "grossLb": 1260,
+    "emptyLb": 750,
+    "fuelGal": 14,
+    "sources": [
+      "RU_328",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "luscombe8e",
+    "name": "Luscombe 8E Silvaire",
+    "family": "Luscombe",
+    "engineId": "c85",
+    "wingAreaFt2": 140,
+    "spanFt": 35,
+    "grossLb": 1400,
+    "emptyLb": 791,
+    "fuelGal": 30,
+    "sources": [
+      "RU_327",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "sr20",
+    "name": "Cirrus SR20",
+    "family": "Cirrus",
+    "engineId": "io390-c",
+    "wingAreaFt2": 144.9,
+    "spanFt": 38.33,
+    "grossLb": 3150,
+    "emptyLb": 2122,
+    "fuelGal": 56,
+    "sources": [
+      "AOPA_CIRRUS_SR20",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 5,
+    "cd0": 0.023,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "sr22",
+    "name": "Cirrus SR22",
+    "family": "Cirrus",
+    "engineId": "io550-n",
+    "wingAreaFt2": 144.9,
+    "spanFt": 38.33,
+    "grossLb": 3600,
+    "emptyLb": 2272,
+    "fuelGal": 92,
+    "sources": [
+      "AOPA_CIRRUS_SR22",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 5,
+    "cd0": 0.023,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "sr22t",
+    "name": "Cirrus SR22T",
+    "family": "Cirrus",
+    "engineId": "tsio550-k",
+    "wingAreaFt2": 144.9,
+    "spanFt": 38.33,
+    "grossLb": 3600,
+    "emptyLb": 2500,
+    "fuelGal": 92,
+    "sources": [
+      "SR22T_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 5,
+    "cd0": 0.023,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "da40",
+    "name": "Diamond DA40",
+    "family": "Diamond",
+    "engineId": "io360-m1a",
+    "wingAreaFt2": 145.3,
+    "spanFt": 38.25,
+    "grossLb": 2646,
+    "emptyLb": 1746,
+    "fuelGal": 50,
+    "sources": [
+      "AOPA_DIAMOND_DA40",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.024,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "da40ng",
+    "name": "Diamond DA40 NG",
+    "family": "Diamond",
+    "engineId": "ae300",
+    "wingAreaFt2": 145.3,
+    "spanFt": 39.17,
+    "grossLb": 2888,
+    "emptyLb": 1984,
+    "fuelGal": 41,
+    "sources": [
+      "DA_NG",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv9-188",
+    "seats": 4,
+    "cd0": 0.024,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "da20c1",
+    "name": "Diamond DA20-C1 Eclipse",
+    "family": "Diamond",
+    "engineId": "io240",
+    "wingAreaFt2": 125,
+    "spanFt": 35.75,
+    "grossLb": 1764,
+    "emptyLb": 1180,
+    "fuelGal": 24,
+    "sources": [
+      "AOPA_DIAMOND_DA20",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-56",
+    "seats": 2,
+    "cd0": 0.025,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "gc1b",
+    "name": "Globe GC-1B Swift",
+    "family": "Globe",
+    "engineId": "c125",
+    "wingAreaFt2": 131,
+    "spanFt": 29.33,
+    "grossLb": 1710,
+    "emptyLb": 1100,
+    "fuelGal": 27,
+    "sources": [
+      "SWIFT_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-56",
+    "seats": 2,
+    "cd0": 0.029,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "retractable": true
+  },
+  {
+    "id": "erco415",
+    "name": "Ercoupe 415-C",
+    "family": "Ercoupe",
+    "engineId": "c85",
+    "wingAreaFt2": 142.6,
+    "spanFt": 30,
+    "grossLb": 1400,
+    "emptyLb": 855,
+    "fuelGal": 24,
+    "sources": [
+      "AOPA_ERCO_ERCOUPE",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "bc12d",
+    "name": "Taylorcraft BC12-D",
+    "family": "Taylorcraft",
+    "engineId": "a65",
+    "wingAreaFt2": 183,
+    "spanFt": 36,
+    "grossLb": 1200,
+    "emptyLb": 730,
+    "fuelGal": 18,
+    "sources": [
+      "BC12_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-52",
+    "seats": 2,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "cc11",
+    "name": "CubCrafters CC11-160 Carbon Cub SS",
+    "family": "CubCrafters",
+    "engineId": "titan-x340",
+    "wingAreaFt2": 179,
+    "spanFt": 34.25,
+    "grossLb": 1320,
+    "emptyLb": 925,
+    "fuelGal": 24,
+    "sources": [
+      "CUB_SS",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-74-56",
+    "seats": 2,
+    "cd0": 0.045,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "lc41",
+    "name": "Columbia 400 LC41-550FG",
+    "family": "Columbia",
+    "engineId": "tsio550-c",
+    "wingAreaFt2": 141.2,
+    "spanFt": 36.1,
+    "grossLb": 3600,
+    "emptyLb": 2500,
+    "fuelGal": 106,
+    "sources": [
+      "COL400_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.02,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "husky-a-1b",
+    "name": "Aviat Husky A-1B",
+    "family": "Aviat",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 183,
+    "spanFt": 35.5,
+    "grossLb": 2000,
+    "emptyLb": 1320,
+    "fuelGal": 52,
+    "sources": [
+      "HUSKY_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 2,
+    "cd0": 0.041,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "husky-a-1c-180",
+    "name": "Aviat Husky A-1C-180",
+    "family": "Aviat",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 183,
+    "spanFt": 35.5,
+    "grossLb": 2250,
+    "emptyLb": 1320,
+    "fuelGal": 52,
+    "sources": [
+      "HUSKY_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-182-82",
+    "seats": 2,
+    "cd0": 0.041,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "stinson108",
+    "name": "Stinson 108 Voyager",
+    "family": "Stinson",
+    "engineId": "franklin150",
+    "wingAreaFt2": 155,
+    "spanFt": 34,
+    "grossLb": 2150,
+    "emptyLb": 1220,
+    "fuelGal": 40,
+    "sources": [
+      "STINSON_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "stinson108-1",
+    "name": "Stinson 108-1 Voyager",
+    "family": "Stinson",
+    "engineId": "franklin150",
+    "wingAreaFt2": 155,
+    "spanFt": 34,
+    "grossLb": 2230,
+    "emptyLb": 1250,
+    "fuelGal": 40,
+    "sources": [
+      "STINSON_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "stinson108-2",
+    "name": "Stinson 108-2 Voyager",
+    "family": "Stinson",
+    "engineId": "franklin165",
+    "wingAreaFt2": 155,
+    "spanFt": 34,
+    "grossLb": 2230,
+    "emptyLb": 1270,
+    "fuelGal": 40,
+    "sources": [
+      "STINSON_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "stinson108-3",
+    "name": "Stinson 108-3 Voyager",
+    "family": "Stinson",
+    "engineId": "franklin165",
+    "wingAreaFt2": 155,
+    "spanFt": 34,
+    "grossLb": 2400,
+    "emptyLb": 1300,
+    "fuelGal": 50,
+    "sources": [
+      "STINSON_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-76-60",
+    "seats": 4,
+    "cd0": 0.036,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pt17",
+    "name": "Boeing Stearman A75N1(PT17)",
+    "family": "Boeing",
+    "engineId": "w670",
+    "wingAreaFt2": 297.4,
+    "spanFt": 32.17,
+    "grossLb": 2950,
+    "emptyLb": 1936,
+    "fuelGal": 46,
+    "sources": [
+      "STEARMAN_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 2,
+    "cd0": 0.055,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "e75",
+    "name": "Boeing Stearman E75",
+    "family": "Boeing",
+    "engineId": "w670",
+    "wingAreaFt2": 297.4,
+    "spanFt": 32.17,
+    "grossLb": 2950,
+    "emptyLb": 1936,
+    "fuelGal": 46,
+    "sources": [
+      "STEARMAN_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 2,
+    "cd0": 0.055,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "b75n1",
+    "name": "Boeing Stearman B75N1",
+    "family": "Boeing",
+    "engineId": "w670",
+    "wingAreaFt2": 297.4,
+    "spanFt": 32.17,
+    "grossLb": 2950,
+    "emptyLb": 1936,
+    "fuelGal": 46,
+    "sources": [
+      "STEARMAN_DATA",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mccauley-185-82",
+    "seats": 2,
+    "cd0": 0.055,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs."
+  },
+  {
+    "id": "pa22-125",
+    "name": "Piper PA-22-125 Tri-Pacer",
+    "family": "Piper",
+    "engineId": "o290-d",
+    "wingAreaFt2": 147.5,
+    "spanFt": 29.33,
+    "grossLb": 1800,
+    "emptyLb": 1060,
+    "fuelGal": 36,
+    "sources": [
+      "RU_451",
+      "FAA_FLEET"
+    ],
+    "propellerId": "sensenich-72-54",
+    "seats": 4,
+    "cd0": 0.034,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Fleet comparison profile. Check the linked model or series, equipment, tank and serial before using aircraft-specific values."
+    ],
+    "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
+    "dataScope": "Early 125 hp comparison based on the 135 hp series."
   }
 ]

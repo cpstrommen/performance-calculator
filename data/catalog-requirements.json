@@ -1,5 +1,5 @@
 {
-  "scope": "Named production/kit models and explicit variants in PLAN.md / catalog coverage, plus selected reference configurations. Open-ended serial/STC/equipment combinations are not an enumerated certification database.",
+  "scope": "Named production and kit models, explicit variants and the fixed-wing piston fleet in piston-fleet.json. The manifest tracks designations, not every modification or serial number.",
   "aircraft": {
     "Van's": [
       "rv-10",
@@ -52,7 +52,68 @@
       "t182t",
       "t206h",
       "t210n",
-      "u206g"
+      "u206g",
+      "c120",
+      "c140",
+      "c140a",
+      "c150",
+      "c150d",
+      "c150e",
+      "c150f",
+      "c150g",
+      "c150h",
+      "c150j",
+      "c150k",
+      "c150l",
+      "c172a",
+      "c172b",
+      "c172c",
+      "c172d",
+      "c172e",
+      "c172f",
+      "c172g",
+      "c172h",
+      "c172i",
+      "c172k",
+      "c172l",
+      "cr172k",
+      "c172rg",
+      "c175",
+      "c175a",
+      "c180a",
+      "c180h",
+      "c180j",
+      "c182",
+      "c182a",
+      "c182b",
+      "c182c",
+      "c182d",
+      "c182e",
+      "c182f",
+      "c182g",
+      "c182h",
+      "c182j",
+      "c182k",
+      "c182l",
+      "c182m",
+      "c182n",
+      "c182q",
+      "c182s",
+      "ctr182",
+      "ca185e",
+      "c195",
+      "ca188b",
+      "cu206f",
+      "c210l",
+      "ct210l",
+      "ct210m",
+      "c310q",
+      "c310r",
+      "c340a",
+      "c414",
+      "c414a",
+      "c421b",
+      "c421c"
     ],
     "Piper": [
       "pa18-135",
@@ -84,7 +145,29 @@
       "pa46-500tp",
       "pa46-600tp",
       "pa46-700tp",
-      "pa28-236"
+      "pa28-236",
+      "j3c-65",
+      "pa11",
+      "pa12",
+      "pa16",
+      "pa18a-150",
+      "j5a",
+      "pa20",
+      "pa22-108",
+      "pa22-135",
+      "pa22-150",
+      "pa22-160",
+      "pa24-180",
+      "pa24-250",
+      "pa25-235",
+      "pa28-151",
+      "pa38-112",
+      "pa23-250",
+      "pa30",
+      "pa44-180",
+      "pa34-200t",
+      "pa34-220t",
+      "pa22-125"
     ],
     "Mooney": [
       "m20",
@@ -237,13 +320,72 @@
       "bonanza-p35",
       "bonanza-s35",
       "bonanza-v35",
-      "bonanza-v35a"
+      "bonanza-v35a",
+      "b55",
+      "baron58",
+      "baron58p",
+      "barone55",
+      "c23"
     ],
     "Champion / Bellanca": [
       "7eca",
       "7gcbc",
       "8kcab",
-      "7ec"
+      "7ec",
+      "7gcaa",
+      "7kcab",
+      "8gcbc"
+    ],
+    "Bellanca": [
+      "viking"
+    ],
+    "Aeronca": [
+      "aeronca7ac",
+      "aeronca11ac"
+    ],
+    "Luscombe": [
+      "luscombe8a",
+      "luscombe8e"
+    ],
+    "Cirrus": [
+      "sr20",
+      "sr22",
+      "sr22t"
+    ],
+    "Diamond": [
+      "da40",
+      "da40ng",
+      "da20c1"
+    ],
+    "Globe": [
+      "gc1b"
+    ],
+    "Ercoupe": [
+      "erco415"
+    ],
+    "Taylorcraft": [
+      "bc12d"
+    ],
+    "CubCrafters": [
+      "cc11"
+    ],
+    "Columbia": [
+      "lc41"
+    ],
+    "Aviat": [
+      "husky-a-1b",
+      "husky-a-1c-180"
+    ],
+    "Stinson": [
+      "stinson108",
+      "stinson108-1",
+      "stinson108-2",
+      "stinson108-3"
+    ],
+    "Boeing": [
+      "pt17",
+      "e75",
+      "b75n1"
     ]
   },
   "engines": [
@@ -360,7 +502,30 @@
     "tsio550-g-280",
     "ul350is",
     "ul520is",
-    "io360-l2a-172r"
+    "io360-l2a-172r",
+    "a65",
+    "c85",
+    "c125",
+    "go300",
+    "franklin165",
+    "franklin150",
+    "jacobs300",
+    "w670",
+    "ae300",
+    "io390-c",
+    "io240",
+    "o290-d",
+    "o235-112",
+    "o235-108",
+    "o540-250",
+    "io540-250",
+    "io360-195",
+    "tsio520-325",
+    "tsio360-220",
+    "tsio550-k",
+    "o540-l3c5d",
+    "a75",
+    "io520-k"
   ],
   "researchOnly": [
     {

@@ -22,3 +22,6 @@ scripts/paper_data.ts
 # Privately licensed reference materials.
 *[Aa][Ss]5562*.[Pp][Dd][Ff]
 /private-references/
+/PLAN.md
+/docs/PLAN.md
+/docs/AS5562.pdf

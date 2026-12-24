@@ -1,30 +1,54 @@
-# Deployment preparation review
+# Release Checklist and Verification
 
-Reviewed 12 December 2026; public-commit preparation updated 13 December 2026. The application builds as a static site and passes local verification. Publication is still pending repository/hosting setup and the owner's content review.
+Local review on 24 December 2026 for model version `2026.12.24.1`. AERFEC is a static application. The [hosting guide](HOSTING.md) explains the GitHub Pages project origin, reverse proxy and publication conditions. The checks described here can be run without access to the production domain, a licensed standard, a registry download or a GitHub deployment token.
 
-| Area | Result |
+## Reproduce the Verification Job
+
+Run from the repository root with Node 24, npm, Python 3.12 and a Git checkout. The workflow pins dependency versions through the lockfile. On Linux the Playwright installer also needs the required browser system packages.
+
+```sh
+npm ci
+npm run format:check
+npm run data:check
+npm test
+npm run check:descent
+npm run build
+npx playwright install --with-deps chromium
+npm run test:e2e
+STATIC_MOUNT_PATH=/performance-calculator/ npm run test:e2e -- --grep 'identity|static hosting|Datasets|independent field elevations'
+npm run check:public
+```
+
+Use `actionlint` to check edits to both workflow definitions locally. The browser suites bind to port 4173. Stop other preview servers on that port before running the tests. The normal Vite development server on 5173 can stay open. A production build is required before the browser checks because the test server serves only the contents of `dist/`.
+
+## What Each Check Covers
+
+| Check | Evidence and failure handling |
 | --- | --- |
-| Catalog options | 212 aircraft references, 114 engines and 29 propellers. Every named option in the finite requirements manifest is present. [Coverage and scope](CATALOG_COVERAGE.md). |
-| Calculations | 415 numerical/data tests pass, including each shaft-engine/default aircraft, RAJAY continuous limits, symmetric twins, loading behavior and scenario migration. |
-| Browser workflows | 50 desktop/mobile tests pass. Every aircraft and shaft-engine option is exercised, with SubSonex/TJ100 explicitly research-only. Mach, selectors, import/export, charts, loading and trips are covered. |
-| Clean installation | `npm ci` and the production TypeScript/Vite build pass locally with the locked dependencies. Local Node is 26; the prepared GitHub workflow uses Node 24. |
-| Dependencies | `npm audit` reports zero known vulnerabilities across production and development dependencies at review time. |
-| Generated data | `npm run data:check` verifies required IDs, source references and reproducibility of models, register, tables and coverage report. |
-| Static hosting | The same relative-base artifact passes root and `/performance-calculator/` checks, including assets, fonts, hash refresh and new features. No API server or route fallback is needed. |
-| CI and publishing | Push/PR checks and manual Pages publication share the verification workflow. Publishing uploads only `dist/`; the deploy job has Pages/OIDC permissions while build checks have read-only repository permissions. |
-| Draft paper | LaTeX/PDF, generated files and paper-only helper scripts are excluded from Git as well as the Pages artifact. Publication remains subject to owner review. |
-| Assets | Supplied logo/favicon remain intact; Geologica includes its OFL license. The strommen.github.io reference repository remains read only. |
+| Formatting | Prettier checks source, browser tests, report script, configuration and workflows. Run `npm run format` and inspect the resulting diff if a file is out of date. |
+| Catalog | Python checks the required IDs, source links by identifier, 200 distinct ranked piston selections and the [coverage table](CATALOG_COVERAGE.md). It regenerates and compares the normalized model file, source register, data README and gaps report. A stale file fails the check even if the command has just rewritten it. |
+| Numerical and data tests | The local run passed 933 tests. They cover air data, propulsion, loading, scenario migration, trips, chart geometry, icing and probe parser behavior. The trip tests exercise every stock shaft-powered profile at 4,500 ft cruise and 500 ft arrival. The Envelope tests exercise all six schedules and five cruise points for each selection. |
+| Descent report | The [audit](DESCENT_AUDIT.md) uses stock configurations at 8,000 ft. It fails on a missing solution after the documented short-route retry, a power requirement above availability or a difference in the rounded output. Inspect any change to speed, fuel, power limits or distance before regenerating the table. |
+| Build | TypeScript checks the application and Vite emits relative asset paths. The large application chunk advisory reflects the bundled research catalog. Code and data are available in the browser after loading. |
+| Browser tests | The local run passed 94 desktop/mobile Chromium cases at the root and eight repeated cases at the project prefix. These exercise selection, loading, saved state, units, calculator transfers, chart inspection, themes, navigation, hash refresh, font and image requests. Mobile Chromium emulation does not cover native iOS Safari. |
+| Public files | The checker requires the application entry point, logo, favicon and font license. It verifies relative HTML asset references and rejects unexpected output types, symlinks, PDF signatures and known private tracked paths. Review staged changes separately for credentials, personal information and licensed material. |
 
-The expanded catalog preserves explicit class/reference defaults where variant/serial data has not been extracted; option coverage is not complete manufacturer-map validation. The eleven cruise anchors and ten climb anchors remain distinct. RV-15/RV-12M production details, historical prototypes, jet thrust and asymmetric twin calculations have the scope stated in the coverage report and METHODS.md.
+Catalog edits belong in the curated inputs and the model builder. For intentional changes run the following in order and inspect the generated differences before repeating verification.
 
-The production app chunk is approximately 2.47 MB uncompressed / 150 kB gzip, largely bundled model/research data; React is about 218 kB / 68 kB gzip. Vite's large-chunk advisory remains nonblocking. The browser tests exercise the current build on desktop and mobile. Splitting the research catalog is a future size improvement, not a prerequisite for serving this static artifact.
+```sh
+npm run data:build
+npm run data:register
+npm run data:readme
+python3 scripts/render_coverage.py
+node scripts/descent_report.mjs
+git diff --check
+git status --short
+```
 
-## Remaining publication steps
+The [calculation methods](../data/METHODS.md), [flight tools](FLIGHT_TOOLS.md) and [descent methods](DESCENT.md) explain what the results represent. A passing audit shows reproducibility and internal consistency. It cannot verify an individual airplane's rigging, installed engine maps, fuel system, drag configuration, loading records or operational procedures.
 
-1. The application, data, assets, public docs and workflow files are included in the public-ready commit; the draft paper and paper-only tooling remain local. Push that commit to the intended repository.
-2. Configure the intended GitHub repository/remote. No Git remote is configured in this checkout. Enable Pages with GitHub Actions and review the `github-pages` environment/branch rules.
-3. Add the owner-planned top-of-page disclaimer and review the draft paper before publishing it. The paper is not included in the app artifact.
-4. Configure the existing reverse proxy for the actual `ACCOUNT.github.io/REPOSITORY/` origin and verify the public domain, TLS and asset paths after deployment. [Hosting instructions](HOSTING.md).
-5. Run the manual **Publish GitHub Pages** workflow when ready. No repository, Pages, DNS or proxy changes were applied during this local review.
+## Publication Boundary
 
-Local checks do not verify GitHub account settings or the actual reverse proxy. The macOS clean install reports an optional `fsevents` install-script advisory; the build and browser checks succeed, and the Linux workflow does not use that optional macOS dependency.
+The public repository contains application sources, aggregate fleet counts, data references, tests, reports and original site assets. The application never needs the raw registration database. The working plan, licensed PDF and draft paper stay outside version control and the Pages output. Git ignore rules do not erase earlier commits. Keep all private files outside the public asset directory, even while developing locally.
+
+A push to `main` starts verification and publishes the checked artifact on success. A pull request or other branch runs verification only. The local checks cannot confirm GitHub environment approvals or actual deployment success. After publication, compare the workflow revision with the deployment revision and confirm that both the project URL and the reverse proxy serve the current hashed assets.

@@ -12,13 +12,22 @@ def render():
     req = json.loads((ROOT / 'data/catalog-requirements.json').read_text())
     props = json.loads((ROOT / 'data/propellers.json').read_text())
     names = {a['id']: a['name'] for a in m['aircraft']}
+    fleet = json.loads((ROOT / 'data/piston-fleet.json').read_text())
     lines = ['# Requested catalog coverage', '',
-             f"Reviewed 12 December 2026: **{len(names)} aircraft references, {len(m['engines'])} engines, {len(props)} propellers**.", '',
-             'The finite [requirements manifest](../data/catalog-requirements.json) covers the named production/kit models and variants in PLAN.md and the research coverage list. `npm run data:check` fails if a named option disappears. This is model-option coverage, not a claim that every serial, STC, tank choice or operating map has been digitized.', '',
+             f"Reviewed 24 December 2026: **{len(names)} aircraft references, {len(m['engines'])} engines, {len(props)} propellers**.", '',
+             'The finite [requirements manifest](../data/catalog-requirements.json) covers the named production/kit models and variants in the performance selector. `npm run data:check` fails if a named option disappears. This is model-option coverage, not a claim that every serial, STC, tank choice or operating map has been digitized.', '',
              '| Family | Count | Selectable reference configurations |', '| --- | ---: | --- |']
     for group, ids in sorted(req['aircraft'].items()):
         lines.append(f"| {group} | {len(ids)} | "+'; '.join(names[id].replace('|','/') for id in ids)+' |')
-    lines += ['', '## Engines', '',
+    lines += ['', '## Most Registered Piston Aircraft', '',
+              f"These 200 model designations account for {sum(r['count'] for r in fleet['ranking']):,} U.S. registrations in the [Downwind snapshot]({fleet['snapshot']}) dated {fleet['date']}. The [FAA registry](https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/releasable_aircraft_download/index.cfm) is a proxy for general aviation prevalence. It includes commercial registrations, inactive aircraft and other uses. It does not measure flight hours, active GA use or the worldwide fleet.", '',
+              'The [ranking script](../scripts/rank_pistons.py) joins registrations to model and engine codes. It keeps fixed-wing single and twin aircraft (model types 4 and 5) with reciprocating, two-cycle or four-cycle engines (codes 1, 7 and 8). Records without matching engine or model data drop out. See the [FAA file layout](https://registry.faa.gov/database/ardata.pdf). The script combines listed successor manufacturers and RV builder spellings, keeps variant suffixes separate and breaks count ties alphabetically. Other builder spellings and conversions can affect rank.', '',
+              'Each row links a distinct selectable profile to a registration label. For generic designations such as PA-24, the selected profile represents one configuration. Family values, nearest engine ratings, drag, station arms and propeller choices can differ from a particular installation. Check the profile sources and notes in Datasets before comparing variants.', '',
+              'To reproduce, decompress the pinned aircraft.sqlite.lzfse snapshot outside this repository and run `python3 scripts/rank_pistons.py /path/to/aircraft.sqlite --check`. This compares the SHA-256 of the uncompressed database and all counts against [the aggregate manifest](../data/piston-fleet.json). CI checks the offline ranking, engine class, report and selection coverage without downloading registration records.', '',
+              '| Rank | Registry designation | Registrations | Performance profile | ID |', '| ---: | --- | ---: | --- | --- |']
+    for rank, row in enumerate(fleet['ranking'], 1):
+        lines.append(f"| {rank} | {row['model']} | {row['count']:,} | {names[row['id']]} | `{row['id']}` |")
+    lines += ['', '## Engines' , '',
               'The engine manifest checks every requested existing engine, the added standard installation suffixes, AeroVee Turbo/Titan/legacy Rotax/Porsche references, and the IO-360-A1A RAJAY conversion. Ratings and controls are per engine; twins sum power, thrust and fuel across two identical operating engines.', '']
     lines += [f"- {e['name']} (`{e['id']}`)" for e in sorted(m['engines'], key=lambda x:x['name'])]
     lines += ['', '## Data basis and remaining scope', '',

@@ -173,7 +173,7 @@ export interface Scenario {
   gearDragDelta: number;
   bankDeg: number;
   taxiFuelM3: number;
-  destinationDeltaM: number;
+  destinationElevationM: number;
   autoClimbSpeed: boolean;
   autoDescentSpeed: boolean;
   autoDescentFuel: boolean;

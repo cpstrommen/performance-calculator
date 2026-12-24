@@ -208,7 +208,7 @@ for a in aircraft:
         if a['id']!='rv-14a':
             a['vne']=dict(speedMs=(210 if family in ['rv-4','rv-9'] else 230)*MPH,basis='TAS',source='VANS_SPEED_MARKINGS')
             a['sources'].append('VANS_SPEED_MARKINGS')
-model=dict(schemaVersion=1,version='2026.12.12.6' ,aircraft=aircraft,engines=engines,benchmarks=benchmarks,climbBenchmarks=climb_benchmarks)
+model=dict(schemaVersion=1,version='2026.12.24.1' ,aircraft=aircraft,engines=engines,benchmarks=benchmarks,climbBenchmarks=climb_benchmarks)
 catalog=json.loads((ROOT/'data/catalog.json').read_text())
 for a in aircraft:
     for sid in a['sources']:assert sid in catalog['sources'],sid

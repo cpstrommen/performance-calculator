@@ -1,3 +1,4 @@
+import { descentReference } from "../core/descent";
 import catalog from "../../data/explorer/aircraft.json";
 import families from "../../data/explorer/families.json";
 import { aircraft, engines, sources } from "../data";
@@ -10,6 +11,7 @@ export type EnvelopeAircraft = Omit<
 > & {
   basis?: "TAS" | "EAS" | "CAS";
   cruiseMach?: number;
+  descentCas?: number;
   gaId?: string;
   referenceOnly?: boolean;
   code?: string;
@@ -166,6 +168,7 @@ function projectGA(a: Aircraft): EnvelopeAircraft {
     clMaxClean,
     clMaxLanding,
     climbCas: Math.round(Math.max(1.35 * stall, 0.62 * cruise)),
+    descentCas: descentReference(a.id) ?? Math.max(1.4 * stall, 0.88 * cruise),
     climbMach: cruise / 610,
     cruiseMach: cruise / 620,
     scheduleSource: null,

@@ -42,7 +42,7 @@ export function validateScenario(a: Aircraft, s: Scenario): string[] {
     s.gearDragDelta,
     s.bankDeg,
     s.taxiFuelM3,
-    s.destinationDeltaM,
+    s.destinationElevationM,
     s.descentRateMs,
     s.descentFuelM3s,
     ...Object.values(s.stationMasses),

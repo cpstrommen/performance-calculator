@@ -36,16 +36,15 @@ import { FlightTools } from "./tools/FlightTools";
 
 const STORAGE = "aerfec.scenario.v2",
   PINNED = "aerfec.comparisons.v2";
-const tabs = [
+const viewTabs = [
+  ["envelope", "Envelope"],
+  ["icing", "Icing"],
   ["performance", "Performance"],
   ["mission", "Climb & Trip"],
   ["loading", "Weight & Balance"],
-  ["envelope", "Envelope"],
-  ["icing", "Icing"],
   ["calculator", "Calculator"],
-  ["data", "Data Library"],
 ] as const;
-type Tab = (typeof tabs)[number][0];
+type Tab = (typeof viewTabs)[number][0] | "data";
 function initialScenario() {
   try {
     const stored =
@@ -81,9 +80,10 @@ function initialPins() {
   }
 }
 function tabFromHash(): Tab {
-  return tabs.some((t) => t[0] === location.hash.slice(1))
-    ? (location.hash.slice(1) as Tab)
-    : "performance";
+  const hash = location.hash.slice(1);
+  return hash === "data"
+    ? hash
+    : (viewTabs.find(([id]) => id === hash)?.[0] ?? "performance");
 }
 
 export default function App() {
@@ -150,6 +150,13 @@ export default function App() {
     [engineSearch, setEngineSearch] = useState(""),
     [aircraftSearch, setAircraftSearch] = useState("");
   const toolsRef = useRef<FlightToolsHandle>(null);
+  const activeView = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const button = activeView.current;
+    const strip = button?.parentElement;
+    if (strip && strip.scrollWidth > strip.clientWidth)
+      button?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [tab]);
   const fileInput = useRef<HTMLInputElement>(null);
   const [scenarioOpen, setScenarioOpen] = useState(
     () => window.matchMedia("(min-width: 1000px)").matches,
@@ -296,6 +303,29 @@ export default function App() {
             Aircraft Efficiency, Range, and Flight Envelope Calculator
           </span>
         </a>
+        <div className="page-intro">
+          <h1>AERFEC</h1>
+          <div className="unit-switch" role="group" aria-label="Display units">
+            <button
+              aria-pressed={units === "aviation"}
+              onClick={() => setUnits("aviation")}
+            >
+              Aviation
+            </button>
+            <button
+              aria-pressed={units === "imperial"}
+              onClick={() => setUnits("imperial")}
+            >
+              Imperial
+            </button>
+            <button
+              aria-pressed={units === "metric"}
+              onClick={() => setUnits("metric")}
+            >
+              Metric
+            </button>
+          </div>
+        </div>
         <div className="header-actions">
           {!isToolTab && (
             <>
@@ -364,42 +394,25 @@ export default function App() {
           />
         </div>
       </header>
-      <div className="page-intro">
-        <h1>AERFEC</h1>
-        <div className="unit-switch" role="group" aria-label="Display units">
-          <button
-            aria-pressed={units === "aviation"}
-            onClick={() => setUnits("aviation")}
-          >
-            Aviation
-          </button>
-          <button
-            aria-pressed={units === "imperial"}
-            onClick={() => setUnits("imperial")}
-          >
-            Imperial
-          </button>
-          <button
-            aria-pressed={units === "metric"}
-            onClick={() => setUnits("metric")}
-          >
-            Metric
-          </button>
-        </div>
-      </div>
       <nav className="main-tabs" aria-label="Calculator views">
-        {tabs.map(([id, title], i) => (
-          <button
-            key={id}
-            aria-current={tab === id ? "page" : undefined}
-            className={tab === id ? "active" : ""}
-            onClick={() => navigate(id)}
-          >
-            <span className="tab-number">0{i + 1}</span>
-            {title}
-            {id === "data" && <span className="tab-count">Catalog</span>}
-          </button>
-        ))}
+        <div className="view-tabs">
+          {viewTabs.map(([id, title]) => (
+            <button
+              key={id}
+              ref={tab === id ? activeView : undefined}
+              aria-current={tab === id ? "page" : undefined}
+              onClick={() => navigate(id)}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+        <button
+          aria-current={tab === "data" ? "page" : undefined}
+          onClick={() => navigate("data")}
+        >
+          Datasets
+        </button>
       </nav>
       {message && !isToolTab && (
         <div className="message-bar" role="status">

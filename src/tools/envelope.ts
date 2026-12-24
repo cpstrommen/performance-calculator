@@ -261,6 +261,40 @@ function boundMach(
 export function referenceCeiling(a: EnvelopeAircraft, s: EnvelopeSettings) {
   return envelopeOutline(a, s).upper.at(-1)?.altitudeFt ?? 0;
 }
+// OpenAP WRAP flight observations: constant-CAS leg (m/s), constant-Mach leg.
+// The 737NG uses its documented planning schedule instead. See docs/DESCENT.md.
+const observedDescent: Readonly<Record<string, [number, number]>> = {
+  A319: [145, 0.76],
+  A320: [144, 0.77],
+  A321: [150, 0.77],
+  A332: [152, 0.81],
+  A333: [150, 0.81],
+  A343: [154, 0.81],
+  A388: [154, 0.83],
+  B744: [152, 0.83],
+  B752: [151, 0.79],
+  B763: [151, 0.79],
+  B77W: [156, 0.82],
+  B788: [153, 0.84],
+  B789: [154, 0.84],
+  E190: [148, 0.77],
+};
+export function arrivalSchedule(a: EnvelopeAircraft) {
+  if (a.scheduleSource === "B737_SCHEDULE") return { cas: 280, mach: 0.78 };
+  const observed = observedDescent[a.code ?? a.model];
+  if (observed) return { cas: observed[0] / U.knot, mach: observed[1] };
+  if (a.model === "Concorde") return { cas: 330, mach: 2 };
+  if (a.family === "Piston" || a.family === "Turboprop") {
+    return { cas: a.descentCas ?? a.vmoKcas * 0.78, mach: a.mmo ?? 0.999 };
+  }
+  if (a.model.startsWith("ERJ")) return { cas: 270, mach: 0.74 };
+  return {
+    cas:
+      a.descentCas ??
+      Math.min(a.family === "Widebody" ? 310 : 290, 0.85 * a.vmoKcas),
+    mach: a.cruiseMach ?? a.climbMach,
+  };
+}
 export function flightProfiles(
   a: EnvelopeAircraft,
   s: EnvelopeSettings,
@@ -276,6 +310,7 @@ export function flightProfiles(
   const baseBounds = envelopeBounds(a, s, 0);
   const basePressure = standardAtmosphere(0).pressurePa;
   const vref = casFromMach(baseBounds.low, basePressure) * 1.3;
+  const arrival = arrivalSchedule(a);
   const initialClimb = casFromMach(baseBounds.clean, basePressure) * 1.12;
   for (const kind of ["climb", "arrival"] as const)
     for (const level of levels) {
@@ -284,7 +319,7 @@ export function flightProfiles(
         const h = (top * i) / 100,
           p = standardAtmosphere(h * U.ft).pressurePa;
         const target =
-          a.climbCas +
+          (kind === "arrival" ? arrival.cas : a.climbCas) +
           level.delta *
             (a.family === "Piston" ? 10 : a.family === "Turboprop" ? 15 : 25);
         const lowCap = Math.min(250, target);
@@ -294,13 +329,20 @@ export function flightProfiles(
             h < 10000
               ? initialClimb + (lowCap - initialClimb) * clamp(h / 10000, 0, 1)
               : lowCap + (target - lowCap) * clamp((h - 10000) / 2000, 0, 1);
-        else
+        else {
+          const approach = vref * (1 + level.delta * 0.06);
+          const terminal =
+            a.family === "Piston"
+              ? 3000
+              : a.family === "Turboprop"
+                ? 5000
+                : 10000;
+          const capped = Math.max(approach, lowCap);
           cas =
-            h < 10000
-              ? vref * (1 + level.delta * 0.06) +
-                (lowCap - vref * (1 + level.delta * 0.06)) *
-                  Math.sqrt(h / 10000)
-              : lowCap + (target - lowCap) * clamp((h - 10000) / 2000, 0, 1);
+            approach +
+            (capped - approach) * clamp(h / terminal, 0, 1) +
+            (target - lowCap) * clamp((h - 10000) / 2000, 0, 1);
+        }
         if (a.model === "Concorde" && h >= 10000) {
           const departure = 250 + 150 * clamp((h - 10000) / 5000, 0, 1);
           const climb = Math.min(
@@ -314,11 +356,8 @@ export function flightProfiles(
               : descent + level.delta * 20;
         }
         const machLimit =
-          a.climbMach +
-          level.delta * (a.family === "Piston" ? 0.025 : 0.035) +
-          (kind === "arrival" && a.scheduleSource !== "B737_SCHEDULE"
-            ? 0.015
-            : 0);
+          (kind === "arrival" ? arrival.mach : a.climbMach) +
+          level.delta * (a.family === "Piston" ? 0.025 : 0.035);
         const mach = boundMach(
           a,
           s,

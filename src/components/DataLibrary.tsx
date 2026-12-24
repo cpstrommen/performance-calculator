@@ -48,7 +48,7 @@ export function DataLibrary() {
       <div className="section-heading">
         <div>
           <div className="eyebrow">Sources & Methods</div>
-          <h2>Data Library</h2>
+          <h2>Datasets</h2>
         </div>
         <span className="badge neutral">
           {research.length} observations · {Object.keys(sources).length} sources

@@ -13,8 +13,10 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "data:readme": "python3 scripts/render_data_readme.py",
-    "format": "prettier --write src tests .github/workflows/*.yml *.ts *.json index.html",
-    "format:check": "prettier --check src tests .github/workflows/*.yml *.ts *.json index.html",
+    "format": "prettier --write src tests scripts/*.mjs .github/workflows/*.yml *.ts *.json index.html",
+    "format:check": "prettier --check src tests scripts/*.mjs .github/workflows/*.yml *.ts *.json index.html",
+    "check:descent": "node scripts/descent_report.mjs --check",
+    "check:public": "python3 scripts/check_public.py",
     "data:build": "python3 scripts/build_models.py",
     "data:register": "python3 scripts/register_extensions.py",
     "data:check": "python3 scripts/check_catalog.py"

@@ -118,8 +118,8 @@ export function EnvelopeChart({
     if (!trace) return [];
     const phases = trace.map((p) => p.phase);
     const start = phases.indexOf("Cruise");
-    const end = phases.lastIndexOf("Cruise");
-    // Share the endpoints so the level acceleration and descent join the climb.
+    const descent = phases.lastIndexOf("Cruise") + 1;
+    // Keep both changes of speed on the level segment at cruise altitude.
     return [
       {
         phase: "Climb",
@@ -128,15 +128,15 @@ export function EnvelopeChart({
       },
       {
         phase: "Cruise",
-        points: trace.slice(start - 1, end + 1),
+        points: trace.slice(start - 1, descent + 1),
         color: "var(--cruise-point)",
       },
       {
         phase: "Descent",
-        points: trace.slice(end),
+        points: trace.slice(descent),
         color: "var(--arrival-line)",
       },
-    ];
+    ].filter(({ points }) => points.length > 1);
   }, [trace]);
   const outline = useMemo(() => envelopeOutline(a, settings), [a, settings]);
   const profiles = useMemo(() => flightProfiles(a, settings), [a, settings]);

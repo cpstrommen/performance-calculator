@@ -11,8 +11,8 @@ import {
   testLayers,
   totalTemperature,
 } from "./testConditions";
-import { ProbePanel } from "./ProbePanel";
-import type { ProbeLibrary } from "./probeCases";
+// import { ProbePanel } from "./ProbePanel";
+// import type { ProbeLibrary } from "./probeCases";
 import { toolUnits } from "./toolUnits";
 import { Field, Metric, NumberField } from "../components/Fields";
 import { U } from "../core/units";
@@ -101,8 +101,8 @@ export function FlightTools({
   const [query, setQuery] = useState("");
   const matches = searchAircraft(query);
   const [initial] = useState(readToolSession);
-  // Private case inputs stay in this tab's memory and out of saved sessions.
-  const [probeLibrary, setProbeLibrary] = useState<ProbeLibrary | null>(null);
+  // AS5562 panel parked. Restore its imports, state and JSX together.
+  // const [probeLibrary, setProbeLibrary] = useState<ProbeLibrary | null>(null);
   const [savedSettings, setSettings] = useState<EnvelopeSettings>(
     initial.settings,
   );
@@ -670,7 +670,7 @@ export function FlightTools({
             <h3>
               {inspection?.name ??
                 (snapshot
-                  ? "Scenario Cruise"
+                  ? "Flight Condition"
                   : calculatorPoint
                     ? "Calculator Point"
                     : "Inspect Flight Condition")}
@@ -1008,7 +1008,7 @@ export function FlightTools({
               )}
             </div>
           )}
-          <ProbePanel
+          {/* <ProbePanel
             key={a.id}
             library={probeLibrary}
             onLoad={(library) => {
@@ -1028,15 +1028,12 @@ export function FlightTools({
                 .querySelector('[data-testid="icing-chart"]')
                 ?.scrollIntoView({ block: "center" });
             }}
-          />
+          /> */}
           <div className="card probe-panel">
             <div className="card-heading">
               <div>
                 <h3>FAA Peak Water and Custom Probe Cases</h3>
-                <p>
-                  Exploratory conditions at the selected flight point. AS5562
-                  reference cases use the separate panel above.
-                </p>
+                <p>Exploratory conditions at the selected flight point.</p>
               </div>
             </div>
             <div className="icing-inputs">

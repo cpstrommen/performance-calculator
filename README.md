@@ -2,6 +2,9 @@
   <img src="public/aerfec.png" alt="AERFEC" width="560" />
 </p>
 
+[![CI and Pages](https://github.com/cpstrommen/performance-calculator/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/cpstrommen/performance-calculator/actions/workflows/pages.yml)
+[![GitHub Pages deployment](https://img.shields.io/github/deployments/cpstrommen/performance-calculator/github-pages?label=GitHub%20Pages)](https://github.com/cpstrommen/performance-calculator/deployments/github-pages)
+
 # AERFEC
 
 **Aircraft Efficiency, Range, and Flight Envelope Calculator**

@@ -1,0 +1,1007 @@
+{
+  "date": "2026-12-01",
+  "snapshot": "https://github.com/lazlaru/downwind-data/tree/942e203dd1d9bf8afd141ff81924f08cd0ffc7b2",
+  "sqliteSha256": "351f03d1c6aea778d013051f5826e1c9aef655f47b462fde1051a27d485b083a",
+  "ranking": [
+    {
+      "model": "PIPER PA-28-140",
+      "count": 4198,
+      "id": "pa28-140"
+    },
+    {
+      "model": "CIRRUS SR22",
+      "count": 3895,
+      "id": "sr22"
+    },
+    {
+      "model": "CESSNA 172M",
+      "count": 3511,
+      "id": "c172m"
+    },
+    {
+      "model": "PIPER PA-28-180",
+      "count": 3471,
+      "id": "pa28-180"
+    },
+    {
+      "model": "PIPER PA-28-181",
+      "count": 3288,
+      "id": "pa28-181"
+    },
+    {
+      "model": "CESSNA 172S",
+      "count": 3040,
+      "id": "c172s"
+    },
+    {
+      "model": "CESSNA 172N",
+      "count": 2983,
+      "id": "c172n"
+    },
+    {
+      "model": "PIPER J3C-65",
+      "count": 2971,
+      "id": "j3c-65"
+    },
+    {
+      "model": "CIRRUS SR22T",
+      "count": 2967,
+      "id": "sr22t"
+    },
+    {
+      "model": "CESSNA 182P",
+      "count": 2052,
+      "id": "c182p"
+    },
+    {
+      "model": "BEECH A36",
+      "count": 1985,
+      "id": "bonanza-a36"
+    },
+    {
+      "model": "PIPER PA-18-150",
+      "count": 1960,
+      "id": "pa18-150"
+    },
+    {
+      "model": "AERONCA 7AC",
+      "count": 1808,
+      "id": "aeronca7ac"
+    },
+    {
+      "model": "CESSNA 172",
+      "count": 1786,
+      "id": "c172"
+    },
+    {
+      "model": "CIRRUS SR20",
+      "count": 1581,
+      "id": "sr20"
+    },
+    {
+      "model": "CESSNA 152",
+      "count": 1574,
+      "id": "c152"
+    },
+    {
+      "model": "CESSNA 140",
+      "count": 1552,
+      "id": "c140"
+    },
+    {
+      "model": "CESSNA 182Q",
+      "count": 1465,
+      "id": "c182q"
+    },
+    {
+      "model": "CESSNA 150L",
+      "count": 1426,
+      "id": "c150l"
+    },
+    {
+      "model": "PIPER PA-28-161",
+      "count": 1418,
+      "id": "pa28-161"
+    },
+    {
+      "model": "CESSNA 150M",
+      "count": 1415,
+      "id": "c150m"
+    },
+    {
+      "model": "MOONEY M20J",
+      "count": 1298,
+      "id": "m20j"
+    },
+    {
+      "model": "CESSNA 170B",
+      "count": 1266,
+      "id": "c170b"
+    },
+    {
+      "model": "MOONEY M20C",
+      "count": 1231,
+      "id": "m20c"
+    },
+    {
+      "model": "CESSNA 182T",
+      "count": 1230,
+      "id": "c182t"
+    },
+    {
+      "model": "PIPER PA-28R-200",
+      "count": 1203,
+      "id": "pa28r-200"
+    },
+    {
+      "model": "PIPER PA-12",
+      "count": 1183,
+      "id": "pa12"
+    },
+    {
+      "model": "PIPER PA-22-150",
+      "count": 1172,
+      "id": "pa22-150"
+    },
+    {
+      "model": "PIPER PA-24-250",
+      "count": 1143,
+      "id": "pa24-250"
+    },
+    {
+      "model": "CESSNA 180",
+      "count": 1138,
+      "id": "c180"
+    },
+    {
+      "model": "CESSNA 150F",
+      "count": 1042,
+      "id": "c150f"
+    },
+    {
+      "model": "CESSNA A185F",
+      "count": 1040,
+      "id": "c185f"
+    },
+    {
+      "model": "CESSNA 172P",
+      "count": 1028,
+      "id": "c172p"
+    },
+    {
+      "model": "ERCOUPE 415-C",
+      "count": 1022,
+      "id": "erco415"
+    },
+    {
+      "model": "CESSNA 172K",
+      "count": 1017,
+      "id": "c172k"
+    },
+    {
+      "model": "TAYLORCRAFT BC12-D",
+      "count": 961,
+      "id": "bc12d"
+    },
+    {
+      "model": "CESSNA 150G",
+      "count": 958,
+      "id": "c150g"
+    },
+    {
+      "model": "PIPER PA-28-151",
+      "count": 920,
+      "id": "pa28-151"
+    },
+    {
+      "model": "BEECH F33A",
+      "count": 919,
+      "id": "f33a"
+    },
+    {
+      "model": "LUSCOMBE 8A",
+      "count": 862,
+      "id": "luscombe8a"
+    },
+    {
+      "model": "PIPER PA-30",
+      "count": 858,
+      "id": "pa30"
+    },
+    {
+      "model": "BEECH V35B",
+      "count": 855,
+      "id": "v35b"
+    },
+    {
+      "model": "CESSNA 172L",
+      "count": 851,
+      "id": "c172l"
+    },
+    {
+      "model": "CHAMPION 7GCBC",
+      "count": 827,
+      "id": "7gcbc"
+    },
+    {
+      "model": "PIPER PA-28-235",
+      "count": 824,
+      "id": "pa28-235"
+    },
+    {
+      "model": "MOONEY M20E",
+      "count": 821,
+      "id": "m20e"
+    },
+    {
+      "model": "CESSNA 177B",
+      "count": 806,
+      "id": "c177b"
+    },
+    {
+      "model": "CESSNA 177RG",
+      "count": 788,
+      "id": "c177rg"
+    },
+    {
+      "model": "CHAMPION 8KCAB",
+      "count": 788,
+      "id": "8kcab"
+    },
+    {
+      "model": "BEECH 58",
+      "count": 776,
+      "id": "baron58"
+    },
+    {
+      "model": "CESSNA 172H",
+      "count": 776,
+      "id": "c172h"
+    },
+    {
+      "model": "CHAMPION 7ECA",
+      "count": 774,
+      "id": "7eca"
+    },
+    {
+      "model": "GRUMMAN AA-5B",
+      "count": 773,
+      "id": "aa5b"
+    },
+    {
+      "model": "CESSNA 182A",
+      "count": 764,
+      "id": "c182a"
+    },
+    {
+      "model": "CESSNA T206H",
+      "count": 753,
+      "id": "t206h"
+    },
+    {
+      "model": "CESSNA 150H",
+      "count": 745,
+      "id": "c150h"
+    },
+    {
+      "model": "BEECH 95-B55 (T42A)",
+      "count": 740,
+      "id": "b55"
+    },
+    {
+      "model": "CESSNA 172G",
+      "count": 713,
+      "id": "c172g"
+    },
+    {
+      "model": "BOEING A75N1(PT17)",
+      "count": 712,
+      "id": "pt17"
+    },
+    {
+      "model": "CESSNA 172F",
+      "count": 708,
+      "id": "c172f"
+    },
+    {
+      "model": "MOONEY M20F",
+      "count": 707,
+      "id": "m20f"
+    },
+    {
+      "model": "MOONEY M20K",
+      "count": 688,
+      "id": "m20k"
+    },
+    {
+      "model": "DIAMOND DA 40",
+      "count": 661,
+      "id": "da40"
+    },
+    {
+      "model": "CESSNA 172R",
+      "count": 660,
+      "id": "c172r"
+    },
+    {
+      "model": "VANS RV-4",
+      "count": 658,
+      "id": "rv-4"
+    },
+    {
+      "model": "CESSNA R182",
+      "count": 646,
+      "id": "r182"
+    },
+    {
+      "model": "CESSNA 150J",
+      "count": 641,
+      "id": "c150j"
+    },
+    {
+      "model": "CESSNA 120",
+      "count": 639,
+      "id": "c120"
+    },
+    {
+      "model": "PIPER PA-32-260",
+      "count": 636,
+      "id": "pa32-260"
+    },
+    {
+      "model": "CESSNA R172K",
+      "count": 617,
+      "id": "cr172k"
+    },
+    {
+      "model": "CESSNA 172E",
+      "count": 600,
+      "id": "c172e"
+    },
+    {
+      "model": "VANS RV-12",
+      "count": 591,
+      "id": "rv-12"
+    },
+    {
+      "model": "AERONCA 11AC",
+      "count": 575,
+      "id": "aeronca11ac"
+    },
+    {
+      "model": "CESSNA 182S",
+      "count": 572,
+      "id": "c182s"
+    },
+    {
+      "model": "VANS RV-8",
+      "count": 572,
+      "id": "rv-8"
+    },
+    {
+      "model": "PIPER PA-22-108",
+      "count": 568,
+      "id": "pa22-108"
+    },
+    {
+      "model": "VANS RV-6",
+      "count": 545,
+      "id": "rv-6"
+    },
+    {
+      "model": "PIPER PA-44-180",
+      "count": 535,
+      "id": "pa44-180"
+    },
+    {
+      "model": "PIPER PA-28R-180",
+      "count": 531,
+      "id": "pa28r-180"
+    },
+    {
+      "model": "CESSNA 175",
+      "count": 526,
+      "id": "c175"
+    },
+    {
+      "model": "CESSNA 170A",
+      "count": 500,
+      "id": "c170a"
+    },
+    {
+      "model": "PIPER PA-34-200T",
+      "count": 492,
+      "id": "pa34-200t"
+    },
+    {
+      "model": "VANS RV-6A",
+      "count": 486,
+      "id": "rv-6a"
+    },
+    {
+      "model": "CESSNA 182J",
+      "count": 482,
+      "id": "c182j"
+    },
+    {
+      "model": "CESSNA 172D",
+      "count": 466,
+      "id": "c172d"
+    },
+    {
+      "model": "CESSNA 182R",
+      "count": 463,
+      "id": "c182r"
+    },
+    {
+      "model": "BEECH S35",
+      "count": 456,
+      "id": "bonanza-s35"
+    },
+    {
+      "model": "PIPER PA-18",
+      "count": 454,
+      "id": "pa18-95"
+    },
+    {
+      "model": "CESSNA 340A",
+      "count": 447,
+      "id": "c340a"
+    },
+    {
+      "model": "BEECH C23",
+      "count": 444,
+      "id": "c23"
+    },
+    {
+      "model": "PIPER PA-22-160",
+      "count": 444,
+      "id": "pa22-160"
+    },
+    {
+      "model": "CESSNA 177",
+      "count": 442,
+      "id": "c177"
+    },
+    {
+      "model": "PIPER PA-28-236",
+      "count": 439,
+      "id": "pa28-236"
+    },
+    {
+      "model": "GRUMMAN AA-5A",
+      "count": 435,
+      "id": "aa5a"
+    },
+    {
+      "model": "CESSNA TR182",
+      "count": 432,
+      "id": "ctr182"
+    },
+    {
+      "model": "VANS RV-10",
+      "count": 431,
+      "id": "rv-10"
+    },
+    {
+      "model": "CESSNA 172A",
+      "count": 430,
+      "id": "c172a"
+    },
+    {
+      "model": "CESSNA T210N",
+      "count": 426,
+      "id": "t210n"
+    },
+    {
+      "model": "CESSNA 182M",
+      "count": 425,
+      "id": "c182m"
+    },
+    {
+      "model": "CESSNA 172RG",
+      "count": 421,
+      "id": "c172rg"
+    },
+    {
+      "model": "BEECH V35",
+      "count": 419,
+      "id": "bonanza-v35"
+    },
+    {
+      "model": "CESSNA 182H",
+      "count": 419,
+      "id": "c182h"
+    },
+    {
+      "model": "PIPER PA-38-112",
+      "count": 417,
+      "id": "pa38-112"
+    },
+    {
+      "model": "CESSNA 182",
+      "count": 413,
+      "id": "c182"
+    },
+    {
+      "model": "STINSON 108-3",
+      "count": 413,
+      "id": "stinson108-3"
+    },
+    {
+      "model": "VANS RV-7A",
+      "count": 413,
+      "id": "rv-7a"
+    },
+    {
+      "model": "CESSNA 182K",
+      "count": 408,
+      "id": "c182k"
+    },
+    {
+      "model": "CESSNA 182L",
+      "count": 408,
+      "id": "c182l"
+    },
+    {
+      "model": "PIPER PA-11",
+      "count": 406,
+      "id": "pa11"
+    },
+    {
+      "model": "PIPER PA-32R-301",
+      "count": 406,
+      "id": "pa32r-301"
+    },
+    {
+      "model": "CESSNA 172B",
+      "count": 404,
+      "id": "c172b"
+    },
+    {
+      "model": "CESSNA 182B",
+      "count": 402,
+      "id": "c182b"
+    },
+    {
+      "model": "PIPER PA-22-135",
+      "count": 398,
+      "id": "pa22-135"
+    },
+    {
+      "model": "MOONEY M20R",
+      "count": 394,
+      "id": "m20r"
+    },
+    {
+      "model": "BELLANCA 17-30A",
+      "count": 388,
+      "id": "viking"
+    },
+    {
+      "model": "CESSNA 182G",
+      "count": 387,
+      "id": "c182g"
+    },
+    {
+      "model": "CHAMPION 8GCBC",
+      "count": 384,
+      "id": "8gcbc"
+    },
+    {
+      "model": "CESSNA P210N",
+      "count": 381,
+      "id": "p210n"
+    },
+    {
+      "model": "CESSNA 182E",
+      "count": 378,
+      "id": "c182e"
+    },
+    {
+      "model": "CESSNA 150",
+      "count": 371,
+      "id": "c150"
+    },
+    {
+      "model": "GLOBE GC-1B",
+      "count": 369,
+      "id": "gc1b"
+    },
+    {
+      "model": "CHAMPION 7KCAB",
+      "count": 368,
+      "id": "7kcab"
+    },
+    {
+      "model": "PIPER PA-18A 150",
+      "count": 359,
+      "id": "pa18a-150"
+    },
+    {
+      "model": "CESSNA 172C",
+      "count": 358,
+      "id": "c172c"
+    },
+    {
+      "model": "VANS RV-7",
+      "count": 355,
+      "id": "rv-7"
+    },
+    {
+      "model": "CESSNA 172I",
+      "count": 349,
+      "id": "c172i"
+    },
+    {
+      "model": "CESSNA 180H",
+      "count": 346,
+      "id": "c180h"
+    },
+    {
+      "model": "CHAMPION 7GCAA",
+      "count": 340,
+      "id": "7gcaa"
+    },
+    {
+      "model": "VANS RV-9A",
+      "count": 340,
+      "id": "rv-9a"
+    },
+    {
+      "model": "PIPER PA-24",
+      "count": 338,
+      "id": "pa24-180"
+    },
+    {
+      "model": "PIPER PA-25-235",
+      "count": 336,
+      "id": "pa25-235"
+    },
+    {
+      "model": "AVIAT A-1B",
+      "count": 333,
+      "id": "husky-a-1b"
+    },
+    {
+      "model": "CESSNA 182N",
+      "count": 332,
+      "id": "c182n"
+    },
+    {
+      "model": "PIPER PA-23-250",
+      "count": 332,
+      "id": "pa23-250"
+    },
+    {
+      "model": "CESSNA 310R",
+      "count": 327,
+      "id": "c310r"
+    },
+    {
+      "model": "DIAMOND DA20-C1",
+      "count": 321,
+      "id": "da20c1"
+    },
+    {
+      "model": "STINSON 108-1",
+      "count": 321,
+      "id": "stinson108-1"
+    },
+    {
+      "model": "PIPER PA 46-350P",
+      "count": 320,
+      "id": "pa46-350p"
+    },
+    {
+      "model": "BEECH V35A",
+      "count": 319,
+      "id": "bonanza-v35a"
+    },
+    {
+      "model": "PIPER PA-28R-201",
+      "count": 319,
+      "id": "pa28r-201"
+    },
+    {
+      "model": "LUSCOMBE 8E",
+      "count": 315,
+      "id": "luscombe8e"
+    },
+    {
+      "model": "BEECH P35",
+      "count": 314,
+      "id": "bonanza-p35"
+    },
+    {
+      "model": "CESSNA U206G",
+      "count": 309,
+      "id": "u206g"
+    },
+    {
+      "model": "VANS RV-12IS",
+      "count": 309,
+      "id": "rv-12is"
+    },
+    {
+      "model": "PIPER PA-28R-201T",
+      "count": 308,
+      "id": "pa28r-201t"
+    },
+    {
+      "model": "DIAMOND DA 40 NG",
+      "count": 306,
+      "id": "da40ng"
+    },
+    {
+      "model": "PIPER PA-32-300",
+      "count": 304,
+      "id": "pa32-300"
+    },
+    {
+      "model": "CUBCRAFTERS CC11-160",
+      "count": 303,
+      "id": "cc11"
+    },
+    {
+      "model": "CESSNA 150E",
+      "count": 300,
+      "id": "c150e"
+    },
+    {
+      "model": "CESSNA 150K",
+      "count": 297,
+      "id": "c150k"
+    },
+    {
+      "model": "CESSNA 414A",
+      "count": 297,
+      "id": "c414a"
+    },
+    {
+      "model": "CESSNA T210L",
+      "count": 292,
+      "id": "ct210l"
+    },
+    {
+      "model": "CESSNA 182F",
+      "count": 291,
+      "id": "c182f"
+    },
+    {
+      "model": "CESSNA T210M",
+      "count": 290,
+      "id": "ct210m"
+    },
+    {
+      "model": "BEECH 35-B33",
+      "count": 285,
+      "id": "bonanza-b33"
+    },
+    {
+      "model": "CESSNA 182C",
+      "count": 276,
+      "id": "c182c"
+    },
+    {
+      "model": "PIPER PA-16",
+      "count": 272,
+      "id": "pa16"
+    },
+    {
+      "model": "STINSON 108-2",
+      "count": 272,
+      "id": "stinson108-2"
+    },
+    {
+      "model": "PIPER PA-22",
+      "count": 270,
+      "id": "pa22-125"
+    },
+    {
+      "model": "BEECH 58P",
+      "count": 266,
+      "id": "baron58p"
+    },
+    {
+      "model": "PIPER PA-20",
+      "count": 266,
+      "id": "pa20"
+    },
+    {
+      "model": "CESSNA 182D",
+      "count": 265,
+      "id": "c182d"
+    },
+    {
+      "model": "BEECH B36TC",
+      "count": 263,
+      "id": "bonanza-b36tc"
+    },
+    {
+      "model": "CESSNA 170",
+      "count": 262,
+      "id": "c170"
+    },
+    {
+      "model": "CESSNA 421C",
+      "count": 262,
+      "id": "c421c"
+    },
+    {
+      "model": "BEECH G36",
+      "count": 261,
+      "id": "bonanza-g36"
+    },
+    {
+      "model": "CESSNA 310Q",
+      "count": 259,
+      "id": "c310q"
+    },
+    {
+      "model": "BEECH 35",
+      "count": 258,
+      "id": "bonanza-35"
+    },
+    {
+      "model": "CESSNA 180J",
+      "count": 255,
+      "id": "c180j"
+    },
+    {
+      "model": "GRUMMAN AA-5",
+      "count": 254,
+      "id": "aa5"
+    },
+    {
+      "model": "CESSNA 150D",
+      "count": 253,
+      "id": "c150d"
+    },
+    {
+      "model": "PIPER J5A",
+      "count": 251,
+      "id": "j5a"
+    },
+    {
+      "model": "BEECH C35",
+      "count": 250,
+      "id": "bonanza-c35"
+    },
+    {
+      "model": "PIPER PA-28-160",
+      "count": 248,
+      "id": "pa28-160"
+    },
+    {
+      "model": "BOEING E75",
+      "count": 243,
+      "id": "e75"
+    },
+    {
+      "model": "CESSNA 175A",
+      "count": 243,
+      "id": "c175a"
+    },
+    {
+      "model": "CESSNA 180K",
+      "count": 243,
+      "id": "c180k"
+    },
+    {
+      "model": "CESSNA A185E",
+      "count": 237,
+      "id": "ca185e"
+    },
+    {
+      "model": "BOEING B75N1",
+      "count": 232,
+      "id": "b75n1"
+    },
+    {
+      "model": "BEECH K35",
+      "count": 229,
+      "id": "bonanza-k35"
+    },
+    {
+      "model": "AVIAT A-1C-180",
+      "count": 228,
+      "id": "husky-a-1c-180"
+    },
+    {
+      "model": "PIPER PA-34-220T",
+      "count": 226,
+      "id": "pa34-220t"
+    },
+    {
+      "model": "BEECH G35",
+      "count": 223,
+      "id": "bonanza-g35"
+    },
+    {
+      "model": "CESSNA 140A",
+      "count": 222,
+      "id": "c140a"
+    },
+    {
+      "model": "CESSNA U206F",
+      "count": 222,
+      "id": "cu206f"
+    },
+    {
+      "model": "BEECH M35",
+      "count": 220,
+      "id": "bonanza-m35"
+    },
+    {
+      "model": "GRUMMAN AA-1B",
+      "count": 220,
+      "id": "aa1b"
+    },
+    {
+      "model": "BEECH J35",
+      "count": 219,
+      "id": "bonanza-j35"
+    },
+    {
+      "model": "BEECH H35",
+      "count": 218,
+      "id": "bonanza-h35"
+    },
+    {
+      "model": "CESSNA 414",
+      "count": 216,
+      "id": "c414"
+    },
+    {
+      "model": "CESSNA 210L",
+      "count": 215,
+      "id": "c210l"
+    },
+    {
+      "model": "PIPER PA-28RT-201T",
+      "count": 215,
+      "id": "pa28rt-201t"
+    },
+    {
+      "model": "BEECH E-55",
+      "count": 204,
+      "id": "barone55"
+    },
+    {
+      "model": "CESSNA 421B",
+      "count": 203,
+      "id": "c421b"
+    },
+    {
+      "model": "CESSNA A188B",
+      "count": 203,
+      "id": "ca188b"
+    },
+    {
+      "model": "STINSON 108",
+      "count": 203,
+      "id": "stinson108"
+    },
+    {
+      "model": "GRUMMAN AA-1A",
+      "count": 201,
+      "id": "aa1a"
+    },
+    {
+      "model": "CESSNA 180A",
+      "count": 199,
+      "id": "c180a"
+    },
+    {
+      "model": "CESSNA 195",
+      "count": 198,
+      "id": "c195"
+    },
+    {
+      "model": "COLUMBIA AIRCRAFT MFG LC41-550FG",
+      "count": 198,
+      "id": "lc41"
+    }
+  ]
+}

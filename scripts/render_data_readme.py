@@ -36,7 +36,7 @@ def render():
     lines = [
         "# Aircraft and propulsion data research",
         "",
-        f"Research date: **{catalog['research_date']}**. [Project plan](../PLAN.md) · [Project overview](../README.md).",
+        f"Research date: **{catalog['research_date']}**. [Catalog coverage](../docs/CATALOG_COVERAGE.md) · [Project overview](../README.md).",
         "",
         catalog["scope_note"],
         "",

@@ -7,6 +7,7 @@ import { envelopeSources, searchAircraft } from "./aircraft";
 import { airDataAt, standardAtmosphere } from "./airdata";
 import { scenarioPoint, temperatureOffset, tripTrace } from "./scenario";
 import {
+  arrivalSchedule,
   axisMach,
   axisSpeed,
   cruisePoints,
@@ -72,6 +73,36 @@ describe("independent aircraft envelope catalog", () => {
       envelopeAircraft.find((a) => a.model === "M20K 305 Rocket")!.ceilingFt,
     ).toBe(24000);
   });
+  it("has distinct selectable make/model/variant combinations", () => {
+    const labels = envelopeAircraft.map((a) =>
+      [a.make, a.model, a.variant].join("/"),
+    );
+    expect(labels.filter((l, i) => labels.indexOf(l) !== i)).toEqual([]);
+  });
+  it("uses independent descent schedules and Mach crossover", () => {
+    const a320 = envelopeAircraft.find((a) => a.model === "A320")!;
+    const s = {
+      ...settingsForAircraft(a320),
+      cruiseAltitudeFt: 36000,
+      speedAxis: "kcas" as const,
+    };
+    const medium = flightProfiles(a320, s).find(
+      (p) => p.level === "Medium" && p.kind === "arrival",
+    )!.points;
+    expect(medium[0].mach).toBeCloseTo(0.77, 5);
+    expect(axisSpeed(s, medium[50])).toBeCloseTo(144 / U.knot, 5);
+    expect(axisSpeed(s, medium[80])).toBeLessThan(250);
+    expect(
+      arrivalSchedule(envelopeAircraft.find((a) => a.model === "737-800")!),
+    ).toEqual({ cas: 280, mach: 0.78 });
+    expect(
+      arrivalSchedule(envelopeAircraft.find((a) => a.model === "ERJ 145")!)
+        .mach,
+    ).toBe(0.74);
+    expect(
+      arrivalSchedule(envelopeAircraft.find((a) => a.gaId === "pa28-181")!).cas,
+    ).toBe(122);
+  });
   it("applies Concorde's speed schedule, Mach cap and hot-day temperature limit", () => {
     const a = envelopeAircraft.find((a) => a.model === "Concorde")!;
     const s = settingsForAircraft(a);
@@ -119,6 +150,14 @@ describe("independent aircraft envelope catalog", () => {
       expect(profiles).toHaveLength(6);
       expect(points).toHaveLength(5);
       for (const profile of profiles) {
+        expect(profile.points.length).toBeGreaterThan(1);
+        if (profile.kind === "arrival")
+          expect(
+            profile.points.every(
+              (p, i) => !i || p.altitudeFt < profile.points[i - 1].altitudeFt,
+            ),
+            a.id,
+          ).toBe(true);
         const outside = profile.points.find(
           (p) =>
             !insideEnvelope(a, settings, {
@@ -343,7 +382,8 @@ it("uses scenario pressure, temperature and moist-air sound speed throughout the
     dewPointC: 14,
     lapseKPerM: 0.005,
   };
-  s.destinationDeltaM = 1200 * U.ft;
+  s.autoDescentSpeed = false;
+  s.destinationElevationM = 1200 * U.ft;
   const trip = mission(a, engine, engine, s);
   expect(trip.error).toBeNull();
   const trace = tripTrace(s, trip.points);

@@ -183,8 +183,8 @@ export function defaultScenario(a: Aircraft): Scenario {
     gearDragDelta: 0.02,
     bankDeg: 30,
     taxiFuelM3: 0.5 * U.gal,
-    destinationDeltaM: 0,
-    descentRateMs: (500 * U.ft) / 60,
+    destinationElevationM: 0,
+    descentRateMs: ((a.id === "pa28-236" ? 1000 : 500) * U.ft) / 60,
     descentFuelM3s: 0,
   };
   scenario.climbPowerFactor = fitClimbPowerFactor(
@@ -228,7 +228,7 @@ export function decodeScenario(value: unknown): SavedScenario {
   }
   if (
     candidate.schemaVersion === 2 &&
-    ["2026.12.12.3", "2026.12.12.4", "2026.12.12.5"].includes(
+    ["2026.12.12.3", "2026.12.12.4", "2026.12.12.5", "2026.12.12.6"].includes(
       String(candidate.modelVersion),
     )
   )
@@ -240,9 +240,17 @@ export function decodeScenario(value: unknown): SavedScenario {
   let s = candidate.scenario as Scenario;
   if (!s || typeof s !== "object")
     throw new Error("Scenario inputs are missing.");
-  // Earlier version-2 exports assumed equal departure and destination elevations.
-  if (!Object.hasOwn(s, "destinationDeltaM")) {
-    s = { ...s, destinationDeltaM: 0 };
+  // Older exports stored a signed change, or assumed equal elevations.
+  if (!Object.hasOwn(s, "destinationElevationM")) {
+    const { destinationDeltaM = 0, ...legacy } = s as Scenario & {
+      destinationDeltaM?: number;
+    };
+    if (!Number.isFinite(destinationDeltaM))
+      throw new Error("Invalid destination elevation.");
+    s = {
+      ...legacy,
+      destinationElevationM: s.atmosphere.fieldElevationM + destinationDeltaM,
+    };
     candidate = { ...candidate, scenario: s };
   }
   const a = aircraft.find((x) => x.id === s.aircraftId);

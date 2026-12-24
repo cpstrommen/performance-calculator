@@ -1,4 +1,5 @@
-import { atmosphereAt } from "./atmosphere";
+import { descentSchedule, descentReference } from "./descent";
+import { atmosphereAt, casToTas, tasToCas } from "./atmosphere";
 import { loading } from "./loading";
 import {
   aeroModel,
@@ -38,7 +39,7 @@ export function tripDefaults(
     next.descentSpeedMs = a.reference?.tasMs ?? 100 * U.knot;
   if (s.autoDescentFuel && !(s.descentFuelM3s >= 0)) next.descentFuelM3s = 0;
   const departure = s.atmosphere.fieldElevationM,
-    destination = departure + s.destinationDeltaM;
+    destination = s.destinationElevationM;
   if (
     destination < -2000 ||
     destination > s.altitudeM ||
@@ -71,7 +72,7 @@ export function tripDefaults(
     }
     if (!s.autoDescentSpeed && !s.autoDescentFuel) return next;
     const at = atmosphereAt(s.atmosphere, (destination + s.altitudeM) / 2);
-    const end = atmosphereAt(s.atmosphere, destination);
+
     const count = a.engineCount ?? 1,
       available = availablePower(e, at, installed) ?? 0;
     const cruise = solveCruise(a, e, m, mass, cruiseAt, installed);
@@ -86,26 +87,57 @@ export function tripDefaults(
       // Split the potential-energy release between higher speed and reduced power.
       const target =
         0.65 * (cruise?.powerW ?? available * count) * eta + 0.5 * gravity;
-      let lo = margin / Math.sqrt(cruiseAt.densityRatio),
-        hi =
-          0.98 *
-          Math.min(
-            modelSpeedBound(cruiseAt),
-            speedLimit(a, end),
-            speedLimit(a, cruiseAt),
-          );
+      let lo = margin / Math.sqrt(at.densityRatio),
+        hi = 0.98 * Math.min(modelSpeedBound(at), speedLimit(a, at));
       for (let i = 0; i < 32 && hi > lo; i++) {
         const v = (lo + hi) / 2;
         if (dragPower(v) < target) lo = v;
         else hi = v;
       }
-      next.descentSpeedMs = lo;
+      const reference = e.id === stock.id ? descentReference(a.id) : undefined;
+      const targetCas = reference ? reference * U.knot : tasToCas(lo, at);
+      // The handbook speed can require more power than is available for
+      // this height, weight and requested sink rate. Bound the fast branch
+      // at the top, using the same installation efficiency as the legs.
+      const useful =
+        (availablePower(e, cruiseAt, installed) ?? 0) *
+        count *
+        clamp(s.propEfficiency, 0.4, 0.94);
+      lo = (margin + 0.01) / Math.sqrt(cruiseAt.densityRatio);
+      hi = Math.min(
+        casToTas(targetCas, cruiseAt),
+        0.98 * speedLimit(a, cruiseAt),
+        0.98 * modelSpeedBound(cruiseAt),
+      );
+      // Allow for fuel consumed before descent, reducing available potential energy.
+      const emptyFuelMass = loading(a, s, 0).massKg;
+      const sustainable = (v: number) =>
+        requiredPower(v, mass, a, m, cruiseAt, 1) <=
+        useful + emptyFuelMass * U.g * s.descentRateMs;
+      if (!sustainable(hi)) {
+        for (let i = 0; i < 30 && hi > lo; i++) {
+          const v = (lo + hi) / 2;
+          if (sustainable(v)) lo = v;
+          else hi = v;
+        }
+      }
+      next.descentSpeedMs = Math.max(lo, hi);
     }
     if (s.autoDescentFuel) {
-      const required = (dragPower(next.descentSpeedMs) - gravity) / eta / count;
-      const floor = e.kind === "turboprop" ? 0 : 0.08 * e.ratedPowerW;
-      next.descentFuelM3s =
-        count * fuelFlow(clamp(required, floor, available), e, installed);
+      const legs = descentSchedule(
+        a,
+        stock,
+        e,
+        { ...next, manualFuelM3s: null, manualPowerW: null },
+        mass,
+      );
+      let volume = 0,
+        seconds = 0;
+      for (const leg of legs) {
+        volume += leg.fuel(mass - volume * s.fuelDensityKgM3).volume;
+        seconds += leg.dt;
+      }
+      next.descentFuelM3s = seconds > 0 ? volume / seconds : 0;
     }
   } catch {
     // Keep editable fields during invalid intermediate inputs. planTrip reports the cause.
@@ -129,7 +161,7 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
     burn = s.taxiFuelM3;
   const errors = validateScenario(a, s);
   if (errors.length) return { points, error: errors[0], summary: null };
-  const destinationM = s.atmosphere.fieldElevationM + s.destinationDeltaM;
+  const destinationM = s.destinationElevationM;
   if (destinationM > s.altitudeM || destinationM < -2000)
     return {
       points,
@@ -254,34 +286,21 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       error: "Wind prevents forward progress in cruise.",
       summary: null,
     };
-  const descentGroundSpeed =
-    Math.sqrt(s.descentSpeedMs ** 2 - s.descentRateMs ** 2) + s.windMs;
-  if (destinationM < s.altitudeM && !(descentGroundSpeed > 0))
-    return {
-      points,
-      error: "Check descent speed, rate and wind for forward progress.",
-      summary: null,
-    };
-  if (
-    destinationM < s.altitudeM &&
-    (s.descentSpeedMs * Math.sqrt(at.densityRatio) <
-      1.2 * stallEAS(initial.massKg - burn * s.fuelDensityKgM3, a, model) ||
-      s.descentSpeedMs >
-        Math.min(
-          speedLimit(a, at),
-          speedLimit(a, atmosphereAt(s.atmosphere, destinationM)),
-          modelSpeedBound(at),
-        ))
-  )
-    return {
-      points,
-      error: "Descent TAS is outside the modeled speed limits.",
-      summary: null,
-    };
-  const descentSeconds = (s.altitudeM - destinationM) / s.descentRateMs;
-  const descentDistance = descentSeconds
-    ? descentGroundSpeed * descentSeconds
-    : 0;
+  // Fix speeds before solving the distance budget, then use the actual
+  // remaining mass for each fuel calculation after cruise.
+  let descent;
+  try {
+    descent = descentSchedule(
+      a,
+      stock,
+      e,
+      s,
+      initial.massKg - s.taxiFuelM3 * s.fuelDensityKgM3,
+    );
+  } catch (error) {
+    return { points, error: (error as Error).message, summary: null };
+  }
+  const descentDistance = descent.reduce((sum, leg) => sum + leg.distanceM, 0);
   const cruiseDistance = s.missionDistanceM - distance - descentDistance;
   if (cruiseDistance < 0)
     return {
@@ -336,27 +355,30 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       };
     addPoint(s.altitudeM, "Cruise", current.speedMs);
   }
-  const descentSteps = Math.max(
-    1,
-    Math.ceil((s.altitudeM - destinationM) / (500 * U.ft)),
-  );
-  for (let i = 1; i <= descentSteps; i++) {
-    time += descentSeconds / descentSteps;
-    distance += descentDistance / descentSteps;
-    burn += (s.descentFuelM3s * descentSeconds) / descentSteps;
+  // Represent the speed change at cruise altitude, without inventing a
+  // diagonal acceleration leg in the first altitude interval.
+  const topBurn = burn;
+  let extraDrag = false,
+    excessPower = false;
+  if (descent.length) addPoint(s.altitudeM, "Descent", descent[0].start.tasMs);
+  else addPoint(destinationM, "Arrival", points.at(-1)!.tasMs);
+  for (const leg of descent) {
+    const fuel = leg.fuel(initial.massKg - burn * s.fuelDensityKgM3);
+    extraDrag ||= fuel.extraDrag;
+    excessPower ||= fuel.excessPower;
+    time += leg.dt;
+    distance += leg.distanceM;
+    burn += fuel.volume;
     if (burn >= s.fuelM3)
       return {
         points,
         error: "Loaded fuel is insufficient for the descent.",
         summary: null,
       };
-    const last = i === descentSteps;
     addPoint(
-      last
-        ? destinationM
-        : s.altitudeM - ((s.altitudeM - destinationM) * i) / descentSteps,
-      last ? "Arrival" : "Descent",
-      s.descentSpeedMs,
+      leg.end.altitudeM,
+      leg.end.altitudeM === destinationM ? "Arrival" : "Descent",
+      leg.end.tasMs,
     );
   }
   const reserveM3 = cruise.fuelM3s * s.reserveSeconds;
@@ -368,6 +390,11 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       timeSeconds: time,
       fuelBurnM3: burn,
       remainingM3: s.fuelM3 - burn,
+      descentFuelM3s: descent.length
+        ? ((burn - topBurn) * s.descentRateMs) / (s.altitudeM - destinationM)
+        : 0,
+      extraDrag,
+      excessPower,
       reserveM3,
       reserveMet: s.fuelM3 - burn >= reserveM3,
       landing,

@@ -1,10 +1,7 @@
 name: Check application
 
 on:
-  push:
-  pull_request:
   workflow_call:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,13 +25,16 @@ jobs:
       - run: npm run format:check
       - run: npm run data:check
       - run: npm test
+      - run: npm run check:descent
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Check GitHub Pages project path
-        run: npm run test:e2e -- --grep 'identity|static hosting'
+        run: npm run test:e2e -- --grep 'identity|static hosting|Datasets|independent field elevations'
         env:
           STATIC_MOUNT_PATH: /performance-calculator/
+      - run: npm run check:public
       - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
