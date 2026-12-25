@@ -12,7 +12,7 @@ import { propellers, propDefaults, rankedPropellers } from "./core/propeller";
 import {
   engineCategories,
   engineScenario,
-  solvablePropellers,
+  propellerSolutions,
 } from "./core/selection";
 import {
   analyze,
@@ -28,7 +28,8 @@ import {
   PerformanceView,
   MissionView,
 } from "./components/PerformanceView";
-import { WeightView } from "./components/WeightView";
+import { PropulsionView } from "./components/PropulsionView";
+import { EngineSwap, WeightView } from "./components/WeightView";
 import { DataLibrary } from "./components/DataLibrary";
 import { planTrip, tripDefaults } from "./core/mission";
 import type { FlightToolsHandle } from "./tools/FlightTools";
@@ -39,6 +40,7 @@ const STORAGE = "aerfec.scenario.v2",
 const viewTabs = [
   ["envelope", "Envelope"],
   ["icing", "Icing"],
+  ["propulsion", "Propulsion"],
   ["performance", "Performance"],
   ["mission", "Climb & Trip"],
   ["loading", "Weight & Balance"],
@@ -100,7 +102,13 @@ export default function App() {
       }
     });
   const isToolTab = ["envelope", "icing", "calculator"].includes(tab);
-  const scenarioTab = ["performance", "mission", "loading"].includes(tab);
+  const scenarioTab = [
+    "propulsion",
+    "performance",
+    "mission",
+    "loading",
+  ].includes(tab);
+  const [revision, resetInstallation] = useState(0);
   const [themePreference, setThemePreference] = useState<
     "light" | "dark" | null
   >(() => {
@@ -253,6 +261,7 @@ export default function App() {
         throw new Error("Scenario files must be smaller than 1 MB.");
       const saved = decodeScenario(JSON.parse(await file.text()));
       setScenario(saved.scenario);
+      resetInstallation((n) => n + 1);
       setName(saved.name);
       setEngineSearch("");
       setMessage("Scenario imported with its inputs and model version.");
@@ -262,10 +271,11 @@ export default function App() {
       if (fileInput.current) fileInput.current.value = "";
     }
   }
-  const propChoices = useMemo(
-    () => solvablePropellers(a, stock, engine, s),
+  const solutions = useMemo(
+    () => propellerSolutions(a, stock, engine, s),
     [a, stock, engine, s],
   );
+  const propChoices = solutions.map((row) => row.propeller);
   function changeEngine(id: string) {
     setScenario(
       engineScenario(
@@ -949,13 +959,19 @@ export default function App() {
                     <NumberField
                       label="Aircraft empty weight"
                       value={s.emptyMassKg / u.mass}
-                      onChange={(n) => set({ emptyMassKg: n * u.mass })}
+                      onChange={(n) => {
+                        resetInstallation((k) => k + 1);
+                        set({ emptyMassKg: n * u.mass });
+                      }}
                       unit={u.massName}
                     />
                     <NumberField
                       label="Aircraft empty CG"
                       value={s.emptyCGM / u.arm}
-                      onChange={(n) => set({ emptyCGM: n * u.arm })}
+                      onChange={(n) => {
+                        resetInstallation((k) => k + 1);
+                        set({ emptyCGM: n * u.arm });
+                      }}
                       unit={u.armName}
                       hint="Empty CG uses the manufacturer datum."
                     />
@@ -1103,6 +1119,7 @@ export default function App() {
                   className="button secondary reset-button"
                   onClick={() => {
                     setScenario(defaultScenario(a));
+                    resetInstallation((n) => n + 1);
                     setMessage("");
                   }}
                 >
@@ -1149,6 +1166,19 @@ export default function App() {
                 </button>
               )}
             </div>
+          )}
+          {tab === "propulsion" && (
+            <PropulsionView
+              key={a.id + ":" + revision}
+              a={a}
+              engine={engine}
+              s={s}
+              set={set}
+              units={units}
+              analysis={analysis}
+              pins={pins}
+              solutions={solutions}
+            />
           )}
           {tab === "performance" && (
             <PerformanceView
@@ -1202,6 +1232,16 @@ export default function App() {
               units={units}
             />
           )}
+          <EngineSwap
+            key={a.id + ":" + revision}
+            visible={tab === "loading" || tab === "propulsion"}
+            a={a}
+            s={s}
+            set={set}
+            units={units}
+            engine={engine}
+            stock={stock}
+          />
           {tab === "data" && <DataLibrary />}
           <FlightTools
             ref={toolsRef}
@@ -1247,6 +1287,16 @@ export default function App() {
                           <td>
                             <strong>{pin.name}</strong>
                             <small>{ac.name}</small>
+                            {tab === "propulsion" && (
+                              <small>
+                                {en.name} ·{" "}
+                                {
+                                  propellers.find(
+                                    (pr) => pr.id === pin.scenario.propellerId,
+                                  )?.name
+                                }
+                              </small>
+                            )}
                           </td>
                           <td>{fmt(pin.scenario.altitudeM / u.altitude)}</td>
                           <td>
@@ -1260,6 +1310,7 @@ export default function App() {
                               className="text-button"
                               onClick={() => {
                                 setScenario(structuredClone(pin.scenario));
+                                resetInstallation((n) => n + 1);
                                 setName(pin.name);
                                 setMessage("Pinned scenario restored.");
                               }}

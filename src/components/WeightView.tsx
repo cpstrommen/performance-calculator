@@ -1,6 +1,11 @@
 import { useMemo, useState } from "react";
-import type { Aircraft, Scenario, Units } from "../core/types";
-import { enginePosition, loading, cgBoundsAtMass } from "../core/loading";
+import type { Aircraft, Engine, Scenario, Units } from "../core/types";
+import {
+  replacementCG,
+  enginePosition,
+  loading,
+  cgBoundsAtMass,
+} from "../core/loading";
 import { U } from "../core/units";
 import { Chart } from "./Chart";
 import { Metric, NumberField } from "./Fields";
@@ -27,46 +32,6 @@ export function WeightView({
       return null;
     }
   }, [a, s]);
-  const [oldMass, setOldMass] = useState(NaN),
-    [oldArm, setOldArm] = useState(NaN),
-    [newMass, setNewMass] = useState(NaN);
-  const [target, setTarget] = useState<number | null>(null),
-    [mountOffset, setMountOffset] = useState<number | null>(null);
-  const [applied, setApplied] = useState(false);
-  const [appliedBaseline, setAppliedBaseline] = useState<{
-    emptyMassKg: number;
-    emptyCGM: number;
-  } | null>(null);
-  const base =
-    applied && appliedBaseline
-      ? appliedBaseline
-      : { emptyMassKg: s.emptyMassKg, emptyCGM: s.emptyCGM };
-  const swap = useMemo(() => {
-    try {
-      return {
-        value: enginePosition({
-          emptyMassKg: base.emptyMassKg,
-          emptyCGM: base.emptyCGM,
-          removedMassKg: oldMass,
-          removedArmM: oldArm,
-          newMassKg: newMass,
-          targetCGM: target ?? base.emptyCGM,
-          newCGFromMountM: mountOffset,
-        }),
-        error: null,
-      };
-    } catch (e) {
-      return { value: null, error: (e as Error).message };
-    }
-  }, [
-    base.emptyMassKg,
-    base.emptyCGM,
-    oldMass,
-    oldArm,
-    newMass,
-    target,
-    mountOffset,
-  ]);
   const trace = useMemo(() => {
     try {
       const takeoffFuel = s.fuelM3 - s.taxiFuelM3;
@@ -113,10 +78,6 @@ export function WeightView({
   })();
   const envelope = [lower, ...bounds];
   const maximumBounds = cgBoundsAtMass(a, a.maxMassKg);
-  function edit(fn: (n: number) => void, n: number) {
-    fn(n);
-    setApplied(false);
-  }
   const maxCG = Math.max(
     ...a.cgEnvelope.map((v) => v.aftM),
     ...(current ? [current.cgM] : []),
@@ -332,111 +293,6 @@ export function WeightView({
           Reference POH and W&amp;B for actual loading station arms
         </p>
       </div>
-      <div className="card swap-card">
-        <div className="card-heading">
-          <h3>Engine Swap Moment Change</h3>
-        </div>
-        <div className="form-grid three">
-          <NumberField
-            label="Removed assembly weight"
-            value={oldMass / u.mass}
-            onChange={(n) => edit(setOldMass, n * u.mass)}
-            unit={u.massName}
-          />
-          <NumberField
-            label="Removed assembly CG arm"
-            value={oldArm / u.arm}
-            onChange={(n) => edit(setOldArm, n * u.arm)}
-            unit={u.armName}
-          />
-          <NumberField
-            label="New assembly weight"
-            value={newMass / u.mass}
-            onChange={(n) => edit(setNewMass, n * u.mass)}
-            unit={u.massName}
-          />
-          <NumberField
-            label="Target aircraft empty CG"
-            value={(target ?? s.emptyCGM) / u.arm}
-            onChange={(n) => {
-              setTarget(n * u.arm);
-              setApplied(false);
-            }}
-            unit={u.armName}
-          />
-          <NumberField
-            label="New CG from mounting plane (optional)"
-            value={mountOffset === null ? NaN : mountOffset / u.arm}
-            onChange={(n) => {
-              setMountOffset(Number.isFinite(n) ? n * u.arm : null);
-              setApplied(false);
-            }}
-            unit={u.armName}
-            hint="Signed offset: forward is negative."
-          />
-        </div>
-        {swap.value ? (
-          <>
-            <div className="swap-output">
-              <Metric
-                label="Required New Assembly CG"
-                value={fmt(swap.value.requiredArmM / u.arm, 2)}
-                unit={u.armName}
-                detail="Aft of datum"
-              />
-              <Metric
-                label="Move Assembly CG"
-                value={fmt(Math.abs(swap.value.movementM) / u.arm, 2)}
-                unit={`${u.armName} ${swap.value.movementM < 0 ? "forward" : "aft"}`}
-              />
-              <Metric
-                label="New Empty Weight"
-                value={fmt(swap.value.newEmptyMassKg / u.mass, 1)}
-                unit={u.massName}
-              />
-              {swap.value.mountArmM !== null && (
-                <Metric
-                  label="New Mounting-Plane Arm"
-                  value={fmt(swap.value.mountArmM / u.arm, 2)}
-                  unit={u.armName}
-                />
-              )}
-            </div>
-            <PositionDiagram
-              oldArm={oldArm}
-              newArm={swap.value.requiredArmM}
-              target={target ?? s.emptyCGM}
-              units={units}
-            />
-            <button
-              className="button primary"
-              disabled={applied}
-              onClick={() => {
-                setAppliedBaseline({
-                  emptyMassKg: s.emptyMassKg,
-                  emptyCGM: s.emptyCGM,
-                });
-                set({
-                  emptyMassKg: swap.value!.newEmptyMassKg,
-                  emptyCGM: target ?? s.emptyCGM,
-                });
-                setApplied(true);
-              }}
-            >
-              {applied ? "Applied to scenario" : "Apply new empty weight & CG"}
-            </button>
-          </>
-        ) : (
-          <div className="empty-state compact">
-            <span>↔</span>
-            <p>{swap.error}</p>
-            <small>
-              Include engine, mount, propeller, spinner, accessories, exhaust,
-              cooling components and fluids in the assembly definition.
-            </small>
-          </div>
-        )}
-      </div>
       <details className="card method-details">
         <summary>
           Loading References <span>+</span>
@@ -444,6 +300,248 @@ export function WeightView({
         <SourceLinks ids={[...a.sources, "FAA_WEIGHT_BALANCE"]} />
       </details>
     </>
+  );
+}
+
+export function EngineSwap({
+  visible,
+  a,
+  stock,
+  engine,
+  s,
+  set,
+  units,
+}: {
+  visible: boolean;
+  a: Aircraft;
+  stock: Engine;
+  engine: Engine;
+  s: Scenario;
+  set: (v: Partial<Scenario>) => void;
+  units: Units;
+}) {
+  const u = displayUnits(units);
+  const [oldMass, setOldMass] = useState(NaN),
+    [oldArm, setOldArm] = useState(NaN),
+    [newMass, setNewMass] = useState(NaN);
+  const [target, setTarget] = useState<number | null>(null),
+    [mountOffset, setMountOffset] = useState<number | null>(null);
+  const installation = engine.id + ":" + s.propellerId;
+  const [appliedTo, setAppliedTo] = useState<string | null>(null);
+  const applied = installation === appliedTo;
+  const [appliedBaseline, setAppliedBaseline] = useState<{
+    emptyMassKg: number;
+    emptyCGM: number;
+  } | null>(null);
+  const base = appliedBaseline
+    ? appliedBaseline
+    : { emptyMassKg: s.emptyMassKg, emptyCGM: s.emptyCGM };
+  const [knownArm, setKnownArm] = useState(false);
+  const [newArm, setNewArm] = useState(NaN);
+  const assembly = {
+    ...base,
+    removedMassKg: oldMass,
+    removedArmM: oldArm,
+    newMassKg: newMass,
+  };
+  const targetCGM = knownArm
+    ? replacementCG(assembly, newArm)
+    : (target ?? base.emptyCGM);
+  const swap = useMemo(() => {
+    try {
+      return {
+        value: enginePosition({
+          emptyMassKg: base.emptyMassKg,
+          emptyCGM: base.emptyCGM,
+          removedMassKg: oldMass,
+          removedArmM: oldArm,
+          newMassKg: newMass,
+          targetCGM,
+          newCGFromMountM: mountOffset,
+        }),
+        error: null,
+      };
+    } catch (e) {
+      return { value: null, error: (e as Error).message };
+    }
+  }, [
+    base.emptyMassKg,
+    base.emptyCGM,
+    oldMass,
+    oldArm,
+    newMass,
+    targetCGM,
+    mountOffset,
+  ]);
+  function edit(fn: (n: number) => void, n: number) {
+    fn(n);
+    setAppliedTo(null);
+  }
+  if (!visible) return null;
+  return (
+    <div className="card swap-card">
+      <div className="card-heading">
+        <h3>Engine Swap Moment Change</h3>
+        <select
+          aria-label="Solve installation for"
+          value={knownArm ? "cg" : "arm"}
+          onChange={(e) => {
+            setKnownArm(e.target.value === "cg");
+            setAppliedTo(null);
+          }}
+        >
+          <option value="arm">Solve for assembly arm</option>
+          <option value="cg">Solve for empty CG</option>
+        </select>
+      </div>
+      <p className="installation-reference">
+        {engine.name}
+        {engine.dryMassKg
+          ? " · " +
+            fmt(engine.dryMassKg / u.mass, 1) +
+            " " +
+            u.massName +
+            " dry per engine"
+          : ""}
+        {engine.id !== stock.id && stock.dryMassKg
+          ? " · Stock engine " +
+            fmt(stock.dryMassKg / u.mass, 1) +
+            " " +
+            u.massName +
+            " dry"
+          : ""}
+        {(a.engineCount ?? 1) > 1
+          ? " · Enter combined assembly weights for both engines."
+          : ""}
+      </p>
+      <div className="form-grid three">
+        <NumberField
+          label="Removed assembly weight"
+          value={oldMass / u.mass}
+          onChange={(n) => edit(setOldMass, n * u.mass)}
+          unit={u.massName}
+        />
+        <NumberField
+          label="Removed assembly CG arm"
+          value={oldArm / u.arm}
+          onChange={(n) => edit(setOldArm, n * u.arm)}
+          unit={u.armName}
+        />
+        <NumberField
+          label="New assembly weight"
+          value={newMass / u.mass}
+          onChange={(n) => edit(setNewMass, n * u.mass)}
+          unit={u.massName}
+        />
+        {knownArm ? (
+          <NumberField
+            label="New assembly CG arm"
+            value={newArm / u.arm}
+            onChange={(n) => edit(setNewArm, n * u.arm)}
+            unit={u.armName}
+          />
+        ) : (
+          <NumberField
+            label="Target aircraft empty CG"
+            value={targetCGM / u.arm}
+            onChange={(n) => {
+              setTarget(n * u.arm);
+              setAppliedTo(null);
+            }}
+            unit={u.armName}
+          />
+        )}
+        <NumberField
+          label="New CG from mounting plane (optional)"
+          value={mountOffset === null ? NaN : mountOffset / u.arm}
+          onChange={(n) => {
+            setMountOffset(Number.isFinite(n) ? n * u.arm : null);
+            setAppliedTo(null);
+          }}
+          unit={u.armName}
+          hint="Signed offset: forward is negative."
+        />
+      </div>
+      {appliedTo && !applied && (
+        <p className="notice">
+          The current empty weight and CG include the previous installation.
+          Check the assembly inputs before applying this replacement.
+        </p>
+      )}
+      {appliedBaseline && (
+        <button
+          className="text-button"
+          onClick={() => {
+            set(appliedBaseline);
+            setAppliedTo(null);
+            setAppliedBaseline(null);
+          }}
+        >
+          Restore original empty weight &amp; CG
+        </button>
+      )}
+      {swap.value ? (
+        <>
+          <div className="swap-output">
+            <Metric
+              label={knownArm ? "New Empty CG" : "Required New Assembly CG"}
+              value={fmt(
+                (knownArm ? targetCGM : swap.value.requiredArmM) / u.arm,
+                2,
+              )}
+              unit={u.armName}
+              detail="Aft of datum"
+            />
+            <Metric
+              label="Move Assembly CG"
+              value={fmt(Math.abs(swap.value.movementM) / u.arm, 2)}
+              unit={`${u.armName} ${swap.value.movementM < 0 ? "forward" : "aft"}`}
+            />
+            <Metric
+              label="New Empty Weight"
+              value={fmt(swap.value.newEmptyMassKg / u.mass, 1)}
+              unit={u.massName}
+            />
+            {swap.value.mountArmM !== null && (
+              <Metric
+                label="New Mounting-Plane Arm"
+                value={fmt(swap.value.mountArmM / u.arm, 2)}
+                unit={u.armName}
+              />
+            )}
+          </div>
+          <PositionDiagram
+            oldArm={oldArm}
+            newArm={swap.value.requiredArmM}
+            target={targetCGM}
+            units={units}
+          />
+          <button
+            className="button primary"
+            disabled={applied}
+            onClick={() => {
+              setAppliedBaseline(base);
+              set({
+                emptyMassKg: swap.value!.newEmptyMassKg,
+                emptyCGM: targetCGM,
+              });
+              setAppliedTo(installation);
+            }}
+          >
+            {applied ? "Applied to scenario" : "Apply new empty weight & CG"}
+          </button>
+        </>
+      ) : (
+        <div className="empty-state compact">
+          <span>↔</span>
+          <p>{swap.error}</p>
+          <small>
+            Include engine, mount, propeller, spinner, accessories, exhaust,
+            cooling components and fluids in the assembly definition.
+          </small>
+        </div>
+      )}
+    </div>
   );
 }
 

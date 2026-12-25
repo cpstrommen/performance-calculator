@@ -28,6 +28,8 @@ Dry air uses R = 287.05287 J/(kg·K) and g = 9.80665 m/s². Optional dew point s
 
 ## Engine and fuel models
 
+The [Propulsion guide](../docs/PROPULSION.md) describes the shared cruise controls, inspection curves, propeller comparisons and installed mass changes.
+
 Normally aspirated piston maximum shaft power uses the preliminary Gagg–Ferrar relation:
 
 ```text
@@ -132,6 +134,8 @@ Replacement positioning removes the **complete entered assembly** and solves:
 new_arm = [target_CG × (remaining_mass + new_mass) − remaining_moment] / new_mass
 mount_arm = new_arm − signed_assembly_CG_offset_from_mount
 ```
+
+For a known replacement arm, the forward calculation uses `new_CG = (remaining_moment + new_mass × new_arm) / (remaining_mass + new_mass)`. Propulsion and Weight & Balance share the working assembly inputs. Applying the result updates the scenario empty weight and CG.
 
 Preserving engine moment alone would not preserve whole-aircraft CG when total weight changes. The optional mount offset is required to convert an assembly CG location into a mounting-plane location. User measurements/drawings must define package contents, masses, CGs and datum transformations. The side diagram is original and generic; only its markers share a datum scale. It establishes neither mounting clearances nor a structural design.
 

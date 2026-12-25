@@ -135,3 +135,22 @@ export function enginePosition(input: SwapInput) {
     mountArmM: newCGFromMountM === null ? null : requiredArmM - newCGFromMountM,
   };
 }
+
+// Forward moment balance for a known replacement location. Masses and arms
+// refer to the complete installation, including both sides of a twin.
+export function replacementCG(
+  input: Pick<
+    SwapInput,
+    "emptyMassKg" | "emptyCGM" | "removedMassKg" | "removedArmM" | "newMassKg"
+  >,
+  newArmM: number,
+) {
+  const { emptyMassKg, emptyCGM, removedMassKg, removedArmM, newMassKg } =
+    input;
+  return (
+    (emptyMassKg * emptyCGM -
+      removedMassKg * removedArmM +
+      newMassKg * newArmM) /
+    (emptyMassKg - removedMassKg + newMassKg)
+  );
+}

@@ -77,6 +77,7 @@ test("keeps Datasets at the right edge of the ordered view tabs", async ({
   await expect(buttons).toHaveText([
     "Envelope",
     "Icing",
+    "Propulsion",
     "Performance",
     "Climb & Trip",
     "Weight & Balance",

@@ -1862,3 +1862,205 @@ input[type="checkbox"] {
   position: sticky;
   top: 0;
 }
+
+/* Propulsion */
+.propulsion {
+  container-type: inline-size;
+}
+.powerplant-name,
+.chart-hint,
+.installation-reference,
+.propulsion-caption {
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+.powerplant-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 13px 16px;
+}
+.powerplant-stats .metric-value {
+  font-size: 1.45rem;
+}
+.propulsion-controls,
+.probe-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.propulsion-controls {
+  border: 1px solid var(--border);
+  border-top: 0;
+  padding: 10px 14px;
+}
+.propulsion-controls strong {
+  display: inline-block;
+  min-width: 3.7rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.propulsion-controls input[type="range"] {
+  flex: 1;
+  min-width: 92px;
+  accent-color: var(--climb-line);
+  margin: 0;
+}
+.propulsion-controls select {
+  max-width: 200px;
+}
+.propulsion .card-heading,
+.swap-card .card-heading {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.propulsion-charts .card {
+  display: flex;
+  flex-direction: column;
+}
+.propulsion-charts select,
+.swap-card select {
+  width: auto;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 4px 6px;
+}
+.propulsion-charts .chart-legend {
+  gap: 7px 15px;
+  justify-content: flex-start;
+}
+.propulsion-charts .chart-tooltip {
+  flex-basis: 100%;
+  min-height: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.propulsion-charts .chart-hint {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--separator);
+}
+.probe-controls .field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.probe-controls .field label {
+  margin: 0;
+}
+.probe-controls .input-unit {
+  width: 118px;
+}
+.probe-controls .input-unit input {
+  padding: 4px 7px !important;
+  font-size: 0.85rem;
+}
+.propulsion-caption span {
+  color: var(--climb-line);
+}
+.propulsion-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 10px 0 0;
+  font-size: 0.835rem;
+}
+.propulsion-values div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px 0;
+  border-top: 1px solid var(--separator);
+  align-items: baseline;
+}
+.propulsion-values dt,
+.propulsion-values small {
+  color: var(--muted);
+}
+.propulsion-values dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.installation-reference {
+  margin-bottom: 12px;
+}
+@container (max-width:880px) {
+  .propulsion-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .powerplant-stats .metric-value {
+    font-size: 1.18rem;
+  }
+}
+@container (max-width:730px) {
+  .powerplant-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .propulsion-charts {
+    grid-template-columns: 1fr;
+  }
+  .propulsion-controls select {
+    max-width: 100%;
+  }
+}
+@container (max-width:540px) {
+  .propulsion-values {
+    grid-template-columns: 1fr;
+  }
+  .powerplant-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .powerplant-stats .metric:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .powerplant-stats .metric:first-child .metric-value {
+    font-size: 1.7rem;
+  }
+  .propulsion-controls .segmented {
+    flex-basis: 100%;
+  }
+  .propulsion-controls button {
+    flex: 1;
+  }
+  .probe-controls {
+    gap: 8px;
+  }
+  .propulsion-charts .card-heading h3 {
+    font-size: 0.94rem;
+  }
+}
+.propeller-table .card-heading {
+  margin-top: 10px;
+}
+.propeller-table select {
+  width: auto;
+  max-width: 100%;
+}
+.propeller-table .table-scroll {
+  max-height: 390px;
+}
+.propeller-table th {
+  position: sticky;
+  top: 0;
+}
+.propeller-table td {
+  font-variant-numeric: tabular-nums;
+}
+.propeller-table td:first-child {
+  min-width: 180px;
+}
+.propeller-table button:disabled {
+  color: var(--climb-line);
+  opacity: 1;
+}

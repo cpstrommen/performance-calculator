@@ -446,14 +446,9 @@ export function flightPoint(
     aboveVne: speedMs > speedLimit(a, at) + 1e-6,
   };
 }
-export function solveCruise(
-  a: Aircraft,
-  e: Engine,
-  m: AeroModel,
-  massKg: number,
-  at: Atmosphere,
-  s: Scenario,
-): FlightPoint | null {
+// The same per-engine request drives both cruise equilibrium and the
+// independent propulsion sweeps. Propeller limits are applied afterwards.
+export function shaftSchedule(e: Engine, at: Atmosphere, s: Scenario) {
   const maximum = availablePower(e, at, s);
   if (maximum === null) return null;
   if (s.objective === "controls") {
@@ -482,6 +477,20 @@ export function solveCruise(
       : s.objective === "fast"
         ? maxSchedule
         : Math.min(s.powerFraction * e.ratedPowerW, maxSchedule);
+  return { maximum, target, controls: s };
+}
+export function solveCruise(
+  a: Aircraft,
+  e: Engine,
+  m: AeroModel,
+  massKg: number,
+  at: Atmosphere,
+  s: Scenario,
+): FlightPoint | null {
+  const schedule = shaftSchedule(e, at, s);
+  if (!schedule) return null;
+  const { maximum, target, controls } = schedule;
+  s = controls;
   const low = (1.1 * stallEAS(massKg, a, m)) / Math.sqrt(at.densityRatio),
     high = modelSpeedBound(at);
   if (low >= high) return null;
@@ -537,7 +546,7 @@ export function solveCruise(
   return flightPoint(root, target, massKg, a, e, m, at, {
     ...s,
     powerFraction:
-      s.objective === "fast" ? maxSchedule / e.ratedPowerW : s.powerFraction,
+      s.objective === "fast" ? target / e.ratedPowerW : s.powerFraction,
   });
 }
 // The independently fitted climb installation factor is retained. Propeller changes

@@ -10,16 +10,26 @@ export const engineCategories = [
   "Other",
 ];
 // Numerical suitability for the current inputs, never a hardware compatibility test.
-export function solvablePropellers(
+export function propellerSolutions(
   a: Aircraft,
   stock: Engine,
   e: Engine,
   s: Scenario,
 ) {
   if (e.kind === "jet") return [];
-  return rankedPropellers(e, a).filter(
-    (p) => analyze(a, stock, e, { ...s, ...propDefaults(p, e) }).result?.point,
-  );
+  return rankedPropellers(e, a).flatMap((propeller) => {
+    const settings = propDefaults(propeller, e);
+    const point = analyze(a, stock, e, { ...s, ...settings }).result?.point;
+    return point ? [{ propeller, settings, point }] : [];
+  });
+}
+export function solvablePropellers(
+  a: Aircraft,
+  stock: Engine,
+  e: Engine,
+  s: Scenario,
+) {
+  return propellerSolutions(a, stock, e, s).map((row) => row.propeller);
 }
 export function engineScenario(
   a: Aircraft,
