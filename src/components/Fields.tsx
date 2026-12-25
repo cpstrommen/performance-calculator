@@ -1,3 +1,6 @@
+import type { Scenario } from "../core/types";
+import { U } from "../core/units";
+import { CRUISE_ALTITUDE_MAX_M } from "../core/displayUnits";
 import { useId } from "react";
 import type { ReactNode } from "react";
 
@@ -106,5 +109,37 @@ export function Metric({
       </div>
       {detail && <div className="metric-detail">{detail}</div>}
     </div>
+  );
+}
+
+export function CruiseAltitudeSlider({
+  s,
+  set,
+  unit,
+  unitName,
+}: {
+  s: Scenario;
+  set: (patch: Partial<Scenario>) => void;
+  unit: number;
+  unitName: string;
+}) {
+  const altitude = Number.isFinite(s.altitudeM) ? s.altitudeM : 0;
+  const departure = s.atmosphere.fieldElevationM;
+  const min = Number.isFinite(departure) ? Math.max(0, departure) : 0;
+  // A whole-metre step makes the exact 9,144 m endpoint reachable.
+  const step = unit === U.ft ? 100 : 1;
+  return (
+    <input
+      id="altitude-slider"
+      className="range"
+      aria-label="Cruise altitude slider"
+      aria-valuetext={Math.round(altitude / unit) + " " + unitName + " MSL"}
+      type="range"
+      min={Math.ceil(min / unit / step) * step}
+      max={CRUISE_ALTITUDE_MAX_M / unit}
+      step={step}
+      value={altitude / unit}
+      onChange={(e) => set({ altitudeM: Number(e.target.value) * unit })}
+    />
   );
 }

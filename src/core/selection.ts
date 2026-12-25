@@ -56,12 +56,13 @@ export function engineScenario(
     fuelDensityKgM3: e.fuelDensityKgM3,
     ...propDefaults(rankedPropellers(e, a)[0], e),
   };
-  // Use an engine-specific reference first, then retain a solvable current propeller.
+  // A change of engine starts a fresh installation. Returning to the stock
+  // engine restores the airframe reference even after a manual prop change.
   const candidates = solvablePropellers(a, stock, e, next);
   const prop =
-    candidates.find((p) => p.id === e.preferredPropellerId) ??
-    candidates.find((p) => p.id === current.propellerId) ??
-    candidates[0];
+    candidates.find(
+      (p) => e.id === stock.id && p.id === a.defaultPropellerId,
+    ) ?? candidates[0];
   return tripDefaults(
     a,
     stock,

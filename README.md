@@ -11,6 +11,6 @@
 
 AERFEC explores general aviation aircraft performance and efficiency across different airframes, engines, propellers, loading and atmospheric conditions.
 
-Calculate cruise performance, range and endurance, climb and trip profiles, weight and balance, and glide and turn characteristics. Explore aircraft flight envelopes and icing specification windows, convert air-data values, and compare or save configurations.
+Calculate cruise performance, range and endurance, climb and trip profiles, weight and balance, and glide and turn characteristics. Explore aircraft flight envelopes and icing specification windows, convert air-data values, and rank propellers for your selected aircraft.
 
 **[Use the calculator at aerfec.strommen.ch](https://aerfec.strommen.ch/)**

@@ -1,6 +1,11 @@
 import type { Aircraft, LoadingPoint, Scenario } from "./types";
 import { clamp, interpolate } from "./units";
 
+export function referenceEmptyCG(a: Aircraft) {
+  const cg = a.cgEnvelope[0];
+  return cg.forwardM + (cg.aftM - cg.forwardM) * 0.25;
+}
+
 export function cgBoundsAtMass(aircraft: Aircraft, massKg: number) {
   const vertices = aircraft.cgEnvelope;
   const bounded = clamp(

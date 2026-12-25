@@ -1,5 +1,7 @@
 import type { Units } from "./types";
 import { U } from "./units";
+export const CRUISE_ALTITUDE_MAX_M = 30000 * U.ft;
+
 const customary = {
   mass: U.lb,
   massName: "lb",

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import required from "../../data/catalog-requirements.json" with { type: "json" };
 
 async function scenarioPanel(page: Page) {
-  if (!(await page.getByLabel("Reference aircraft").isVisible())) {
+  if (!(await page.getByLabel("Airframe").isVisible())) {
     await page.locator(".scenario-shell > summary").click();
   }
 }
@@ -51,7 +51,7 @@ test("every scoped aircraft profile produces a reference scenario", async ({
 }) => {
   await scenarioPanel(page);
   const ids = await page
-    .getByLabel("Reference aircraft")
+    .getByLabel("Airframe")
     .locator("option")
     .evaluateAll((options) =>
       options.map((o) => (o as HTMLOptionElement).value),
@@ -59,7 +59,7 @@ test("every scoped aircraft profile produces a reference scenario", async ({
   expect(ids.length).toBe(Object.values(required.aircraft).flat().length);
   test.setTimeout(180000);
   for (const id of ids) {
-    await page.getByLabel("Reference aircraft").selectOption(id);
+    await page.getByLabel("Airframe").selectOption(id);
     if (id === "subsonex")
       await expect(
         page.getByText(/A turbojet thrust solver is not implemented/),
@@ -77,11 +77,11 @@ test("keeps Datasets at the right edge of the ordered view tabs", async ({
   await expect(buttons).toHaveText([
     "Envelope",
     "Icing",
+    "Calculator",
     "Propulsion",
     "Performance",
     "Climb & Trip",
     "Weight & Balance",
-    "Calculator",
     "Datasets",
   ]);
   const datasets = buttons.last();
@@ -138,7 +138,9 @@ test("integrates a mission and explains an infeasible short trip", async ({
   ).toBeVisible();
   await expect(page.getByText("Flight Time", { exact: true })).toBeVisible();
   await page.getByLabel("Trip distance", { exact: true }).fill("1");
-  await expect(page.getByRole("status")).toContainText("too short");
+  await expect(
+    page.getByRole("status").filter({ hasText: "too short" }),
+  ).toBeVisible();
 });
 
 test("solves and applies a replacement assembly exactly once", async ({
@@ -193,13 +195,18 @@ test("exports and imports versioned SI scenarios; bad imports preserve current i
   );
 });
 
-test("restores saved inputs and comparison snapshots", async ({ page }) => {
+test("restores one setup without naming, filter or comparison controls", async ({
+  page,
+}) => {
   await scenarioPanel(page);
   await page.getByLabel("Cruise altitude", { exact: true }).fill("7000");
-  await page.getByRole("button", { name: /Pin comparison/ }).click();
   await expect(
-    page.getByText("Pinned Comparisons", { exact: true }),
-  ).toBeVisible();
+    page.getByRole("button", { name: /Pin comparison/ }),
+  ).toHaveCount(0);
+  await expect(page.getByLabel("Scenario name")).toHaveCount(0);
+  await expect(
+    page.locator('.scenario-panel input[type="search"]'),
+  ).toHaveCount(0);
   await expect(page.locator(".autosave")).toHaveText("Saved on this device");
   await page.reload();
   await scenarioPanel(page);
@@ -208,7 +215,7 @@ test("restores saved inputs and comparison snapshots", async ({ page }) => {
   );
   await expect(
     page.getByText("Pinned Comparisons", { exact: true }),
-  ).toBeVisible();
+  ).toHaveCount(0);
 });
 
 test("handles empty numeric inputs without drawing invalid SVG values", async ({
@@ -520,7 +527,7 @@ test("static hosting preserves assets, subtitle and hash navigation on refresh",
 
 test("joins the CG limits at maximum takeoff weight", async ({ page }) => {
   await scenarioPanel(page);
-  await page.getByLabel("Reference aircraft").selectOption("m20c");
+  await page.getByLabel("Airframe").selectOption("m20c");
   await view(page, "Weight & Balance");
   await expect(page.locator(".chart-legend")).toHaveCount(0);
   const gaps = await page
@@ -611,7 +618,7 @@ test("does not announce reference loading when changing or resetting aircraft", 
   page,
 }) => {
   await scenarioPanel(page);
-  await page.getByLabel("Reference aircraft").selectOption("rv-3");
+  await page.getByLabel("Airframe").selectOption("rv-3");
   await expect(page.locator(".message-bar")).toHaveCount(0);
   await page
     .getByRole("button", { name: "Reset to reference example" })
@@ -647,7 +654,6 @@ test("finds the RAJAY conversion and shows twin totals with per-engine controls"
   page,
 }) => {
   await scenarioPanel(page);
-  await page.getByLabel("Search engine choices").fill("rajay");
   await page
     .getByLabel("Engine", { exact: true })
     .selectOption("io360-a1a-rajay");
@@ -655,8 +661,7 @@ test("finds the RAJAY conversion and shows twin totals with per-engine controls"
     "2500",
   );
   await expect(page.getByTestId("true-airspeed")).not.toContainText("—");
-  await page.getByLabel("Search aircraft choices").fill("P2006");
-  await page.getByLabel("Reference aircraft").selectOption("p2006t-ng");
+  await page.getByLabel("Airframe").selectOption("p2006t-ng");
   await expect(page.locator(".hero-sub")).toContainText(
     "2 engines · total power and fuel",
   );
@@ -675,7 +680,7 @@ test("updates planning fuel and offers independent piston controls and optimized
 }) => {
   await scenarioPanel(page);
   const field = (name: string) => page.getByLabel(name, { exact: true });
-  const aircraft = field("Reference aircraft");
+  const aircraft = field("Airframe");
   const makes = await aircraft
     .locator("optgroup")
     .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("label")!));
@@ -761,4 +766,84 @@ test("keeps independent field elevations across units and saved sessions", async
   await expect(
     page.getByRole("button", { name: "View in Envelope" }),
   ).toBeDisabled();
+});
+
+test("keeps only the active view after opening Propulsion repeatedly", async ({
+  page,
+}) => {
+  const nav = page.getByRole("navigation", { name: "Calculator views" });
+  for (const name of [
+    "Performance",
+    "Climb & Trip",
+    "Weight & Balance",
+    "Calculator",
+    "Icing",
+    "Envelope",
+    "Datasets",
+  ]) {
+    await view(page, "Propulsion");
+    await expect(page.locator("main .propulsion")).toHaveCount(1);
+    await view(page, name);
+    await expect(
+      nav.getByRole("button", { name, exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("main .propulsion")).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Engine Swap Moment Change" }),
+    ).toHaveCount(name === "Weight & Balance" ? 1 : 0);
+  }
+});
+
+test("distinguishes the three tab categories in both themes", async ({
+  page,
+}) => {
+  const buttons = page.getByRole("navigation").getByRole("button");
+  for (let i = 0; i < 2; i++) {
+    const colors = await buttons.evaluateAll((nodes) =>
+      nodes.map((n) => getComputedStyle(n).backgroundColor),
+    );
+    expect(new Set(colors).size).toBe(3);
+    expect(new Set(colors.slice(0, 3)).size).toBe(1);
+    expect(new Set(colors.slice(3, 7)).size).toBe(1);
+    await page.locator(".theme-toggle").click();
+  }
+});
+
+test("inspects climb time and rate together across units and nonzero elevations", async ({
+  page,
+}) => {
+  await view(page, "Climb & Trip");
+  await page.getByLabel("Dep Elev", { exact: true }).fill("4200");
+  const panel = page.getByRole("region", { name: "Climb profile" });
+  const time = panel.getByRole("img", {
+    name: /Altitude MSL .*versus Climb time/,
+  });
+  const rate = panel.getByRole("img", {
+    name: /Climb rate .*versus Altitude MSL/,
+  });
+  const slider = panel.getByRole("slider", { name: "Inspect climb" });
+  const output = panel.locator("output");
+  await expect(output).toContainText("6,100 ft");
+  await slider.fill("0");
+  await expect(output).toContainText("4,200 ft");
+  await expect(output).toContainText("0.00 US gal burned");
+  await time.click();
+  await expect(slider).not.toHaveValue("0");
+  await expect(rate.locator(".chart-marker-label")).toHaveText(
+    await output.locator("strong").last().innerText(),
+  );
+  await slider.fill("1000");
+  await expect(output).toContainText("8,000 ft");
+  await rate.click();
+  await expect(slider).not.toHaveValue("1000");
+  await expect(time.locator(".chart-marker-label")).toHaveText(
+    await output.locator("strong").first().innerText(),
+  );
+  await slider.fill("500");
+  await page.getByRole("button", { name: "Metric", exact: true }).click();
+  await expect(output).toContainText("1,859 m");
+  await expect(output).toContainText("m/s");
+  await expect(output).toContainText("L burned");
+  await page.getByLabel("Dep Elev", { exact: true }).fill("2438.4");
+  await expect(panel).toHaveCount(0);
 });

@@ -11,7 +11,8 @@ import {
   turn,
 } from "../core/performance";
 import { atmosphereAt } from "../core/atmosphere";
-import type { planTrip } from "../core/mission";
+import type { planTrip, ProfilePoint } from "../core/mission";
+import { climbProfile } from "../core/climbProfile";
 import { U } from "../core/units";
 import { benchmarks, climbBenchmarks, defaultScenario, sources } from "../data";
 import { uiText } from "../uiText";
@@ -19,7 +20,7 @@ import { propellers } from "../core/propeller";
 import { Chart } from "./Chart";
 import { Metric, NumberField } from "./Fields";
 
-import { displayUnits } from "../core/displayUnits";
+import { CRUISE_ALTITUDE_MAX_M, displayUnits } from "../core/displayUnits";
 export { displayUnits } from "../core/displayUnits";
 export const fmt = (n: number | undefined | null, digits = 0) =>
   n === null || n === undefined || !Number.isFinite(n)
@@ -116,11 +117,12 @@ export function PerformanceView({
     }
     const data: { x: number; y: number }[] = [];
     if (s.manualPowerW !== null) return [];
-    for (
-      let h = s.atmosphere.fieldElevationM;
-      h <= 25000 * U.ft;
-      h += 1000 * U.ft
-    ) {
+    const start = s.atmosphere.fieldElevationM;
+    const top = Math.max(CRUISE_ALTITUDE_MAX_M, s.altitudeM);
+    const step = 1000 * U.ft;
+    const intervals = Math.ceil((top - start) / step);
+    for (let i = 0; i <= intervals; i++) {
+      const h = Math.min(start + i * step, top);
       try {
         const at = atmosphereAt(s.atmosphere, h),
           point = solveCruise(a, engine, r.model, r.load.massKg, at, s);
@@ -496,6 +498,130 @@ export function PerformanceView({
   );
 }
 
+function ClimbCharts({
+  points,
+  units,
+  cruiseM,
+}: {
+  points: ProfilePoint[];
+  units: Units;
+  cruiseM: number;
+}) {
+  const profile = useMemo(() => climbProfile(points), [points]);
+  const [fraction, setFraction] = useState(0.5);
+  if (!profile) return null;
+  const { start, end, legs, inspect } = profile;
+  const u = displayUnits(units);
+  const gain = end.altitudeM - start.altitudeM;
+  const duration = end.timeSeconds - start.timeSeconds;
+  const current = inspect("altitudeM", start.altitudeM + fraction * gain);
+  const selectHeight = (h: number) =>
+    setFraction(Math.min(1, Math.max(0, (h - start.altitudeM) / gain)));
+  const altitudeLabel = `Altitude MSL (${u.altitudeName})`;
+  const rateLabel = `Climb rate (${u.climbName})`;
+  const altitudePoints = [start, ...legs.map((leg) => leg.to)].map((p) => ({
+    x: (p.timeSeconds - start.timeSeconds) / 60,
+    y: p.altitudeM / u.altitude,
+  }));
+  const ratePoints = legs.flatMap((leg) =>
+    [leg.from, leg.to].map((p) => ({
+      x: p.altitudeM / u.altitude,
+      y: leg.rateMs / u.climb,
+    })),
+  );
+  const rates = ratePoints.map((p) => p.y);
+  const low = Math.min(...rates),
+    high = Math.max(...rates);
+  const margin = Math.max((high - low) * 0.12, high * 0.04);
+  const rateDigits = units === "metric" ? 2 : 0;
+  const rateText =
+    fmt(current.rateMs / u.climb, rateDigits) + " " + u.climbName;
+  const altitudeText =
+    fmt(current.altitudeM / u.altitude) + " " + u.altitudeName;
+  return (
+    <section className="card climb-profile" aria-label="Climb profile">
+      <div className="card-heading">
+        <h3>Climb Profile</h3>
+        <span className="muted">
+          {end.altitudeM < cruiseM - 0.01 ? "Partial climb · " : ""}
+          {fmt(duration / 60, 2)} min ·{" "}
+          {fmt(gain / duration / u.climb, rateDigits)} {u.climbName} average
+        </span>
+      </div>
+      <div className="two-cards">
+        <Chart
+          height={235}
+          showLegend={false}
+          xLabel="Climb time (min)"
+          yLabel={altitudeLabel}
+          series={[
+            {
+              name: "Climb altitude",
+              color: "var(--climb-line)",
+              fill: true,
+              points: altitudePoints,
+            },
+          ]}
+          yDomain={[start.altitudeM / u.altitude, end.altitudeM / u.altitude]}
+          marker={{
+            x: current.timeSeconds / 60,
+            y: current.altitudeM / u.altitude,
+            label: altitudeText,
+          }}
+          onPickX={(minutes) =>
+            selectHeight(
+              inspect("timeSeconds", start.timeSeconds + minutes * 60)
+                .altitudeM,
+            )
+          }
+          digits={duration < 60 ? 2 : 1}
+        />
+        <Chart
+          height={235}
+          showLegend={false}
+          xLabel={altitudeLabel}
+          yLabel={rateLabel}
+          series={[
+            { name: "Climb rate", color: "var(--accent)", points: ratePoints },
+          ]}
+          yDomain={[Math.max(0, low - margin), high + margin]}
+          marker={{
+            x: current.altitudeM / u.altitude,
+            y: current.rateMs / u.climb,
+            label: rateText,
+          }}
+          onPickX={(h) => selectHeight(h * u.altitude)}
+          digits={units === "metric" ? 2 : 1}
+        />
+      </div>
+      <div className="climb-inspection">
+        <label htmlFor="climb-height">Inspect climb</label>
+        <input
+          id="climb-height"
+          type="range"
+          min={0}
+          max={1000}
+          step={1}
+          value={Math.round(fraction * 1000)}
+          aria-valuetext={altitudeText + " MSL, " + rateText}
+          onChange={(ev) => setFraction(Number(ev.target.value) / 1000)}
+        />
+        <output htmlFor="climb-height">
+          <strong>{altitudeText}</strong>
+          <span>{fmt(current.timeSeconds / 60, 2)} min</span>
+          <strong>{rateText}</strong>
+          <span>
+            {fmt(current.distanceM / u.distance, 1)} {u.distanceName}
+          </span>
+          <span>
+            {fmt(current.fuelM3 / u.volume, 2)} {u.volumeName} burned
+          </span>
+        </output>
+      </div>
+    </section>
+  );
+}
+
 export function MissionView({
   s,
   set,
@@ -671,11 +797,13 @@ export function MissionView({
           />
         </div>
       </div>
+      <ClimbCharts points={result.points} units={units} cruiseM={s.altitudeM} />
       {result.points.length > 0 && (
-        <div className="card table-card">
-          <div className="card-heading">
-            <h3>Profile Checkpoints</h3>
-          </div>
+        <details className="card method-details profile-checkpoints">
+          <summary>
+            Profile Checkpoints ({result.points.length})
+            <span aria-hidden="true">+</span>
+          </summary>
           <div className="table-scroll">
             <table>
               <thead>
@@ -688,26 +816,19 @@ export function MissionView({
                 </tr>
               </thead>
               <tbody>
-                {result.points
-                  .filter(
-                    (p, i, all) =>
-                      i === 0 ||
-                      i === all.length - 1 ||
-                      i % Math.max(1, Math.floor(all.length / 10)) === 0,
-                  )
-                  .map((p, i) => (
-                    <tr key={i}>
-                      <td>{p.phase}</td>
-                      <td>{fmt(p.altitudeM / u.altitude)}</td>
-                      <td>{fmt(p.timeSeconds / 60, 1)}</td>
-                      <td>{fmt(p.fuelBurnM3 / u.volume, 1)}</td>
-                      <td>{fmt(p.massKg / u.mass)}</td>
-                    </tr>
-                  ))}
+                {result.points.map((p, i) => (
+                  <tr key={i}>
+                    <td>{p.phase}</td>
+                    <td>{fmt(p.altitudeM / u.altitude)}</td>
+                    <td>{fmt(p.timeSeconds / 60, 1)}</td>
+                    <td>{fmt(p.fuelBurnM3 / u.volume, 1)}</td>
+                    <td>{fmt(p.massKg / u.mass)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </details>
       )}
     </>
   );

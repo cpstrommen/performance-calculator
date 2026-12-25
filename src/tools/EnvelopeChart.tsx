@@ -139,7 +139,15 @@ export function EnvelopeChart({
     ].filter(({ points }) => points.length > 1);
   }, [trace]);
   const outline = useMemo(() => envelopeOutline(a, settings), [a, settings]);
-  const profiles = useMemo(() => flightProfiles(a, settings), [a, settings]);
+  const profiles = useMemo(
+    () =>
+      mode === "envelope" && !trace
+        ? flightProfiles(a, settings).filter((p) =>
+            p.kind === "climb" ? settings.showClimb : settings.showArrival,
+          )
+        : [],
+    [a, settings, mode, trace],
+  );
   const cruise = useMemo(() => cruisePoints(a, settings), [a, settings]);
   const ceiling = outline.upper.at(-1)?.altitudeFt ?? 0;
   const icingMode = mode === "icing";
@@ -487,6 +495,34 @@ export function EnvelopeChart({
             fillOpacity=".045"
             stroke="none"
           />
+          {profiles.length > 0 && (
+            <g
+              clipPath={`url(#${id}-envelope)`}
+              pointerEvents="none"
+              aria-hidden="true"
+            >
+              {profiles.map((low) => {
+                if (low.level !== "Minimum" || low.points.length < 2)
+                  return null;
+                const high = profiles.find(
+                  (p) => p.kind === low.kind && p.level === "Maximum",
+                );
+                if (!high || high.points.length < 2) return null;
+                // Follow one boundary out and the other back at matching altitudes.
+                const band = low.points.concat([...high.points].reverse());
+                return (
+                  <path
+                    key={low.kind}
+                    data-profile-band={low.kind}
+                    d={path(band) + " Z"}
+                    fill={low.color}
+                    fillOpacity={0.13}
+                    stroke="none"
+                  />
+                );
+              })}
+            </g>
+          )}
           {icingMode && (
             <g
               data-testid="icing-window-overlays"
@@ -611,34 +647,28 @@ export function EnvelopeChart({
                   data-testid="clean-lift-boundary"
                 />
               )}
-              {profiles
-                .filter((p) =>
-                  p.kind === "climb"
-                    ? settings.showClimb
-                    : settings.showArrival,
-                )
-                .map((p) => (
-                  <path
-                    key={p.name}
-                    d={path(p.points)}
-                    fill="none"
-                    stroke={p.color}
-                    strokeWidth={
-                      p.kind === "climb"
-                        ? p.level === "Medium"
-                          ? 3.8
-                          : 2.8
-                        : p.level === "Medium"
-                          ? 1.8
-                          : 1.4
-                    }
-                    strokeDasharray={p.dashed}
-                    data-profile-kind={p.kind}
-                    aria-label={p.name}
-                  >
-                    <title>{p.name}</title>
-                  </path>
-                ))}
+              {profiles.map((p) => (
+                <path
+                  key={p.name}
+                  d={path(p.points)}
+                  fill="none"
+                  stroke={p.color}
+                  strokeWidth={
+                    p.kind === "climb"
+                      ? p.level === "Medium"
+                        ? 3.8
+                        : 2.8
+                      : p.level === "Medium"
+                        ? 1.8
+                        : 1.4
+                  }
+                  strokeDasharray={p.dashed}
+                  data-profile-kind={p.kind}
+                  aria-label={p.name}
+                >
+                  <title>{p.name}</title>
+                </path>
+              ))}
               {settings.showCruise &&
                 cruise.map((p, i) => (
                   <g

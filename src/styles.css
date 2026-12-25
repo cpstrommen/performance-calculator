@@ -20,6 +20,9 @@
   --muted: #aaa;
   --panel: #242424;
   --sidebar: #222;
+  --tab-tools: #293139;
+  --tab-scenario: #28342f;
+  --tab-datasets: #363137;
   --accent: #d5e4fa;
   --button-background: #292929;
   --button-hover: #373737;
@@ -47,7 +50,7 @@
   --chart-limit: #b9a17c;
   --chart-marker: #e6c792;
   --diagram-base: #cdd5c9;
-  --diagram-fill: #edf0e7;
+  --diagram-fill: #343a36;
   --diagram-line: #c9d1c1;
   --diagram-datum: #9aa899;
   --diagram-original: #a4af91;
@@ -60,6 +63,9 @@
   --muted: #5c5c5c;
   --panel: #ebedef;
   --sidebar: var(--background);
+  --tab-tools: #d2dee9;
+  --tab-scenario: #d2e1d9;
+  --tab-datasets: #ded7e1;
   --accent: #294b78;
   --button-background: var(--background);
   --button-hover: #d7dadd;
@@ -273,7 +279,7 @@ small,
   color: var(--selected-text);
 }
 .main-tabs {
-  padding: 0 22px;
+  padding: 5px 22px;
   display: flex;
   border-bottom: 1px solid var(--border);
   gap: 4px;
@@ -281,23 +287,59 @@ small,
 .view-tabs {
   display: flex;
   flex: 1;
-  gap: inherit;
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
+.main-tabs [data-category="tools"] {
+  --tab-color: var(--tab-tools);
+}
+.main-tabs [data-category="scenario"] {
+  --tab-color: var(--tab-scenario);
+}
+.main-tabs [data-category="datasets"] {
+  --tab-color: var(--tab-datasets);
+}
+/* A continuous soft tint joins each group. Only its outside corners curve. */
 .main-tabs button {
+  position: relative;
   flex-shrink: 0;
   border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
   border-radius: 0;
-  padding: 10px 16px;
-  color: var(--muted);
+  background: color-mix(in srgb, var(--tab-color) 57%, transparent);
+  padding: 8px 15px;
+  color: var(--text-secondary);
+}
+.view-tabs button:first-child,
+.view-tabs [data-category="tools"] + [data-category="scenario"] {
+  border-radius: 9px 0 0 9px;
+}
+.view-tabs [data-category="tools"] + [data-category="scenario"] {
+  margin-left: 10px;
+}
+.view-tabs button:last-child,
+.view-tabs [data-category="tools"]:has(+ [data-category="scenario"]) {
+  border-radius: 0 9px 9px 0;
+}
+.main-tabs > button {
+  border-radius: 9px;
+}
+.main-tabs button:hover,
+.main-tabs button:focus-visible {
+  background: var(--tab-color);
+  color: var(--text);
 }
 .main-tabs button[aria-current="page"] {
-  border-bottom-color: var(--text);
   color: var(--text);
+  font-weight: 500;
+}
+.main-tabs button[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 16% 1px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
 }
 .workspace {
   display: grid;
@@ -318,12 +360,6 @@ small,
 .scenario-panel {
   padding: 14px;
 }
-.scenario-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
 .eyebrow {
   font-size: 0.769231rem;
   color: var(--muted);
@@ -333,12 +369,8 @@ small,
   font-size: 0.692308rem;
   color: var(--muted);
 }
-.autosave i {
-  display: none;
-}
-.scenario-name {
-  font-weight: 450;
-  background: transparent !important;
+.scenario-panel > section:first-child {
+  padding-top: 2px;
 }
 .input-section {
   padding: 12px 0;
@@ -349,10 +381,6 @@ small,
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
-}
-.input-section-heading > span:first-child {
-  font-size: 0.769231rem;
-  color: var(--text-dim);
 }
 .input-section-heading button {
   margin-left: auto;
@@ -777,6 +805,17 @@ select {
   font-weight: 400;
   list-style: none;
 }
+.profile-checkpoints .table-scroll {
+  margin-top: 12px;
+  max-height: 420px;
+}
+.profile-checkpoints th {
+  position: sticky;
+  top: 0;
+}
+.profile-checkpoints[open] summary span {
+  transform: rotate(45deg);
+}
 .method-details p {
   font-size: 0.846154rem;
   color: var(--muted);
@@ -935,21 +974,67 @@ tbody tr:last-child td {
 .coverage-grid p {
   font-size: 0.769231rem;
 }
+.assembly-datum {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.assembly-inputs {
+  align-items: end;
+}
 .position-diagram {
   width: 100%;
-  max-height: 220px;
-  margin: 12px 0;
+  max-width: 830px;
+  margin: 10px auto 16px;
+}
+.position-diagram svg {
+  display: block;
+  width: 100%;
 }
 .position-diagram text {
-  font-family: Geologica, sans-serif;
-  font-size: 0.846154rem;
+  font-size: 15px;
   fill: var(--text-secondary);
+  stroke: var(--panel);
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+.position-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--accent);
+  gap: 4px;
+  padding: 5px 0;
+}
+.position-labels strong {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.replacement-labels {
+  color: var(--chart-marker);
 }
 .swap-output {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
   padding: 15px 0;
+  margin-top: 12px;
+  border-block: 1px solid var(--separator);
+}
+.swap-output .metric-value {
+  font-size: 1.3rem;
+}
+@media (max-width: 1200px) {
+  .swap-output,
+  .assembly-inputs.form-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .site-footer {
   padding: 18px 22px;
@@ -1067,17 +1152,12 @@ input[type="checkbox"] {
     display: none;
   }
   .main-tabs {
-    padding: 0 6px;
-    gap: 0;
+    padding: 4px 6px;
+    gap: 6px;
   }
   .main-tabs button {
     font-size: 0.769231rem;
     padding: 10px 8px;
-  }
-  .main-tabs > button {
-    border-left: 1px solid var(--border);
-    box-shadow: -6px 0 6px var(--background);
-    position: relative;
   }
   .workspace {
     display: block;
@@ -1095,8 +1175,6 @@ input[type="checkbox"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 18px;
   }
-  .scenario-title,
-  .scenario-name,
   .reset-button {
     grid-column: 1/-1;
   }
@@ -1179,7 +1257,7 @@ input[type="checkbox"] {
   .pagination {
     flex-wrap: wrap;
   }
-  .swap-output {
+  .assembly-inputs.form-grid.four {
     grid-template-columns: 1fr;
   }
   .form-grid.three {
@@ -1411,8 +1489,7 @@ input[type="checkbox"] {
   background: currentColor;
   mask: url("./assets/github-mark.svg") center / contain no-repeat;
 }
-.chart .chart-marker-label,
-.position-diagram .chart-marker-label {
+.chart .chart-marker-label {
   fill: var(--chart-marker);
 }
 @media (max-width: 760px) {
@@ -1896,9 +1973,20 @@ input[type="checkbox"] {
   font-size: 0.85rem;
 }
 .propulsion-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px 18px;
   border: 1px solid var(--border);
   border-top: 0;
   padding: 10px 14px;
+}
+.propulsion-controls label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.propulsion-controls .segmented {
+  grid-area: 1 / 3 / 3 / 4;
 }
 .propulsion-controls strong {
   display: inline-block;
@@ -1911,9 +1999,6 @@ input[type="checkbox"] {
   min-width: 92px;
   accent-color: var(--climb-line);
   margin: 0;
-}
-.propulsion-controls select {
-  max-width: 200px;
 }
 .propulsion .card-heading,
 .swap-card .card-heading {
@@ -1992,6 +2077,21 @@ input[type="checkbox"] {
 .installation-reference {
   margin-bottom: 12px;
 }
+.assembly-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+.assembly-pair > div {
+  flex: 1 1 250px;
+}
+.assembly-pair small {
+  display: block;
+  color: var(--muted);
+  margin-top: 3px;
+}
 @container (max-width:880px) {
   .propulsion-values {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2007,8 +2107,11 @@ input[type="checkbox"] {
   .propulsion-charts {
     grid-template-columns: 1fr;
   }
-  .propulsion-controls select {
-    max-width: 100%;
+  .propulsion-controls {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .propulsion-controls .segmented {
+    grid-area: 3 / 1 / 4 / -1;
   }
 }
 @container (max-width:540px) {
@@ -2027,8 +2130,12 @@ input[type="checkbox"] {
   .powerplant-stats .metric:first-child .metric-value {
     font-size: 1.7rem;
   }
+  .propulsion-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
   .propulsion-controls .segmented {
-    flex-basis: 100%;
+    grid-row: 5;
   }
   .propulsion-controls button {
     flex: 1;
@@ -2039,6 +2146,10 @@ input[type="checkbox"] {
   .propulsion-charts .card-heading h3 {
     font-size: 0.94rem;
   }
+}
+.best-prop {
+  flex: 1 1 180px;
+  font-size: 0.85rem;
 }
 .propeller-table .card-heading {
   margin-top: 10px;
@@ -2063,4 +2174,39 @@ input[type="checkbox"] {
 .propeller-table button:disabled {
   color: var(--climb-line);
   opacity: 1;
+}
+
+.climb-profile .card-heading {
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 0.83rem;
+}
+.climb-profile .chart {
+  min-width: 0;
+}
+.climb-inspection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  border-top: 1px solid var(--separator);
+  padding-top: 12px;
+  margin-top: 12px;
+  font-size: 0.83rem;
+}
+.climb-inspection input[type="range"] {
+  flex: 1;
+  min-width: 115px;
+  margin: 0;
+  accent-color: var(--climb-line);
+}
+.climb-inspection output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.climb-inspection strong {
+  color: var(--text);
 }

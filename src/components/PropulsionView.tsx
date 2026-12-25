@@ -1,6 +1,4 @@
 import { useMemo, useState } from "react";
-import { aircraft, engines } from "../data";
-import type { SavedScenario } from "../data";
 import type { Aircraft, Engine, Scenario, Units } from "../core/types";
 import { analyze, piston, modelSpeedBound } from "../core/performance";
 import {
@@ -12,12 +10,12 @@ import {
 import type { propellerSolutions } from "../core/selection";
 import { propellers } from "../core/propeller";
 import { clamp, U } from "../core/units";
+import { CRUISE_ALTITUDE_MAX_M } from "../core/displayUnits";
 import { Chart } from "./Chart";
-import { Metric, NumberField } from "./Fields";
+import { CruiseAltitudeSlider, Metric, NumberField } from "./Fields";
 import { displayUnits, fmt, SourceLinks } from "./PerformanceView";
 
 const activeColor = "var(--climb-line)",
-  comparisonColor = "var(--cruise-point)",
   limitColor = "var(--arrival-line)";
 type Analysis = ReturnType<typeof analyze>;
 type Sample = NonNullable<ReturnType<typeof propulsionAt>>;
@@ -29,31 +27,8 @@ type Props = {
   set: (v: Partial<Scenario>) => void;
   units: Units;
   analysis: Analysis;
-  pins: SavedScenario[];
   solutions: ReturnType<typeof propellerSolutions>;
 };
-
-function pinData(pin?: SavedScenario) {
-  if (!pin) return null;
-  const s = pin.scenario;
-  const a = aircraft.find((row) => row.id === s.aircraftId)!;
-  const e = engines.find((row) => row.id === s.engineId)!;
-  const stock = engines.find((row) => row.id === a.engineId)!;
-  const r = analyze(a, stock, e, s).result;
-  if (
-    !r?.point ||
-    e.kind === "jet" ||
-    s.manualPowerW !== null ||
-    s.manualFuelM3s !== null
-  )
-    return null;
-  return {
-    engine: e,
-    s: sweepControls(s, r.point),
-    at: r.at,
-    cruise: r.point.speedMs,
-  };
-}
 
 export function PropulsionView(props: Props) {
   const { analysis, engine, s, set } = props;
@@ -97,7 +72,6 @@ function Powerplant({
   units,
   analysis,
   result: r,
-  pins,
   solutions,
 }: Props & { result: NonNullable<Analysis["result"]> }) {
   const u = displayUnits(units),
@@ -110,26 +84,19 @@ function Powerplant({
   const [speed, setSpeed] = useState<number | null>(null);
   const [engineAxis, setEngineAxis] = useState("power");
   const [propAxis, setPropAxis] = useState("thrust");
-  const [comparison, setComparison] = useState<SavedScenario>();
-  const pin = comparison && pins.includes(comparison) ? comparison : undefined;
-  const ref = useMemo(() => pinData(pin), [pin]);
   const controls = useMemo(() => sweepControls(s, r.point), [s, r.point]);
   const single = s.manualPowerW !== null || s.manualFuelM3s !== null;
   const cruise = r.point?.speedMs;
   const maximumHeight = Math.min(
     11000,
-    Math.max(25000 * U.ft, s.altitudeM, ref?.s.altitudeM ?? 0),
+    Math.max(CRUISE_ALTITUDE_MAX_M, s.altitudeM),
   );
   const maxSpeed = Math.min(
     modelSpeedBound(r.at),
     Math.max(
       150 * U.knot,
       speed && Number.isFinite(speed) ? speed : 0,
-      Math.ceil(
-        (1.25 * Math.max(cruise ?? 0, ref?.cruise ?? 0)) / (25 * U.knot),
-      ) *
-        25 *
-        U.knot,
+      Math.ceil((1.25 * (cruise ?? 0)) / (25 * U.knot)) * 25 * U.knot,
     ),
   );
   const probeSpeed = single ? cruise : (speed ?? cruise ?? 0);
@@ -137,26 +104,9 @@ function Powerplant({
     () => altitudeSweep(engine, controls, maximumHeight),
     [engine, controls, maximumHeight],
   );
-  const otherUpper = useMemo(
-    () => (ref ? altitudeSweep(ref.engine, ref.s, maximumHeight) : []),
-    [ref, maximumHeight],
-  );
   const curve = useMemo(
     () => speedSweep(engine, controls, r.at, maxSpeed, cruise),
     [engine, controls, r.at, maxSpeed, cruise],
-  );
-  const otherCurve = useMemo(
-    () =>
-      ref
-        ? speedSweep(
-            ref.engine,
-            ref.s,
-            ref.at,
-            Math.min(maxSpeed, modelSpeedBound(ref.at)),
-            ref.cruise,
-          )
-        : [],
-    [ref, maxSpeed],
   );
   const sample =
     probeSpeed !== undefined && probeSpeed >= 0 && probeSpeed <= maxSpeed
@@ -236,8 +186,7 @@ function Powerplant({
   const propLine = (rows: Sample[]) =>
     rows.map((row) => ({ x: row.speedMs / u.speed, y: selected.get(row) }));
   const available = altitudeLine(upper),
-    target = altitudeLine(upper, true),
-    reference = altitudeLine(otherUpper);
+    target = altitudeLine(upper, true);
   const mark = (pressure ? available : target).find(
     (p) => p.x === s.altitudeM / u.altitude,
   );
@@ -452,45 +401,20 @@ function Powerplant({
                 Best thrust
               </button>
             </div>
-            {pins.length > 0 && (
-              <select
-                aria-label="Compare propulsion with"
-                value={pin ? pins.indexOf(pin) : ""}
-                onChange={(ev) =>
-                  setComparison(
-                    ev.target.value === ""
-                      ? undefined
-                      : pins[Number(ev.target.value)],
-                  )
-                }
-              >
-                <option value="">Compare with…</option>
-                {pins.map((p, i) => (
-                  <option key={i} value={i}>
-                    {i + 1} ·{" "}
-                    {engines.find((e) => e.id === p.scenario.engineId)?.name} ·{" "}
-                    {
-                      propellers.find((v) => v.id === p.scenario.propellerId)
-                        ?.name
-                    }
-                  </option>
-                ))}
-              </select>
-            )}
+            <label htmlFor="altitude-slider">
+              Cruise altitude{" "}
+              <strong>
+                {fmt(s.altitudeM / u.altitude)} {u.altitudeName}
+              </strong>
+            </label>
+            <CruiseAltitudeSlider
+              s={s}
+              set={set}
+              unit={u.altitude}
+              unitName={u.altitudeName}
+            />
           </div>
-          {pin && !ref && (
-            <p className="notice">
-              This pin has no operating curves. Choose a solved scenario without
-              manual overrides.
-            </p>
-          )}
-          {ref && (
-            <p className="powerplant-name">
-              Pinned · {ref.engine.name} ·{" "}
-              {propellers.find((row) => row.id === ref.s.propellerId)?.name} ·{" "}
-              {fmt(ref.s.altitudeM / u.altitude)} {u.altitudeName} MSL
-            </p>
-          )}
+          <PropellerComparison {...{ solutions, s, set, units }} />
           <div className="two-cards propulsion-charts">
             <div className="card">
               <div className="card-heading">
@@ -521,16 +445,6 @@ function Powerplant({
                           name: "Scheduled",
                           color: activeColor,
                           points: target,
-                          dashed: true,
-                        },
-                      ]
-                    : []),
-                  ...(reference.length
-                    ? [
-                        {
-                          name: "Pinned limit",
-                          color: comparisonColor,
-                          points: reference,
                           dashed: true,
                         },
                       ]
@@ -581,16 +495,6 @@ function Powerplant({
                     points: propLine(curve),
                     fill: true,
                   },
-                  ...(ref
-                    ? [
-                        {
-                          name: "Pinned",
-                          color: comparisonColor,
-                          points: propLine(otherCurve),
-                          dashed: true,
-                        },
-                      ]
-                    : []),
                 ]}
                 xLabel={speedLabel}
                 yLabel={
@@ -679,7 +583,6 @@ function Powerplant({
           )}
         </div>
       )}
-      {!single && <PropellerComparison {...{ solutions, s, set, units }} />}
       <details className="card method-details">
         <summary>
           Model and References <span>+</span>
@@ -688,14 +591,13 @@ function Powerplant({
           The cruise totals and scenario inputs are shared with Performance,
           Climb &amp; Trip and Weight &amp; Balance. The curves show one engine
           and one propeller. The installed mass changes only when you apply the
-          assembly calculation below.
+          assembly change in Weight &amp; Balance.
         </p>
         <p>
           Available power follows the atmosphere and engine rating. Scheduled
           power includes the selected mixture and control limits before
           propeller absorption. Range and endurance hold the solved cruise
           request during sweeps. Fuel curves use the corresponding shaft power.
-          Each pin keeps its own atmosphere and controls.
         </p>
         <p>
           Blade geometry uses the catalog's generic blade model. Static
@@ -722,23 +624,24 @@ function PropellerComparison({
   const u = displayUnits(units);
   const [sort, setSort] = useState("speed");
   const ranked = [...solutions].sort(({ point: a }, { point: b }) => {
+    if (a.aboveVne !== b.aboveVne) return a.aboveVne ? 1 : -1;
     if (sort === "flow") return a.fuelM3s - b.fuelM3s;
     if (sort === "tip") return a.propeller.tipMach - b.propeller.tipMach;
     if (sort === "efficiency")
       return b.propeller.efficiency - a.propeller.efficiency;
     return b.speedMs - a.speedMs;
   });
+  const isSelected = (settings: (typeof solutions)[number]["settings"]) =>
+    Object.entries(settings).every(
+      ([key, value]) => s[key as keyof Scenario] === value,
+    );
+  const best = ranked[0];
   return (
     <details className="card method-details propeller-table">
       <summary>
-        Compare Propellers ({ranked.length})<span>+</span>
+        Optimize Propeller ({ranked.length})<span>+</span>
       </summary>
       <div className="card-heading">
-        <p>
-          Each row uses the propeller’s default settings at the current cruise
-          objective. Fuel flow is the aircraft total. Check installation
-          compatibility separately.
-        </p>
         <select
           aria-label="Rank propellers by"
           value={sort}
@@ -749,7 +652,23 @@ function PropellerComparison({
           <option value="flow">Lowest fuel flow</option>
           <option value="tip">Lowest tip Mach</option>
         </select>
+        {best && !best.point.aboveVne && (
+          <>
+            <span className="best-prop">{best.propeller.name}</span>
+            <button
+              className="button small"
+              disabled={isSelected(best.settings)}
+              onClick={() => set(best.settings)}
+            >
+              {isSelected(best.settings) ? "Best selected" : "Use best"}
+            </button>
+          </>
+        )}
       </div>
+      <p>
+        Ranked at catalog settings for this cruise condition. Results above VNE
+        appear last. Check installation compatibility separately.
+      </p>
       {ranked.length === 0 ? (
         <p>No level-flight solutions at this setting.</p>
       ) : (
@@ -763,14 +682,12 @@ function PropellerComparison({
                 <th>Efficiency</th>
                 <th>RPM</th>
                 <th>Tip Mach</th>
-                <th>Scenario</th>
+                <th>Selection</th>
               </tr>
             </thead>
             <tbody>
               {ranked.map(({ propeller, settings, point }) => {
-                const active = Object.entries(settings).every(
-                  ([key, value]) => s[key as keyof Scenario] === value,
-                );
+                const active = isSelected(settings);
                 return (
                   <tr key={propeller.id}>
                     <td>
