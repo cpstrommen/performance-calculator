@@ -17,8 +17,12 @@ export function Chart({
   showLegend = true,
   xDomain,
   yDomain,
+  onPickX,
+  digits = 1,
 }: {
   series: Series[];
+  onPickX?: (value: number) => void;
+  digits?: number;
   xLabel: string;
   yLabel: string;
   height?: number;
@@ -40,6 +44,7 @@ export function Chart({
   const container = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(760);
   const hasPoints = points.length > 0;
+  useEffect(() => setHover(null), [series]);
   useEffect(() => {
     if (!container.current) return;
     const observer = new ResizeObserver((entries) =>
@@ -73,7 +78,7 @@ export function Chart({
   const format = (x: number) =>
     Math.abs(x) >= 1000
       ? Math.round(x).toLocaleString()
-      : Number(x.toFixed(1)).toString();
+      : Number(x.toFixed(digits)).toString();
   return (
     <div className="chart" ref={container}>
       <div className="chart-axis-name">{yLabel}</div>
@@ -81,6 +86,29 @@ export function Chart({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={`${yLabel} versus ${xLabel}`}
+        style={onPickX ? { cursor: "crosshair" } : undefined}
+        onClick={
+          onPickX
+            ? (event) => {
+                const matrix = event.currentTarget.getScreenCTM();
+                if (!matrix) return;
+                const p = new DOMPoint(
+                  event.clientX,
+                  event.clientY,
+                ).matrixTransform(matrix.inverse());
+                if (
+                  p.x < left ||
+                  p.x > W - right ||
+                  p.y < top ||
+                  p.y > H - bottom
+                )
+                  return;
+                onPickX(
+                  xMin + ((xMax - xMin) * (p.x - left)) / (W - left - right),
+                );
+              }
+            : undefined
+        }
         onMouseLeave={() => setHover(null)}
       >
         <defs>

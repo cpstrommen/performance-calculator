@@ -1,3 +1,4 @@
+import models from "../../data/models.json";
 import catalog from "../../data/propellers.json";
 import type {
   Aircraft,
@@ -9,14 +10,27 @@ import type {
 } from "./types";
 import { clamp } from "./units";
 export const propellers = catalog as Propeller[];
+// Count catalog configurations, not fleet registrations. These break ties
+// and provide an engine-specific fallback for sparse application records.
+const pairings = new Map<string, number>();
+for (const a of models.aircraft) {
+  const key = a.engineId + ":" + a.defaultPropellerId;
+  pairings.set(key, (pairings.get(key) ?? 0) + 1);
+}
 export function rankedPropellers(e: Engine, a: Aircraft) {
-  const score = (p: Propeller) =>
-    (p.id === e.preferredPropellerId ? 200 : 0) +
-    (p.engines.includes(e.id) ? 100 : 0) +
-    (e.id === a.engineId && p.aircraft.includes(a.id) ? 20 : 0) +
-    (e.id === a.engineId && p.id === a.defaultPropellerId ? 10 : 0);
+  function priority(p: Propeller) {
+    if (p.id === e.preferredPropellerId) return 6;
+    if (p.engines.includes(e.id)) return p.aircraft.includes(a.id) ? 5 : 4;
+    if (count(p)) return 3;
+    if (p.id === a.defaultPropellerId) return 2;
+    return p.aircraft.includes(a.id) ? 1 : 0;
+  }
+  const count = (p: Propeller) => pairings.get(e.id + ":" + p.id) ?? 0;
   return [...propellers].sort(
-    (p, q) => score(q) - score(p) || p.name.localeCompare(q.name),
+    (p, q) =>
+      priority(q) - priority(p) ||
+      count(q) - count(p) ||
+      p.name.localeCompare(q.name),
   );
 }
 export function propDefaults(p: Propeller, e: Engine) {

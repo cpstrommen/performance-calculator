@@ -1,6 +1,11 @@
 import type { Aircraft, LoadingPoint, Scenario } from "./types";
 import { clamp, interpolate } from "./units";
 
+export function referenceEmptyCG(a: Aircraft) {
+  const cg = a.cgEnvelope[0];
+  return cg.forwardM + (cg.aftM - cg.forwardM) * 0.25;
+}
+
 export function cgBoundsAtMass(aircraft: Aircraft, massKg: number) {
   const vertices = aircraft.cgEnvelope;
   const bounded = clamp(
@@ -134,4 +139,23 @@ export function enginePosition(input: SwapInput) {
     remainingMomentKgM,
     mountArmM: newCGFromMountM === null ? null : requiredArmM - newCGFromMountM,
   };
+}
+
+// Forward moment balance for a known replacement location. Masses and arms
+// refer to the complete installation, including both sides of a twin.
+export function replacementCG(
+  input: Pick<
+    SwapInput,
+    "emptyMassKg" | "emptyCGM" | "removedMassKg" | "removedArmM" | "newMassKg"
+  >,
+  newArmM: number,
+) {
+  const { emptyMassKg, emptyCGM, removedMassKg, removedArmM, newMassKg } =
+    input;
+  return (
+    (emptyMassKg * emptyCGM -
+      removedMassKg * removedArmM +
+      newMassKg * newArmM) /
+    (emptyMassKg - removedMassKg + newMassKg)
+  );
 }

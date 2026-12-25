@@ -132,7 +132,21 @@ export interface Engine {
   sources: string[];
   notes: string;
 }
+export interface AppliedSwap {
+  engineId: string;
+  propellerId: string;
+  propDiameterM: number;
+  originalMassKg: number;
+  originalCGM: number;
+  // Null retains automatic sizing when reopening this installation.
+  removedMassKg: number | null;
+  removedArmM: number | null;
+  newMassKg: number | null;
+  newArmM: number | null;
+  mountOffsetM: number | null;
+}
 export interface Scenario {
+  appliedSwap: AppliedSwap | null;
   aircraftId: string;
   engineId: string;
   atmosphere: AtmosphereInput;

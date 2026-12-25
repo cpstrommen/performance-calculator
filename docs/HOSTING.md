@@ -1,6 +1,6 @@
 # GitHub Pages behind the AERFEC reverse proxy
 
-The production artifact is `dist/`: HTML, JavaScript, CSS, font, logo and favicon. All calculations and bundled data run in the browser. Hash navigation (`#envelope`, `#icing`, `#performance`, `#mission`, `#loading`, `#calculator`, `#data`) needs no server-side route fallback.
+The production artifact is `dist/`: HTML, JavaScript, CSS, font, logo and favicon. All calculations and bundled data run in the browser. Hash navigation (`#envelope`, `#icing`, `#calculator`, `#propulsion`, `#performance`, `#mission`, `#loading`, `#data`) needs no server-side route fallback.
 
 The default Vite asset base is `./`. This makes the **same build** usable at both locations:
 

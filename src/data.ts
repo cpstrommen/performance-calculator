@@ -1,3 +1,4 @@
+import { referenceEmptyCG } from "./core/loading";
 import { tripDefaults } from "./core/mission";
 import { propDefaults, propellers } from "./core/propeller";
 import rawModels from "../data/models.json";
@@ -112,7 +113,6 @@ export function defaultScenario(a: Aircraft): Scenario {
             : 0,
     ]),
   );
-  const cg = a.cgEnvelope[0];
   const stallReference = a.cleanStallCASMs ?? a.cleanStallEASMs;
   const cleanCLMax = stallReference
     ? (2 * a.maxMassKg * U.g) / (1.225 * stallReference ** 2 * a.wingAreaM2)
@@ -129,7 +129,8 @@ export function defaultScenario(a: Aircraft): Scenario {
     },
     altitudeM: 8000 * U.ft,
     emptyMassKg: a.exampleEmptyMassKg,
-    emptyCGM: cg.forwardM + (cg.aftM - cg.forwardM) * 0.25,
+    emptyCGM: referenceEmptyCG(a),
+    appliedSwap: null,
     stationMasses,
     stationArms: Object.fromEntries(
       a.stations.map((station) => [station.id, station.armM]),
@@ -257,6 +258,35 @@ export function decodeScenario(value: unknown): SavedScenario {
   const selected = engines.find((x) => x.id === s.engineId);
   if (!a || !selected) throw new Error("Unknown aircraft or engine.");
   const sample = defaultScenario(a);
+  if (!Object.hasOwn(s, "appliedSwap")) {
+    s = { ...s, appliedSwap: null };
+    candidate = { ...candidate, scenario: s };
+  }
+  const swap = s.appliedSwap;
+  if (
+    swap !== null &&
+    (!swap ||
+      typeof swap !== "object" ||
+      !engines.some((e) => e.id === swap.engineId) ||
+      !propellers.some((p) => p.id === swap.propellerId) ||
+      ![swap.originalMassKg, swap.originalCGM, swap.propDiameterM].every(
+        Number.isFinite,
+      ) ||
+      swap.originalMassKg <= 0 ||
+      swap.propDiameterM <= 0 ||
+      ![
+        swap.removedMassKg,
+        swap.newMassKg,
+        swap.removedArmM,
+        swap.newArmM,
+        swap.mountOffsetM,
+      ].every((v) => v === null || Number.isFinite(v)) ||
+      (swap.removedMassKg !== null &&
+        (swap.removedMassKg <= 0 ||
+          swap.removedMassKg >= swap.originalMassKg)) ||
+      (swap.newMassKg !== null && swap.newMassKg <= 0))
+  )
+    throw new Error("Invalid assembly inputs.");
   if (!Object.hasOwn(s, "autoDescentSpeed")) {
     const oldClimb = Math.max(
       (a.id === "c172s" ? 80 : 95) * U.knot,

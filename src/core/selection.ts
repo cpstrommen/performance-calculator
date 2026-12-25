@@ -10,16 +10,26 @@ export const engineCategories = [
   "Other",
 ];
 // Numerical suitability for the current inputs, never a hardware compatibility test.
-export function solvablePropellers(
+export function propellerSolutions(
   a: Aircraft,
   stock: Engine,
   e: Engine,
   s: Scenario,
 ) {
   if (e.kind === "jet") return [];
-  return rankedPropellers(e, a).filter(
-    (p) => analyze(a, stock, e, { ...s, ...propDefaults(p, e) }).result?.point,
-  );
+  return rankedPropellers(e, a).flatMap((propeller) => {
+    const settings = propDefaults(propeller, e);
+    const point = analyze(a, stock, e, { ...s, ...settings }).result?.point;
+    return point ? [{ propeller, settings, point }] : [];
+  });
+}
+export function solvablePropellers(
+  a: Aircraft,
+  stock: Engine,
+  e: Engine,
+  s: Scenario,
+) {
+  return propellerSolutions(a, stock, e, s).map((row) => row.propeller);
 }
 export function engineScenario(
   a: Aircraft,
@@ -46,12 +56,13 @@ export function engineScenario(
     fuelDensityKgM3: e.fuelDensityKgM3,
     ...propDefaults(rankedPropellers(e, a)[0], e),
   };
-  // Use an engine-specific reference first, then retain a solvable current propeller.
+  // A change of engine starts a fresh installation. Returning to the stock
+  // engine restores the airframe reference even after a manual prop change.
   const candidates = solvablePropellers(a, stock, e, next);
   const prop =
-    candidates.find((p) => p.id === e.preferredPropellerId) ??
-    candidates.find((p) => p.id === current.propellerId) ??
-    candidates[0];
+    candidates.find(
+      (p) => e.id === stock.id && p.id === a.defaultPropellerId,
+    ) ?? candidates[0];
   return tripDefaults(
     a,
     stock,

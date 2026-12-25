@@ -6,13 +6,12 @@ import {
   engines,
   saveEnvelope,
 } from "./data";
-import type { SavedScenario } from "./data";
 import type { Scenario, Units } from "./core/types";
-import { propellers, propDefaults, rankedPropellers } from "./core/propeller";
+import { propellers, propDefaults } from "./core/propeller";
 import {
   engineCategories,
   engineScenario,
-  solvablePropellers,
+  propellerSolutions,
 } from "./core/selection";
 import {
   analyze,
@@ -21,28 +20,30 @@ import {
   piston,
 } from "./core/performance";
 import { U } from "./core/units";
-import { Field, NumberField } from "./components/Fields";
+import { CRUISE_ALTITUDE_MAX_M } from "./core/displayUnits";
+import { CruiseAltitudeSlider, Field, NumberField } from "./components/Fields";
 import {
   displayUnits,
   fmt,
   PerformanceView,
   MissionView,
 } from "./components/PerformanceView";
-import { WeightView } from "./components/WeightView";
+import { PropulsionView } from "./components/PropulsionView";
+import { EngineSwap, WeightView } from "./components/WeightView";
 import { DataLibrary } from "./components/DataLibrary";
 import { planTrip, tripDefaults } from "./core/mission";
 import type { FlightToolsHandle } from "./tools/FlightTools";
 import { FlightTools } from "./tools/FlightTools";
 
-const STORAGE = "aerfec.scenario.v2",
-  PINNED = "aerfec.comparisons.v2";
+const STORAGE = "aerfec.scenario.v2";
 const viewTabs = [
-  ["envelope", "Envelope"],
-  ["icing", "Icing"],
-  ["performance", "Performance"],
-  ["mission", "Climb & Trip"],
-  ["loading", "Weight & Balance"],
-  ["calculator", "Calculator"],
+  ["envelope", "Envelope", "tools"],
+  ["icing", "Icing", "tools"],
+  ["calculator", "Calculator", "tools"],
+  ["propulsion", "Propulsion", "scenario"],
+  ["performance", "Performance", "scenario"],
+  ["mission", "Climb & Trip", "scenario"],
+  ["loading", "Weight & Balance", "scenario"],
 ] as const;
 type Tab = (typeof viewTabs)[number][0] | "data";
 function initialScenario() {
@@ -54,30 +55,15 @@ function initialScenario() {
       return { saved: decodeScenario(JSON.parse(stored)), message: "" };
   } catch {
     return {
-      saved: saveEnvelope(defaultScenario(aircraft[0]), "Cruise exploration"),
+      saved: saveEnvelope(defaultScenario(aircraft[0]), aircraft[0].name),
       message:
         "The saved scenario could not be read. A reference example has been loaded.",
     };
   }
   return {
-    saved: saveEnvelope(defaultScenario(aircraft[0]), "Cruise exploration"),
+    saved: saveEnvelope(defaultScenario(aircraft[0]), aircraft[0].name),
     message: "",
   };
-}
-function initialPins() {
-  try {
-    return (
-      JSON.parse(
-        localStorage.getItem(PINNED) ||
-          localStorage.getItem("aero-performance.comparisons.v1") ||
-          "[]",
-      ) as unknown[]
-    )
-      .slice(0, 3)
-      .map(decodeScenario);
-  } catch {
-    return [];
-  }
 }
 function tabFromHash(): Tab {
   const hash = location.hash.slice(1);
@@ -88,8 +74,7 @@ function tabFromHash(): Tab {
 
 export default function App() {
   const [initial] = useState(initialScenario),
-    [inputs, setScenario] = useState(initial.saved.scenario),
-    [name, setName] = useState(initial.saved.name);
+    [inputs, setScenario] = useState(initial.saved.scenario);
   const [tab, setTab] = useState<Tab>(tabFromHash),
     [units, setUnits] = useState<Units>(() => {
       try {
@@ -99,8 +84,10 @@ export default function App() {
         return "aviation";
       }
     });
-  const isToolTab = ["envelope", "icing", "calculator"].includes(tab);
-  const scenarioTab = ["performance", "mission", "loading"].includes(tab);
+  const group = viewTabs.find(([id]) => id === tab)?.[2];
+  const isToolTab = group === "tools";
+  const scenarioTab = group === "scenario";
+  const [revision, resetInstallation] = useState(0);
   const [themePreference, setThemePreference] = useState<
     "light" | "dark" | null
   >(() => {
@@ -146,9 +133,6 @@ export default function App() {
   }, [units]);
   const [message, setMessage] = useState(initial.message),
     [saveStatus, setSaveStatus] = useState("Saved on this device");
-  const [pins, setPins] = useState<SavedScenario[]>(initialPins),
-    [engineSearch, setEngineSearch] = useState(""),
-    [aircraftSearch, setAircraftSearch] = useState("");
   const toolsRef = useRef<FlightToolsHandle>(null);
   const activeView = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
@@ -193,7 +177,7 @@ export default function App() {
     return () => window.removeEventListener("hashchange", listener);
   }, []);
   useEffect(() => {
-    if (validateScenario(a, s).length || !name.trim()) {
+    if (validateScenario(a, s).length) {
       setSaveStatus("Complete inputs to save");
       return;
     }
@@ -202,7 +186,7 @@ export default function App() {
       try {
         localStorage.setItem(
           STORAGE,
-          JSON.stringify(decodeScenario(saveEnvelope(s, name))),
+          JSON.stringify(decodeScenario(saveEnvelope(s, a.name))),
         );
         setSaveStatus("Saved on this device");
       } catch {
@@ -210,14 +194,7 @@ export default function App() {
       }
     }, 250);
     return () => clearTimeout(timer);
-  }, [s, name, a]);
-  useEffect(() => {
-    try {
-      localStorage.setItem(PINNED, JSON.stringify(pins));
-    } catch {
-      /* Reference calculations still work without storage. */
-    }
-  }, [pins]);
+  }, [s, a]);
   function navigate(next: Tab) {
     location.hash = next;
     setTab(next);
@@ -225,13 +202,11 @@ export default function App() {
   function changeAircraft(id: string) {
     const chosen = aircraft.find((x) => x.id === id)!;
     setScenario(defaultScenario(chosen));
-    setEngineSearch("");
-    setName(chosen.name + " exploration");
     setMessage("");
   }
   function exportScenario() {
     try {
-      const value = decodeScenario(saveEnvelope(s, name));
+      const value = decodeScenario(saveEnvelope(s, a.name));
       const url = URL.createObjectURL(
         new Blob([JSON.stringify(value, null, 2)], {
           type: "application/json",
@@ -253,8 +228,7 @@ export default function App() {
         throw new Error("Scenario files must be smaller than 1 MB.");
       const saved = decodeScenario(JSON.parse(await file.text()));
       setScenario(saved.scenario);
-      setName(saved.name);
-      setEngineSearch("");
+      resetInstallation((n) => n + 1);
       setMessage("Scenario imported with its inputs and model version.");
     } catch (e) {
       setMessage(`Import failed: ${(e as Error).message}`);
@@ -262,10 +236,11 @@ export default function App() {
       if (fileInput.current) fileInput.current.value = "";
     }
   }
-  const propChoices = useMemo(
-    () => solvablePropellers(a, stock, engine, s),
+  const solutions = useMemo(
+    () => propellerSolutions(a, stock, engine, s),
     [a, stock, engine, s],
   );
+  const propChoices = solutions.map((row) => row.propeller);
   function changeEngine(id: string) {
     setScenario(
       engineScenario(
@@ -276,11 +251,6 @@ export default function App() {
       ),
     );
   }
-  const filteredEngines = engines.filter(
-    (e) =>
-      e.name.toLowerCase().includes(engineSearch.toLowerCase()) ||
-      e.id === s.engineId,
-  );
   return (
     <div className={"app-shell" + (isToolTab ? " tools-open" : "")}>
       <a className="skip-link" href="#workspace">
@@ -396,9 +366,10 @@ export default function App() {
       </header>
       <nav className="main-tabs" aria-label="Calculator views">
         <div className="view-tabs">
-          {viewTabs.map(([id, title]) => (
+          {viewTabs.map(([id, title, category]) => (
             <button
               key={id}
+              data-category={category}
               ref={tab === id ? activeView : undefined}
               aria-current={tab === id ? "page" : undefined}
               onClick={() => navigate(id)}
@@ -408,6 +379,7 @@ export default function App() {
           ))}
         </div>
         <button
+          data-category="datasets"
           aria-current={tab === "data" ? "page" : undefined}
           onClick={() => navigate("data")}
         >
@@ -434,40 +406,17 @@ export default function App() {
               onToggle={(e) => setScenarioOpen(e.currentTarget.open)}
             >
               <summary>
-                <span>Scenario · {a.name}</span>
+                <span>Setup · {a.name}</span>
                 <span>{scenarioOpen ? "−" : "+"}</span>
               </summary>
               <div className="scenario-panel">
-                <div className="scenario-title">
-                  <span className="eyebrow">Your Scenario</span>
-                  <span className="autosave">
-                    <i />
-                    {saveStatus}
-                  </span>
-                </div>
-                <input
-                  className="scenario-name"
-                  aria-label="Scenario name"
-                  value={name}
-                  maxLength={120}
-                  onChange={(e) => setName(e.target.value)}
-                />
                 <section className="input-section">
                   <div className="input-section-heading">
-                    <span>01</span>
                     <h3>Aircraft & Powerplant</h3>
                   </div>
-                  <Field label="Reference aircraft">
-                    <input
-                      type="search"
-                      className="engine-search"
-                      aria-label="Search aircraft choices"
-                      placeholder="Filter aircraft…"
-                      value={aircraftSearch}
-                      onChange={(e) => setAircraftSearch(e.target.value)}
-                    />
+                  <Field label="Airframe">
                     <select
-                      aria-label="Reference aircraft"
+                      aria-label="Airframe"
                       value={a.id}
                       onChange={(e) => changeAircraft(e.target.value)}
                     >
@@ -478,14 +427,7 @@ export default function App() {
                         .map((f) => (
                           <optgroup key={f} label={f}>
                             {aircraft
-                              .filter(
-                                (x) =>
-                                  x.family === f &&
-                                  (x.id === a.id ||
-                                    `${x.name} ${x.family}`
-                                      .toLowerCase()
-                                      .includes(aircraftSearch.toLowerCase())),
-                              )
+                              .filter((x) => x.family === f)
                               .map((x) => (
                                 <option key={x.id} value={x.id}>
                                   {x.name}
@@ -496,21 +438,13 @@ export default function App() {
                     </select>
                   </Field>
                   <Field label="Engine">
-                    <input
-                      type="search"
-                      className="engine-search"
-                      aria-label="Search engine choices"
-                      placeholder="Filter engine choices…"
-                      value={engineSearch}
-                      onChange={(e) => setEngineSearch(e.target.value)}
-                    />
                     <select
                       aria-label="Engine"
                       value={engine.id}
                       onChange={(e) => changeEngine(e.target.value)}
                     >
                       {engineCategories.map((category) => {
-                        const choices = filteredEngines.filter(
+                        const choices = engines.filter(
                           (e) => e.category === category,
                         );
                         return choices.length > 0 ? (
@@ -605,6 +539,7 @@ export default function App() {
                         ) : s.propControl === "constant-speed" ? (
                           <NumberField
                             label="Governor RPM"
+                            step={10}
                             value={s.propRPM}
                             onChange={(n) => set({ propRPM: n })}
                             unit="rpm"
@@ -660,7 +595,6 @@ export default function App() {
                 </section>
                 <section className="input-section">
                   <div className="input-section-heading">
-                    <span>02</span>
                     <h3>Atmosphere</h3>
                     <button
                       className="text-button"
@@ -679,24 +613,20 @@ export default function App() {
                   </div>
                   <NumberField
                     label="Cruise altitude"
+                    max={CRUISE_ALTITUDE_MAX_M / u.altitude}
+                    step={100}
                     value={s.altitudeM / u.altitude}
                     onChange={(n) => set({ altitudeM: n * u.altitude })}
                     unit={`${u.altitudeName} MSL`}
                   />
-                  <input
-                    className="range"
-                    aria-label="Cruise altitude slider"
-                    type="range"
-                    min={Math.max(0, s.atmosphere.fieldElevationM / U.ft)}
-                    max={25000}
-                    step={500}
-                    value={
-                      Number.isFinite(s.altitudeM) ? s.altitudeM / U.ft : 0
-                    }
-                    onChange={(e) =>
-                      set({ altitudeM: Number(e.target.value) * U.ft })
-                    }
-                  />
+                  {tab !== "propulsion" && (
+                    <CruiseAltitudeSlider
+                      s={s}
+                      set={set}
+                      unit={u.altitude}
+                      unitName={u.altitudeName}
+                    />
+                  )}
                   <div className="form-grid two">
                     <NumberField
                       label="Surface temperature"
@@ -809,7 +739,6 @@ export default function App() {
                 </section>
                 <section className="input-section">
                   <div className="input-section-heading">
-                    <span>03</span>
                     <h3>Operating Point</h3>
                   </div>
                   <Field label="Objective">
@@ -922,7 +851,6 @@ export default function App() {
                 </section>
                 <section className="input-section">
                   <div className="input-section-heading">
-                    <span>04</span>
                     <h3>Loading & Fuel</h3>
                   </div>
                   <div className="form-grid two">
@@ -949,13 +877,19 @@ export default function App() {
                     <NumberField
                       label="Aircraft empty weight"
                       value={s.emptyMassKg / u.mass}
-                      onChange={(n) => set({ emptyMassKg: n * u.mass })}
+                      onChange={(n) => {
+                        resetInstallation((k) => k + 1);
+                        set({ emptyMassKg: n * u.mass, appliedSwap: null });
+                      }}
                       unit={u.massName}
                     />
                     <NumberField
                       label="Aircraft empty CG"
                       value={s.emptyCGM / u.arm}
-                      onChange={(n) => set({ emptyCGM: n * u.arm })}
+                      onChange={(n) => {
+                        resetInstallation((k) => k + 1);
+                        set({ emptyCGM: n * u.arm, appliedSwap: null });
+                      }}
                       unit={u.armName}
                       hint="Empty CG uses the manufacturer datum."
                     />
@@ -1103,6 +1037,7 @@ export default function App() {
                   className="button secondary reset-button"
                   onClick={() => {
                     setScenario(defaultScenario(a));
+                    resetInstallation((n) => n + 1);
                     setMessage("");
                   }}
                 >
@@ -1139,16 +1074,20 @@ export default function App() {
                   </span>
                 )}
               </div>
-              {scenarioTab && (
-                <button
-                  className="button ghost small"
-                  disabled={!analysis.result?.point || pins.length >= 3}
-                  onClick={() => setPins([...pins, saveEnvelope(s, name)])}
-                >
-                  + Pin comparison {pins.length > 0 && `(${pins.length}/3)`}
-                </button>
-              )}
+              {scenarioTab && <span className="autosave">{saveStatus}</span>}
             </div>
+          )}
+          {tab === "propulsion" && (
+            <PropulsionView
+              key={`propulsion:${a.id}:${revision}`}
+              a={a}
+              engine={engine}
+              s={s}
+              set={set}
+              units={units}
+              analysis={analysis}
+              solutions={solutions}
+            />
           )}
           {tab === "performance" && (
             <PerformanceView
@@ -1202,6 +1141,16 @@ export default function App() {
               units={units}
             />
           )}
+          <EngineSwap
+            key={`swap:${a.id}:${revision}`}
+            visible={tab === "loading"}
+            a={a}
+            s={s}
+            set={set}
+            units={units}
+            engine={engine}
+            stock={stock}
+          />
           {tab === "data" && <DataLibrary />}
           <FlightTools
             ref={toolsRef}
@@ -1209,72 +1158,6 @@ export default function App() {
             tab={tab}
             onNavigate={navigate}
           />
-          {scenarioTab && pins.length > 0 && (
-            <div className="card table-card comparison-card">
-              <div className="card-heading">
-                <div>
-                  <h3>Pinned Comparisons</h3>
-                  <p>Each snapshot retains its own conditions and loading.</p>
-                </div>
-                <button className="text-button" onClick={() => setPins([])}>
-                  Clear all
-                </button>
-              </div>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Scenario</th>
-                      <th>Altitude ({u.altitudeName})</th>
-                      <th>TAS ({u.speedName})</th>
-                      <th>Fuel ({u.flowName})</th>
-                      <th />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pins.map((pin, i) => {
-                      const ac = aircraft.find(
-                          (x) => x.id === pin.scenario.aircraftId,
-                        )!,
-                        en = engines.find(
-                          (x) => x.id === pin.scenario.engineId,
-                        )!,
-                        st = engines.find((x) => x.id === ac.engineId)!;
-                      const point = analyze(ac, st, en, pin.scenario).result
-                        ?.point;
-                      return (
-                        <tr key={i}>
-                          <td>
-                            <strong>{pin.name}</strong>
-                            <small>{ac.name}</small>
-                          </td>
-                          <td>{fmt(pin.scenario.altitudeM / u.altitude)}</td>
-                          <td>
-                            {fmt(point ? point.speedMs / u.speed : null, 1)}
-                          </td>
-                          <td>
-                            {fmt(point ? point.fuelM3s / u.flow : null, 1)}
-                          </td>
-                          <td>
-                            <button
-                              className="text-button"
-                              onClick={() => {
-                                setScenario(structuredClone(pin.scenario));
-                                setName(pin.name);
-                                setMessage("Pinned scenario restored.");
-                              }}
-                            >
-                              Restore
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
         </main>
       </div>
       <footer className="site-footer">

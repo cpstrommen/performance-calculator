@@ -16,7 +16,7 @@ test("independent full-width tabs share the selected aircraft without changing t
   page,
 }) => {
   const original = await page
-    .getByLabel("Reference aircraft", { exact: true })
+    .getByLabel("Airframe", { exact: true })
     .inputValue();
   const speed = await page.getByTestId("true-airspeed").innerText();
   await navigate(page, "Envelope");
@@ -39,16 +39,48 @@ test("independent full-width tabs share the selected aircraft without changing t
     "M20K 305 Rocket",
   );
   await expect(page.locator("[data-profile-kind]")).toHaveCount(0);
+  await expect(page.locator("[data-profile-band]")).toHaveCount(0);
   await expect(page.locator(".cruise-point")).toHaveCount(0);
   await page.reload();
   await expect(page.getByLabel("Aircraft model", { exact: true })).toHaveValue(
     "M20K 305 Rocket",
   );
   await navigate(page, "Performance");
-  await expect(
-    page.getByLabel("Reference aircraft", { exact: true }),
-  ).toHaveValue(original);
+  await expect(page.getByLabel("Airframe", { exact: true })).toHaveValue(
+    original,
+  );
   await expect(page.getByTestId("true-airspeed")).toHaveText(speed);
+});
+
+test("shades each visible profile between its minimum and maximum on every speed axis", async ({
+  page,
+}) => {
+  await navigate(page, "Envelope");
+  const chart = page.getByTestId("envelope-chart");
+  for (const axis of ["Mach", "KCAS", "KTAS"]) {
+    await page
+      .getByRole("group", { name: "Horizontal axis" })
+      .getByRole("button", { name: axis, exact: true })
+      .click();
+    for (const kind of ["climb", "arrival"]) {
+      const band = chart.locator(`[data-profile-band="${kind}"]`);
+      await expect(band).toBeVisible();
+      const lines = chart.locator(`[data-profile-kind="${kind}"]`);
+      const min = await lines.first().getAttribute("d");
+      const max = await lines.last().getAttribute("d");
+      const reversed = max!.slice(1).split(" L").reverse().join(" L");
+      await expect(band).toHaveAttribute("d", `${min} L${reversed} Z`);
+      await expect(band).toHaveAttribute(
+        "fill",
+        (await lines.first().getAttribute("stroke"))!,
+      );
+    }
+  }
+  await page.getByLabel("Climb profiles").uncheck();
+  await expect(chart.locator("[data-profile-band]")).toHaveCount(1);
+  await expect(chart.locator('[data-profile-band="arrival"]')).toBeVisible();
+  await page.getByLabel("Arrival + approach profiles").uncheck();
+  await expect(chart.locator("[data-profile-band]")).toHaveCount(0);
 });
 
 test("air-data calculator transfers the solved condition to both charts and preserves it on refresh", async ({
@@ -331,14 +363,14 @@ test("finds a variant across makes, shares it with Icing and preserves the GA-on
   );
   await navigate(page, "Performance");
   await expect(
-    page.getByLabel("Reference aircraft", { exact: true }).locator("option"),
+    page.getByLabel("Airframe", { exact: true }).locator("option"),
   ).toHaveCount(Object.values(required.aircraft).flat().length);
 });
 
 test("transfers scenario cruise and the full trip and shows actual loading endpoints", async ({
   page,
 }) => {
-  if (!(await page.getByLabel("Reference aircraft").isVisible()))
+  if (!(await page.getByLabel("Airframe").isVisible()))
     await page.locator(".scenario-shell > summary").click();
   await expect(page.getByLabel("Objective", { exact: true })).toHaveValue(
     "fast",
@@ -370,12 +402,24 @@ test("transfers scenario cruise and the full trip and shows actual loading endpo
   await page.getByLabel("Dep Elev", { exact: true }).fill("1250");
   await page.getByLabel("Dest Elev").fill("2500");
   await page.getByLabel("Descent speed (TAS)", { exact: true }).fill("145");
-  await expect(page.locator("tbody tr").last()).toContainText("2,500");
+  const checkpoints = page.locator(".profile-checkpoints");
+  await expect(checkpoints.locator("table")).toBeHidden();
+  await checkpoints.locator("summary").click();
+  await expect(checkpoints.locator("table")).toBeVisible();
+  const rows = checkpoints.locator("tbody tr");
+  const count = await rows.count();
+  expect(count).toBeGreaterThan(12);
+  await expect(checkpoints.locator("summary")).toContainText(`(${count})`);
+  await expect(rows.first()).toContainText("1,250");
+  await expect(rows.last()).toContainText("2,500");
+  await checkpoints.locator("summary").click();
+  await expect(checkpoints.locator("table")).toBeHidden();
   await page
     .getByRole("button", { name: "View in Envelope", exact: true })
     .click();
   const trace = page.getByTestId("trip-trace");
   await expect(trace.locator("path")).toHaveCount(3);
+  await expect(page.locator("[data-profile-band]")).toHaveCount(0);
   for (const axis of ["KTAS", "KCAS", "Mach"]) {
     await page
       .getByRole("group", { name: "Horizontal axis" })

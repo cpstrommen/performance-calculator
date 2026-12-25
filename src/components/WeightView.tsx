@@ -1,6 +1,13 @@
 import { useMemo, useState } from "react";
-import type { Aircraft, Scenario, Units } from "../core/types";
-import { enginePosition, loading, cgBoundsAtMass } from "../core/loading";
+import type { Aircraft, Engine, Scenario, Units } from "../core/types";
+import {
+  replacementCG,
+  enginePosition,
+  loading,
+  cgBoundsAtMass,
+} from "../core/loading";
+import { propellers } from "../core/propeller";
+import { assemblyDefaults } from "../core/installation";
 import { U } from "../core/units";
 import { Chart } from "./Chart";
 import { Metric, NumberField } from "./Fields";
@@ -27,46 +34,6 @@ export function WeightView({
       return null;
     }
   }, [a, s]);
-  const [oldMass, setOldMass] = useState(NaN),
-    [oldArm, setOldArm] = useState(NaN),
-    [newMass, setNewMass] = useState(NaN);
-  const [target, setTarget] = useState<number | null>(null),
-    [mountOffset, setMountOffset] = useState<number | null>(null);
-  const [applied, setApplied] = useState(false);
-  const [appliedBaseline, setAppliedBaseline] = useState<{
-    emptyMassKg: number;
-    emptyCGM: number;
-  } | null>(null);
-  const base =
-    applied && appliedBaseline
-      ? appliedBaseline
-      : { emptyMassKg: s.emptyMassKg, emptyCGM: s.emptyCGM };
-  const swap = useMemo(() => {
-    try {
-      return {
-        value: enginePosition({
-          emptyMassKg: base.emptyMassKg,
-          emptyCGM: base.emptyCGM,
-          removedMassKg: oldMass,
-          removedArmM: oldArm,
-          newMassKg: newMass,
-          targetCGM: target ?? base.emptyCGM,
-          newCGFromMountM: mountOffset,
-        }),
-        error: null,
-      };
-    } catch (e) {
-      return { value: null, error: (e as Error).message };
-    }
-  }, [
-    base.emptyMassKg,
-    base.emptyCGM,
-    oldMass,
-    oldArm,
-    newMass,
-    target,
-    mountOffset,
-  ]);
   const trace = useMemo(() => {
     try {
       const takeoffFuel = s.fuelM3 - s.taxiFuelM3;
@@ -113,10 +80,6 @@ export function WeightView({
   })();
   const envelope = [lower, ...bounds];
   const maximumBounds = cgBoundsAtMass(a, a.maxMassKg);
-  function edit(fn: (n: number) => void, n: number) {
-    fn(n);
-    setApplied(false);
-  }
   const maxCG = Math.max(
     ...a.cgEnvelope.map((v) => v.aftM),
     ...(current ? [current.cgM] : []),
@@ -332,111 +295,6 @@ export function WeightView({
           Reference POH and W&amp;B for actual loading station arms
         </p>
       </div>
-      <div className="card swap-card">
-        <div className="card-heading">
-          <h3>Engine Swap Moment Change</h3>
-        </div>
-        <div className="form-grid three">
-          <NumberField
-            label="Removed assembly weight"
-            value={oldMass / u.mass}
-            onChange={(n) => edit(setOldMass, n * u.mass)}
-            unit={u.massName}
-          />
-          <NumberField
-            label="Removed assembly CG arm"
-            value={oldArm / u.arm}
-            onChange={(n) => edit(setOldArm, n * u.arm)}
-            unit={u.armName}
-          />
-          <NumberField
-            label="New assembly weight"
-            value={newMass / u.mass}
-            onChange={(n) => edit(setNewMass, n * u.mass)}
-            unit={u.massName}
-          />
-          <NumberField
-            label="Target aircraft empty CG"
-            value={(target ?? s.emptyCGM) / u.arm}
-            onChange={(n) => {
-              setTarget(n * u.arm);
-              setApplied(false);
-            }}
-            unit={u.armName}
-          />
-          <NumberField
-            label="New CG from mounting plane (optional)"
-            value={mountOffset === null ? NaN : mountOffset / u.arm}
-            onChange={(n) => {
-              setMountOffset(Number.isFinite(n) ? n * u.arm : null);
-              setApplied(false);
-            }}
-            unit={u.armName}
-            hint="Signed offset: forward is negative."
-          />
-        </div>
-        {swap.value ? (
-          <>
-            <div className="swap-output">
-              <Metric
-                label="Required New Assembly CG"
-                value={fmt(swap.value.requiredArmM / u.arm, 2)}
-                unit={u.armName}
-                detail="Aft of datum"
-              />
-              <Metric
-                label="Move Assembly CG"
-                value={fmt(Math.abs(swap.value.movementM) / u.arm, 2)}
-                unit={`${u.armName} ${swap.value.movementM < 0 ? "forward" : "aft"}`}
-              />
-              <Metric
-                label="New Empty Weight"
-                value={fmt(swap.value.newEmptyMassKg / u.mass, 1)}
-                unit={u.massName}
-              />
-              {swap.value.mountArmM !== null && (
-                <Metric
-                  label="New Mounting-Plane Arm"
-                  value={fmt(swap.value.mountArmM / u.arm, 2)}
-                  unit={u.armName}
-                />
-              )}
-            </div>
-            <PositionDiagram
-              oldArm={oldArm}
-              newArm={swap.value.requiredArmM}
-              target={target ?? s.emptyCGM}
-              units={units}
-            />
-            <button
-              className="button primary"
-              disabled={applied}
-              onClick={() => {
-                setAppliedBaseline({
-                  emptyMassKg: s.emptyMassKg,
-                  emptyCGM: s.emptyCGM,
-                });
-                set({
-                  emptyMassKg: swap.value!.newEmptyMassKg,
-                  emptyCGM: target ?? s.emptyCGM,
-                });
-                setApplied(true);
-              }}
-            >
-              {applied ? "Applied to scenario" : "Apply new empty weight & CG"}
-            </button>
-          </>
-        ) : (
-          <div className="empty-state compact">
-            <span>↔</span>
-            <p>{swap.error}</p>
-            <small>
-              Include engine, mount, propeller, spinner, accessories, exhaust,
-              cooling components and fluids in the assembly definition.
-            </small>
-          </div>
-        )}
-      </div>
       <details className="card method-details">
         <summary>
           Loading References <span>+</span>
@@ -447,88 +305,455 @@ export function WeightView({
   );
 }
 
+export function EngineSwap({
+  visible,
+  a,
+  stock,
+  engine,
+  s,
+  set,
+  units,
+}: {
+  visible: boolean;
+  a: Aircraft;
+  stock: Engine;
+  engine: Engine;
+  s: Scenario;
+  set: (v: Partial<Scenario>) => void;
+  units: Units;
+}) {
+  const u = displayUnits(units);
+  const saved = s.appliedSwap;
+  const defaults = assemblyDefaults(a, stock, engine, s);
+  const base = {
+    emptyMassKg: saved?.originalMassKg ?? s.emptyMassKg,
+    emptyCGM: saved?.originalCGM ?? s.emptyCGM,
+  };
+  const sameInstallation =
+    saved !== null &&
+    saved.engineId === engine.id &&
+    saved.propellerId === s.propellerId &&
+    saved.propDiameterM === s.propDiameterM;
+  const [removedMass, setRemovedMass] = useState(saved?.removedMassKg ?? null);
+  const [removedArm, setRemovedArm] = useState(saved?.removedArmM ?? null);
+  // The removed assembly is tied to the airframe. Manual replacement
+  // measurements belong only to the selected engine, propeller and diameter.
+  const installation = [engine.id, s.propellerId, s.propDiameterM].join(":");
+  const [replacement, setReplacement] = useState({
+    installation,
+    mass: sameInstallation ? saved.newMassKg : null,
+    arm: sameInstallation ? saved.newArmM : null,
+    target: sameInstallation && saved.newArmM === null ? s.emptyCGM : null,
+  });
+  if (installation !== replacement.installation)
+    setReplacement({ installation, mass: null, arm: null, target: null });
+  const oldMass = removedMass ?? defaults.removedMassKg;
+  const oldArm = removedArm ?? defaults.removedArmM;
+  const newMass = replacement.mass ?? defaults.newMassKg;
+  const solveArm = replacement.target !== null;
+  const enteredArm = replacement.arm ?? oldArm;
+  const assembly = {
+    ...base,
+    removedMassKg: oldMass,
+    removedArmM: oldArm,
+    newMassKg: newMass,
+  };
+  // The inverse solution also gives the one-click match to the original CG.
+  const target = replacement.target ?? base.emptyCGM;
+  const swap = useMemo(() => {
+    try {
+      const result = enginePosition({
+        ...assembly,
+        targetCGM: target,
+        newCGFromMountM: null,
+      });
+      const newArm = solveArm ? result.requiredArmM : enteredArm;
+      const newCG = solveArm ? target : replacementCG(assembly, newArm);
+      if (!Number.isFinite(newCG))
+        throw new Error("Enter the new assembly mounting arm.");
+      return { value: { ...result, newArm, newCG }, error: null };
+    } catch (e) {
+      return { value: null, error: (e as Error).message };
+    }
+  }, [
+    base.emptyMassKg,
+    base.emptyCGM,
+    oldMass,
+    oldArm,
+    newMass,
+    target,
+    solveArm,
+    enteredArm,
+  ]);
+  const savedArm = solveArm ? null : enteredArm;
+  const applied =
+    sameInstallation &&
+    saved.removedMassKg === removedMass &&
+    saved.removedArmM === removedArm &&
+    saved.newMassKg === replacement.mass &&
+    saved.newArmM === savedArm &&
+    swap.value?.newCG === s.emptyCGM;
+  if (!visible) return null;
+  return (
+    <div className="card swap-card">
+      <div className="card-heading">
+        <h3>Engine Swap Moment Change</h3>
+        <select
+          aria-label="Solve installation for"
+          value={solveArm ? "arm" : "cg"}
+          onChange={(e) =>
+            setReplacement({
+              ...replacement,
+              arm:
+                e.target.value === "cg" ? (swap.value?.newArm ?? null) : null,
+              target: e.target.value === "arm" ? base.emptyCGM : null,
+            })
+          }
+        >
+          <option value="cg">Solve for empty CG</option>
+          <option value="arm">Solve for assembly arm</option>
+        </select>
+      </div>
+      <div className="assembly-pair">
+        <div>
+          Original · {stock.name}
+          {stock.kind !== "jet" && (
+            <small>
+              {propellers.find((p) => p.id === a.defaultPropellerId)?.name}
+            </small>
+          )}
+        </div>
+        <div>
+          Replacement · {engine.name}
+          {engine.kind !== "jet" && (
+            <small>
+              {propellers.find((p) => p.id === s.propellerId)?.name}
+            </small>
+          )}
+        </div>
+      </div>
+      <p className="installation-reference">
+        Auto uses modeled weights and arms. Use measured values for the actual
+        installation.
+        {a.engineCount === 2 && " Weights include both assemblies."}
+      </p>
+      <div className="form-grid four assembly-inputs">
+        <NumberField
+          label="Removed assembly weight"
+          automatic={removedMass === null}
+          onAuto={() => setRemovedMass(null)}
+          value={oldMass / u.mass}
+          onChange={(n) => setRemovedMass(n * u.mass)}
+          unit={u.massName}
+        />
+        <NumberField
+          label="Removed assembly CG arm"
+          automatic={removedArm === null}
+          onAuto={() => setRemovedArm(null)}
+          value={oldArm / u.arm}
+          onChange={(n) => setRemovedArm(n * u.arm)}
+          unit={u.armName}
+        />
+        <NumberField
+          label="New assembly weight"
+          automatic={replacement.mass === null}
+          onAuto={() => setReplacement({ ...replacement, mass: null })}
+          value={newMass / u.mass}
+          onChange={(n) => setReplacement({ ...replacement, mass: n * u.mass })}
+          unit={u.massName}
+        />
+        {solveArm ? (
+          <NumberField
+            label="Target aircraft empty CG"
+            value={target / u.arm}
+            step={0.01}
+            onChange={(n) =>
+              setReplacement({ ...replacement, target: n * u.arm })
+            }
+            unit={u.armName}
+          />
+        ) : (
+          <NumberField
+            label="New assembly mounting arm"
+            automatic={replacement.arm === null}
+            onAuto={() => setReplacement({ ...replacement, arm: null })}
+            value={enteredArm / u.arm}
+            step={0.1}
+            onChange={(n) => setReplacement({ ...replacement, arm: n * u.arm })}
+            unit={u.armName}
+          />
+        )}
+      </div>
+      <div className="assembly-datum">
+        <span>
+          Measure each arm from the aircraft datum to the assembly CG. Positive
+          is aft.
+        </span>
+        {!solveArm && swap.value && (
+          <button
+            className="text-button"
+            type="button"
+            onClick={() =>
+              setReplacement({ ...replacement, arm: swap.value!.requiredArmM })
+            }
+          >
+            Match original CG
+          </button>
+        )}
+      </div>
+      {saved && !sameInstallation && (
+        <p className="notice">
+          The current empty weight and CG include the previous installation.
+          Check the assembly inputs before applying this replacement.
+        </p>
+      )}
+      {saved && (
+        <button
+          className="text-button"
+          onClick={() => {
+            set({ ...base, appliedSwap: null });
+            setReplacement({
+              ...replacement,
+              target: solveArm ? base.emptyCGM : null,
+            });
+          }}
+        >
+          Restore original empty weight &amp; CG
+        </button>
+      )}
+      {swap.value ? (
+        <>
+          <div className="swap-output">
+            <Metric
+              label="New Empty Weight"
+              value={fmt(swap.value.newEmptyMassKg / u.mass, 1)}
+              unit={u.massName}
+              detail={`Original ${fmt(base.emptyMassKg / u.mass, 1)} ${u.massName}`}
+            />
+            <Metric
+              label="New Aircraft Empty CG"
+              value={fmt(swap.value.newCG / u.arm, 2)}
+              unit={u.armName}
+              detail={`Original ${fmt(base.emptyCGM / u.arm, 2)} ${u.armName}`}
+            />
+            <PositionChange
+              label="Aircraft CG Shift"
+              distance={swap.value.newCG - base.emptyCGM}
+              units={units}
+            />
+            <PositionChange
+              label="Mounting Arm Change"
+              distance={swap.value.newArm - oldArm}
+              units={units}
+            />
+          </div>
+          <PositionDiagram
+            oldArm={oldArm}
+            newArm={swap.value.newArm}
+            oldCG={base.emptyCGM}
+            newCG={swap.value.newCG}
+            units={units}
+          />
+          <button
+            className="button primary"
+            disabled={applied}
+            onClick={() => {
+              set({
+                appliedSwap: {
+                  engineId: engine.id,
+                  propellerId: s.propellerId,
+                  propDiameterM: s.propDiameterM,
+                  originalMassKg: base.emptyMassKg,
+                  originalCGM: base.emptyCGM,
+                  removedMassKg: removedMass,
+                  removedArmM: removedArm,
+                  newMassKg: replacement.mass,
+                  newArmM: savedArm,
+                  mountOffsetM: null,
+                },
+                emptyMassKg: swap.value!.newEmptyMassKg,
+                emptyCGM: swap.value!.newCG,
+              });
+            }}
+          >
+            {applied ? "Applied to scenario" : "Apply new empty weight & CG"}
+          </button>
+        </>
+      ) : (
+        <div className="empty-state compact">
+          <span>↔</span>
+          <p>{swap.error}</p>
+          <small>
+            Include engine, mount, propeller, spinner, accessories, exhaust,
+            cooling components and fluids in the assembly definition.
+          </small>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PositionChange({
+  label,
+  distance,
+  units,
+}: {
+  label: string;
+  distance: number;
+  units: Units;
+}) {
+  const u = displayUnits(units);
+  const delta = distance / u.arm;
+  const zero = Math.abs(delta) < 0.005;
+  return (
+    <Metric
+      label={label}
+      value={zero ? fmt(0, 2) : (delta > 0 ? "+" : "") + fmt(delta, 2)}
+      unit={u.armName}
+      detail={zero ? "No change" : delta < 0 ? "Forward" : "Aft"}
+    />
+  );
+}
+
 function PositionDiagram({
   oldArm,
   newArm,
-  target,
+  oldCG,
+  newCG,
   units,
 }: {
   oldArm: number;
   newArm: number;
-  target: number;
+  oldCG: number;
+  newCG: number;
   units: Units;
 }) {
-  const u = displayUnits(units),
-    min = Math.min(oldArm, newArm, 0) - 0.3,
-    max = Math.max(target, oldArm, newArm) + 0.3;
-  const x = (n: number) => 40 + ((n - min) / (max - min)) * 660;
-  return (
-    <div className="position-diagram">
-      <svg
-        viewBox="0 0 760 190"
-        role="img"
-        aria-label="Original and replacement assembly CG positions relative to the aircraft datum"
-      >
-        <path d="M30 135H720" stroke="var(--diagram-base)" />
+  const u = displayUnits(units);
+  const position = (n: number) => fmt(n / u.arm, 2) + " " + u.armName;
+  // Anchor the original CG at the wing. Use one linear scale for the datum,
+  // both assembly stations and both CGs, zooming out for large movements.
+  const positions = [oldArm, newArm, oldCG, newCG, 0];
+  const scale = Math.min(
+    175 / Math.max(0.5, Math.abs(oldCG - oldArm)),
+    280 / (oldCG - Math.min(...positions)),
+    440 / (Math.max(...positions) - oldCG),
+  );
+  const x = (arm: number) => 320 + (arm - oldCG) * scale;
+  const markers = (original: boolean) => {
+    const arm = x(original ? oldArm : newArm);
+    const cg = x(original ? oldCG : newCG);
+    const y = original ? 94 : 154;
+    const edge = original ? 0 : 244;
+    const elbow = original ? 30 : 214;
+    return (
+      <g color={original ? "var(--accent)" : "var(--chart-marker)"}>
         <path
-          d="m35 135 90-48h260l100 30h130l60-55h14l-12 73"
-          fill="var(--diagram-fill)"
+          d={`M200 ${edge} L${arm} ${elbow} V${y} M600 ${edge} L${cg} ${elbow} V${y}`}
+          stroke="currentColor"
+          strokeWidth="2"
+          fill="none"
+        />
+        <circle
+          cx={arm}
+          cy={y}
+          r="7"
+          fill="currentColor"
+          stroke="var(--panel)"
+          strokeWidth="2"
+        />
+        <g
+          transform={`translate(${cg} ${y})`}
+          data-testid={original ? "original-cg-marker" : "new-cg-marker"}
+        >
+          <circle
+            r="11"
+            fill="var(--panel)"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M0 0 V-10 A10 10 0 0 1 10 0 Z M0 0 V10 A10 10 0 0 1 -10 0 Z"
+            fill="currentColor"
+          />
+        </g>
+      </g>
+    );
+  };
+  return (
+    <figure className="position-diagram">
+      <div className="position-labels">
+        <span>
+          Original arm <strong>{position(oldArm)}</strong>
+        </span>
+        <span>
+          Original empty CG <strong>{position(oldCG)}</strong>
+        </span>
+      </div>
+      <svg
+        viewBox="0 0 800 244"
+        role="img"
+        aria-label={`Aircraft empty CG from ${position(oldCG)} to ${position(newCG)}. Assembly arm from ${position(oldArm)} to ${position(newArm)}.`}
+      >
+        <g
           stroke="var(--diagram-line)"
-        />
-        <line
-          x1={x(0)}
-          x2={x(0)}
-          y1="24"
-          y2="151"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          strokeWidth="1.7"
+          fill="var(--diagram-fill)"
+        >
+          {/* Tricycle gear, wheel fairings and propeller */}
+          <path d="M151 159l-11 37m188-36 31 37m-17-34 29 31" strokeWidth="5" />
+          {[138, 360].map((cx, i) => (
+            <g key={cx} transform={`translate(${cx} 199)`}>
+              <circle r={i ? 14 : 11} fill="var(--panel)" />
+              <circle r="4" />
+              <path d="M-19 1 Q-16-23 27-5 L37-2 Q30 2 -19 1Z" />
+            </g>
+          ))}
+          <path d="M81 121 Q67 46 81 32 Q88 30 87 106 L88 134 Q100 198 86 210 Q79 212 81 121Z" />
+          {/* Cowling, canopy, rear fuselage and vertical stabilizer */}
+          <path d="M90 108 Q103 93 202 92 L246 59 Q259 48 286 48 H333 Q360 49 398 67 Q442 87 600 100 Q633 103 643 85 L682 26 L713 22 L704 121 Q636 143 432 164 Q339 181 230 173 L118 159 Q91 153 90 136Z" />
+          <path d="M89 106 Q62 108 48 123 Q61 139 89 139Z" />
+          <path
+            d="M205 94 L249 61 Q261 54 282 54 L274 94Z M290 54 H332 L353 93 H282Z M342 55 Q374 62 410 82 L427 92 H362Z"
+            fill="var(--input-background)"
+          />
+          <path
+            d="M101 129 Q255 148 669 111 Q287 164 126 141Z"
+            fill="var(--diagram-line)"
+            stroke="none"
+            opacity=".7"
+          />
+          <path
+            d="M123 105 H178 M127 111 H169 M197 96 L203 167 M275 100 L276 150 M355 99 L359 149 M326 105 H340 M694 28 L684 99"
+            fill="none"
+            opacity=".6"
+          />
+          {/* Near wing and horizontal stabilizer */}
+          <path d="M243 156 Q219 153 239 144 Q274 130 330 140 L457 155 L333 163 Q263 164 243 156Z" />
+          <path d="M329 144 L339 158 M379 148 L388 157" opacity=".6" />
+          <path d="M600 112 Q612 102 644 101 L755 109 Q730 118 613 116Z" />
+        </g>
+        <path
+          d={`M${x(0)} 12 V226`}
           stroke="var(--diagram-datum)"
-          strokeDasharray="4 4"
+          strokeWidth="2"
+          strokeDasharray="5 4"
         />
-        <text x={x(0)} y="172" textAnchor="middle">
+        {markers(true)}
+        {markers(false)}
+        <text x={x(0)} y="237" textAnchor="middle">
           Datum
         </text>
-        <line
-          x1={x(target)}
-          x2={x(target)}
-          y1="24"
-          y2="150"
-          stroke="var(--accent)"
-        />
-        <text x={x(target)} y="18" textAnchor="middle">
-          Target empty CG
-        </text>
-        <circle
-          cx={x(oldArm)}
-          cy="104"
-          r="10"
-          fill="var(--text)"
-          stroke="var(--diagram-original)"
-          strokeWidth="3"
-        />
-        <circle
-          cx={x(newArm)}
-          cy="76"
-          r="10"
-          fill="var(--chart-marker)"
-          stroke="var(--text)"
-          strokeWidth="3"
-        />
-        <text x={x(oldArm) + 16} y="109">
-          Original · {fmt(oldArm / u.arm, 1)} {u.armName}
-        </text>
-        <text x={x(newArm) + 16} y="78" className="chart-marker-label">
-          New · {fmt(newArm / u.arm, 1)} {u.armName}
-        </text>
-        <text x="25" y="183">
-          ← Nose
-        </text>
-        <text x="655" y="183">
-          Tail →
-        </text>
       </svg>
-      <small>
-        Markers share a linear datum scale. The original illustration is a
-        generic outline, not a dimensioned airframe drawing.
-      </small>
-    </div>
+      <div className="position-labels replacement-labels">
+        <span>
+          New mounting arm <strong>{position(newArm)}</strong>
+        </span>
+        <span>
+          New empty CG <strong>{position(newCG)}</strong>
+        </span>
+      </div>
+    </figure>
   );
 }
