@@ -32,6 +32,8 @@ try {
     "| Aircraft | Trip NM | Sink ft/min | Reference KIAS | Top KCAS | Top KTAS | End KTAS | Descent NM | US gal | Extra drag |",
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
   ];
+  let evaluated = 0,
+    extraDrag = 0;
   for (const a of [...aircraft].sort((a, b) =>
     a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
   )) {
@@ -63,8 +65,16 @@ try {
       ((end.fuelBurnM3 - start.fuelBurnM3) / U.gal).toFixed(2),
       trip.summary.extraDrag ? "Yes" : "No",
     ];
+    evaluated++;
+    if (trip.summary.extraDrag) extraDrag++;
     rows.push("| " + row.join(" | ") + " |");
   }
+  rows.splice(
+    2,
+    0,
+    `**${evaluated} stock profiles completed.** Of these, ${extraDrag} require additional drag during at least one descent step.`,
+    "",
+  );
   const content = rows.join("\n") + "\n";
   if (process.argv.includes("--check")) {
     if (readFileSync(file, "utf8") !== content)

@@ -1,23 +1,25 @@
 # Requested catalog coverage
 
-Reviewed 24 December 2026: **328 aircraft references, 137 engines, 29 propellers**.
+Reviewed 25 December 2026: **361 aircraft references, 144 engines, 29 propellers**.
 
 The finite [requirements manifest](../data/catalog-requirements.json) covers the named production/kit models and variants in the performance selector. `npm run data:check` fails if a named option disappears. This is model-option coverage, not a claim that every serial, STC, tank choice or operating map has been digitized.
+
+The [top 50 piston twins](PISTON-TWINS.md) have separate coverage checks against the same registry snapshot.
 
 | Family | Count | Selectable reference configurations |
 | --- | ---: | --- |
 | Aeronca | 2 | Aeronca 7AC Champ; Aeronca 11AC Chief |
 | Aviat | 2 | Aviat Husky A-1B; Aviat Husky A-1C-180 |
-| Beechcraft | 36 | Beechcraft Bonanza F33A · 74-gal tanks; Beechcraft Bonanza V35B · 74-gal tanks; Beechcraft Debonair / Bonanza 33; Beechcraft Bonanza 35; Beechcraft Bonanza 36; Beechcraft Debonair / Bonanza A33; Beechcraft Bonanza A35; Beechcraft Bonanza A36; Beechcraft Bonanza A36TC; Beechcraft Debonair / Bonanza B33; Beechcraft Bonanza B35; Beechcraft Bonanza B36TC; Beechcraft Debonair / Bonanza C33; Beechcraft Bonanza C35; Beechcraft Bonanza D35; Beechcraft Debonair / Bonanza E33; Beechcraft Bonanza E35; Beechcraft Debonair / Bonanza F33; Beechcraft Bonanza F35; Beechcraft Debonair / Bonanza G33; Beechcraft Bonanza G35; Beechcraft Bonanza G36; Beechcraft Bonanza H35; Beechcraft Bonanza J35; Beechcraft Bonanza K35; Beechcraft Bonanza M35; Beechcraft Bonanza N35; Beechcraft Bonanza P35; Beechcraft Bonanza S35; Beechcraft Bonanza V35; Beechcraft Bonanza V35A; Beechcraft Baron 95-B55 (T42A); Beechcraft Baron 58; Beechcraft Baron 58P; Beechcraft Baron E-55; Beechcraft C23 Sundowner |
+| Beechcraft | 45 | Beechcraft Bonanza F33A · 74-gal tanks; Beechcraft Bonanza V35B · 74-gal tanks; Beechcraft Debonair / Bonanza 33; Beechcraft Bonanza 35; Beechcraft Bonanza 36; Beechcraft Debonair / Bonanza A33; Beechcraft Bonanza A35; Beechcraft Bonanza A36; Beechcraft Bonanza A36TC; Beechcraft Debonair / Bonanza B33; Beechcraft Bonanza B35; Beechcraft Bonanza B36TC; Beechcraft Debonair / Bonanza C33; Beechcraft Bonanza C35; Beechcraft Bonanza D35; Beechcraft Debonair / Bonanza E33; Beechcraft Bonanza E35; Beechcraft Debonair / Bonanza F33; Beechcraft Bonanza F35; Beechcraft Debonair / Bonanza G33; Beechcraft Bonanza G35; Beechcraft Bonanza G36; Beechcraft Bonanza H35; Beechcraft Bonanza J35; Beechcraft Bonanza K35; Beechcraft Bonanza M35; Beechcraft Bonanza N35; Beechcraft Bonanza P35; Beechcraft Bonanza S35; Beechcraft Bonanza V35; Beechcraft Bonanza V35A; Beechcraft Baron 95-B55 (T42A); Beechcraft Baron 58; Beechcraft Baron 58P; Beechcraft Baron E-55; Beechcraft C23 Sundowner; Beechcraft Baron A55; Beechcraft B60 Duke; Beechcraft Baron 58TC; Beechcraft 76 Duchess; Beechcraft 95 Travel Air; Beechcraft Baron C55; Beechcraft Baron D55; Beechcraft D95A Travel Air; Beechcraft Baron G58 |
 | Bellanca | 1 | Bellanca 17-30A Super Viking |
 | Boeing | 3 | Boeing Stearman A75N1(PT17); Boeing Stearman E75; Boeing Stearman B75N1 |
-| Cessna | 92 | Cessna A150M Aerobat; Cessna A152 Aerobat; Cessna 150M; Cessna 152; Cessna 170; Cessna 170A; Cessna 170B; Cessna 172 · O-300; Cessna 172M; Cessna 172N; Cessna 172P; Cessna 172R; Cessna 172S · NAV III; Cessna 177 Cardinal; Cessna 177B Cardinal; Cessna 177RG · 1971/72 tanks; Cessna 180 · O-470; Cessna 180K; Cessna 182P; Cessna 182R; Cessna 182T; Cessna 185 · early IO-470; Cessna A185F · 84-gal tanks; Cessna 206H; Cessna 210N Centurion; Cessna P210N Pressurized Centurion; Cessna R182 Skylane RG; Cessna T182T; Cessna T206H Turbo Stationair; Cessna T210N Turbo Centurion; Cessna U206G Stationair; Cessna 120; Cessna 140; Cessna 140A; Cessna 150; Cessna 150D; Cessna 150E; Cessna 150F; Cessna 150G; Cessna 150H; Cessna 150J; Cessna 150K; Cessna 150L; Cessna 172A; Cessna 172B; Cessna 172C; Cessna 172D; Cessna 172E; Cessna 172F; Cessna 172G; Cessna 172H; Cessna 172I; Cessna 172K; Cessna 172L; Cessna R172K; Cessna 172RG; Cessna 175; Cessna 175A; Cessna 180A; Cessna 180H; Cessna 180J; Cessna 182; Cessna 182A; Cessna 182B; Cessna 182C; Cessna 182D; Cessna 182E; Cessna 182F; Cessna 182G; Cessna 182H; Cessna 182J; Cessna 182K; Cessna 182L; Cessna 182M; Cessna 182N; Cessna 182Q; Cessna 182S; Cessna TR182; Cessna A185E; Cessna 195; Cessna A188B; Cessna U206F; Cessna 210L; Cessna T210L; Cessna T210M; Cessna 310Q; Cessna 310R; Cessna 340A; Cessna 414; Cessna 414A; Cessna 421B; Cessna 421C |
+| Cessna | 108 | Cessna A150M Aerobat; Cessna A152 Aerobat; Cessna 150M; Cessna 152; Cessna 170; Cessna 170A; Cessna 170B; Cessna 172 · O-300; Cessna 172M; Cessna 172N; Cessna 172P; Cessna 172R; Cessna 172S · NAV III; Cessna 177 Cardinal; Cessna 177B Cardinal; Cessna 177RG · 1971/72 tanks; Cessna 180 · O-470; Cessna 180K; Cessna 182P; Cessna 182R; Cessna 182T; Cessna 185 · early IO-470; Cessna A185F · 84-gal tanks; Cessna 206H; Cessna 210N Centurion; Cessna P210N Pressurized Centurion; Cessna R182 Skylane RG; Cessna T182T; Cessna T206H Turbo Stationair; Cessna T210N Turbo Centurion; Cessna U206G Stationair; Cessna 120; Cessna 140; Cessna 140A; Cessna 150; Cessna 150D; Cessna 150E; Cessna 150F; Cessna 150G; Cessna 150H; Cessna 150J; Cessna 150K; Cessna 150L; Cessna 172A; Cessna 172B; Cessna 172C; Cessna 172D; Cessna 172E; Cessna 172F; Cessna 172G; Cessna 172H; Cessna 172I; Cessna 172K; Cessna 172L; Cessna R172K; Cessna 172RG; Cessna 175; Cessna 175A; Cessna 180A; Cessna 180H; Cessna 180J; Cessna 182; Cessna 182A; Cessna 182B; Cessna 182C; Cessna 182D; Cessna 182E; Cessna 182F; Cessna 182G; Cessna 182H; Cessna 182J; Cessna 182K; Cessna 182L; Cessna 182M; Cessna 182N; Cessna 182Q; Cessna 182S; Cessna TR182; Cessna A185E; Cessna 195; Cessna A188B; Cessna U206F; Cessna 210L; Cessna T210L; Cessna T210M; Cessna 310Q; Cessna 310R; Cessna 340A; Cessna 414; Cessna 414A; Cessna 421B; Cessna 421C; Cessna 310; Cessna 310C; Cessna 310D; Cessna 310I; Cessna 310J; Cessna 310K; Cessna 310L; Cessna 310N; Cessna 310P; Cessna 337A Skymaster; Cessna 337G Skymaster; Cessna 340; Cessna 402C; Cessna T303 Crusader; Cessna T310R; Cessna T337G Skymaster |
 | Champion / Bellanca | 7 | American Champion 7ECA Aurora; American Champion 7GCBC Explorer; American Champion Super Decathlon; Champion 7EC Traveler · C90; Champion / Bellanca 7GCAA Citabria; Champion / Bellanca 7KCAB Citabria; Champion / Bellanca 8GCBC Scout |
 | Cirrus | 3 | Cirrus SR20; Cirrus SR22; Cirrus SR22T |
 | Columbia | 1 | Columbia 400 LC41-550FG |
 | Commander | 8 | Rockwell Commander 112 · S/N 3–125; Commander 112B; Commander 112TC; Commander 112TCA; Rockwell Commander 114; Commander 114A; Commander 114B; Commander 114TC |
 | CubCrafters | 1 | CubCrafters CC11-160 Carbon Cub SS |
-| Diamond | 3 | Diamond DA40; Diamond DA40 NG; Diamond DA20-C1 Eclipse |
+| Diamond | 6 | Diamond DA40; Diamond DA40 NG; Diamond DA20-C1 Eclipse; Diamond DA42 Twin Star; Diamond DA42 NG; Diamond DA62 |
 | Ercoupe | 1 | Ercoupe 415-C |
 | Glasair | 6 | Glasair I; Glasair Super II-FT; Glasair Super II-RG; Glasair III; GlaStar; Glasair Sportsman · 180 hp |
 | Globe | 1 | Globe GC-1B Swift |
@@ -27,7 +29,7 @@ The finite [requirements manifest](../data/catalog-requirements.json) covers the
 | Luscombe | 2 | Luscombe 8A Silvaire; Luscombe 8E Silvaire |
 | Maule | 11 | Maule M-4-210C; Maule M-5-235C; Maule M-6-235; Maule M-7-235; Maule M-7-260; Maule M-8-235; Maule M-9-235; Maule MT-7-235; Maule MX-7-160; Maule MX-7-180C; Maule MXT-7-180 |
 | Mooney | 17 | Mooney M20 · wood wing; Mooney M20A · wood wing; Mooney M20B; Mooney M20C; Mooney M20D Master · fixed gear; Mooney M20E; Mooney M20F; Mooney M20G Statesman; Mooney M20J 201; Mooney M20K 231; Mooney M20L PFM; Mooney M20M Bravo; Mooney M20R Ovation · 280 hp; Mooney M20S Eagle; Mooney M20TN Acclaim; Mooney M20U Ovation Ultra; Mooney M20V Acclaim Ultra |
-| Piper | 52 | Piper Super Cub PA-18-135; Piper Super Cub PA-18-150; Piper Super Cub PA-18-95; Piper Super Cub PA-18S-150 · floats; Piper Cherokee 140; Piper Cherokee 160; Piper Warrior II; Piper Cherokee 180; Piper Archer II; Piper Cherokee PA-28-235; Piper Arrow PA-28R-180; Piper Arrow II PA-28R-200; Piper Arrow III PA-28R-201; Piper Turbo Arrow III; Piper Arrow IV PA-28RT-201; Piper Turbo Arrow IV; Piper Cherokee Six 260; Piper Cherokee Six 300; Piper Saratoga fixed gear; Piper Lance; Piper Saratoga SP; Piper Turbo Saratoga; Piper Lance II; Piper Turbo Lance II; Piper Malibu PA-46-310P; Piper Mirage / M350 PA-46-350P; Piper Meridian / M500 PA-46-500TP; Piper M600 PA-46-600TP; Piper M700 Fury; Piper Dakota PA-28-236; Piper J3C-65 Cub; Piper PA-11 Cub Special; Piper PA-12 Super Cruiser; Piper PA-16 Clipper; Piper PA-18A 150 Super Cub agricultural; Piper J5A Cub Cruiser; Piper PA-20 Pacer; Piper PA-22-108 Colt; Piper PA-22-135 Tri-Pacer; Piper PA-22-150 Tri-Pacer; Piper PA-22-160 Tri-Pacer; Piper PA-24-180 Comanche; Piper PA-24-250 Comanche; Piper PA-25-235 Pawnee; Piper PA-28-151 Warrior; Piper PA-38-112 Tomahawk; Piper PA-23-250 Aztec; Piper PA-30 Twin Comanche; Piper PA-44-180 Seminole; Piper PA-34-200T Seneca II; Piper PA-34-220T Seneca III; Piper PA-22-125 Tri-Pacer |
+| Piper | 57 | Piper Super Cub PA-18-135; Piper Super Cub PA-18-150; Piper Super Cub PA-18-95; Piper Super Cub PA-18S-150 · floats; Piper Cherokee 140; Piper Cherokee 160; Piper Warrior II; Piper Cherokee 180; Piper Archer II; Piper Cherokee PA-28-235; Piper Arrow PA-28R-180; Piper Arrow II PA-28R-200; Piper Arrow III PA-28R-201; Piper Turbo Arrow III; Piper Arrow IV PA-28RT-201; Piper Turbo Arrow IV; Piper Cherokee Six 260; Piper Cherokee Six 300; Piper Saratoga fixed gear; Piper Lance; Piper Saratoga SP; Piper Turbo Saratoga; Piper Lance II; Piper Turbo Lance II; Piper Malibu PA-46-310P; Piper Mirage / M350 PA-46-350P; Piper Meridian / M500 PA-46-500TP; Piper M600 PA-46-600TP; Piper M700 Fury; Piper Dakota PA-28-236; Piper J3C-65 Cub; Piper PA-11 Cub Special; Piper PA-12 Super Cruiser; Piper PA-16 Clipper; Piper PA-18A 150 Super Cub agricultural; Piper J5A Cub Cruiser; Piper PA-20 Pacer; Piper PA-22-108 Colt; Piper PA-22-135 Tri-Pacer; Piper PA-22-150 Tri-Pacer; Piper PA-22-160 Tri-Pacer; Piper PA-24-180 Comanche; Piper PA-24-250 Comanche; Piper PA-25-235 Pawnee; Piper PA-28-151 Warrior; Piper PA-38-112 Tomahawk; Piper PA-23-250 Aztec; Piper PA-30 Twin Comanche; Piper PA-44-180 Seminole; Piper PA-34-200T Seneca II; Piper PA-34-220T Seneca III; Piper PA-22-125 Tri-Pacer; Piper PA-23 Apache 150; Piper PA-23-160 Apache; Piper PA-34-200 Seneca; Piper PA-39 Twin Comanche; Piper Aerostar 601P |
 | RANS | 4 | RANS S-19 Venterra; RANS S-20 Raven · 912; RANS S-21 Outbound · O-360; RANS S-7S Courier |
 | Sling | 6 | Sling HW · 916 VLA; Sling HW · tailwheel; Sling LSA; Sling TSi · 916; Sling 2; Sling 4 · Rotax 914 |
 | Sonex | 9 | Onex; Sonex · original; Sonex-B · AeroVee 80; Sonex Phoenix · high wing; SubSonex JSX-2; Waiex · original; Waiex-B · Jabiru 3300; Xenos · original; Xenos-B |
@@ -256,6 +258,7 @@ The engine manifest checks every requested existing engine, the added standard i
 - AeroVee Turbo · 100 hp (`aerovee-turbo`)
 - AeroVee · 80-hp reference (`aerovee`)
 - Austro AE300 · 168 hp (`ae300`)
+- Austro AE330 output shaft · 180 hp (`ae330`)
 - Continental A-65 · 65 hp (`a65`)
 - Continental A-75 · 75 hp (`a75`)
 - Continental C-125 · 125 hp (`c125`)
@@ -292,10 +295,12 @@ The engine manifest checks every requested existing engine, the added standard i
 - Continental O-470-L · 230 hp (`o470-l`)
 - Continental O-470-R · 230 hp (`o470-r`)
 - Continental O-470-U · 230 hp (`o470-u`)
+- Continental TSIO-360 Skymaster · 225 hp (`tsio360-225`)
 - Continental TSIO-360 · Seneca III · 220 hp (`tsio360-220`)
 - Continental TSIO-360-FB · Turbo Arrow rating · 200 hp (`tsio360-fb`)
 - Continental TSIO-360-LB · 210 hp (`tsio360-lb`)
 - Continental TSIO-360-MB · 210 hp (`tsio360-mb`)
+- Continental TSIO-520 Crusader · 250 hp (`tsio520-250`)
 - Continental TSIO-520 · 58P · 325 hp (`tsio520-325`)
 - Continental TSIO-520-BE · Malibu rating · 310 hp (`tsio520-be`)
 - Continental TSIO-520-D/DB · 285 hp (`tsio520-d`)
@@ -313,6 +318,7 @@ The engine manifest checks every requested existing engine, the added standard i
 - Jabiru GEN4 3300 · 120 hp (`jabiru3300`)
 - Jacobs R-755 reference · 300 hp (`jacobs300`)
 - Lycoming AEIO-360-H1B · 180 hp (`aeio360-h1b`)
+- Lycoming IO-320 Twin Comanche · 160 hp (`io320-160`)
 - Lycoming IO-360-A1A · 200 hp (`io360-a1a`)
 - Lycoming IO-360-A1A · RAJAY SE32WE / SA1411WE · 200 hp (`io360-a1a-rajay`)
 - Lycoming IO-360-A3B6D · 200 hp (`io360-a3b6d`)
@@ -332,6 +338,7 @@ The engine manifest checks every requested existing engine, the added standard i
 - Lycoming IO-540-D4A5 · 260 hp (`io540-d4a5`)
 - Lycoming IO-540-K1B5 · 300 hp (`io540-k1b5`)
 - Lycoming IO-540-K1G5D · 300 hp (`io540-k1g5d`)
+- Lycoming IO-540-S1A5 · Aerostar turbo · 290 hp (`io540-s1a5`)
 - Lycoming IO-540-V4A5 · 260 hp (`io540-v4a5`)
 - Lycoming IO-540-W1A5 · 235 hp (`io540-w1a5`)
 - Lycoming O-235 · Colt · 108 hp (`o235-108`)
@@ -366,6 +373,7 @@ The engine manifest checks every requested existing engine, the added standard i
 - Lycoming TIO-540-AH1A · 300 hp (`tio540-ah1a`)
 - Lycoming TIO-540-AJ1A · 310 hp (`tio540-aj1a`)
 - Lycoming TIO-540-AK1A · 235 hp (`tio540-ak1a`)
+- Lycoming TIO-541 Duke · 380 hp (`tio541-380`)
 - Lycoming TO-360-C1A6D · 210 hp (`to360-c1a6d`)
 - PBS TJ100 · turbojet (research only) (`tj100`)
 - Porsche PFM 3200 N03 · M20L reference · 217 hp (`porsche-pfm3200`)
@@ -385,6 +393,7 @@ The engine manifest checks every requested existing engine, the added standard i
 - Rotax 914 F/UL · 73.5-kW continuous (`rotax914`)
 - Rotax 915 iSc · 99-kW continuous (`rotax915`)
 - Rotax 916 iSc · 101-kW continuous (`rotax916`)
+- Thielert Centurion output shaft · 135 hp (`tae135`)
 - Titan X340 · 180-hp reference · 180 hp (`titan-x340`)
 - Titan X370 · 195-hp reference · 195 hp (`titan-x370`)
 - Turbotech TP-R150 · 104-kW maximum (`tpr150`)

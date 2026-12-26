@@ -35,7 +35,12 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # Parallel desktop and mobile sessions request chunks and fonts in bursts.
+    request_queue_size = 64
+
+
 if __name__ == '__main__':
-    server = ThreadingHTTPServer(('127.0.0.1', 4173), partial(Handler, directory=str(ROOT)))
+    server = PreviewServer(('127.0.0.1', 4173), partial(Handler, directory=str(ROOT)))
     print(f'Serving {ROOT} at http://127.0.0.1:4173{MOUNT}', flush=True)
     server.serve_forever()

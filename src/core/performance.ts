@@ -1,5 +1,11 @@
-import { propDefaults, propellers, propellerPoint } from "./propeller";
-import { atmosphereAt, casToTas, isa } from "./atmosphere";
+import { flapSetting, flapEffects, flapLimit } from "./flaps";
+import {
+  activeControls,
+  propDefaults,
+  propellers,
+  propellerPoint,
+} from "./propeller";
+import { windAt, atmosphereAt, casToTas, isa } from "./atmosphere";
 import { loading } from "./loading";
 import type {
   AeroModel,
@@ -9,10 +15,12 @@ import type {
   FlightPoint,
   Scenario,
 } from "./types";
-import { clamp, U } from "./units";
+import { clamp, safeNumericInput, U } from "./units";
 
 export function validateScenario(a: Aircraft, s: Scenario): string[] {
   const errors: string[] = [];
+  if (!flapSetting(s))
+    errors.push("Choose a flap position available on this airframe.");
   const finite = [
     s.altitudeM,
     s.emptyMassKg,
@@ -48,7 +56,7 @@ export function validateScenario(a: Aircraft, s: Scenario): string[] {
     ...Object.values(s.stationMasses),
     ...Object.values(s.stationArms),
   ];
-  if (!finite.every(Number.isFinite))
+  if (!finite.every(safeNumericInput))
     return ["Complete the numeric inputs before calculating."];
   if (
     s.emptyMassKg <= 0 ||
@@ -226,10 +234,11 @@ export function aeroModel(
     throw new Error(
       "The reference and efficiency assumptions do not produce a physical drag polar.",
     );
+  const flaps = flapEffects(s);
   return {
-    cd0: cd0 + (s.gearDown ? s.gearDragDelta : 0),
+    cd0: cd0 + flaps.drag + (s.gearDown ? s.gearDragDelta : 0),
     inducedK,
-    clMax: s.cleanCLMax,
+    clMax: flaps.clMax,
     aspectRatio,
     method:
       s.cd0Override === null
@@ -328,6 +337,13 @@ export function manifoldModel(e: Engine, at: Atmosphere, s: Scenario) {
     Math.min(1, (rpm * s.reductionRatio) / (0.95 * ratedRPM));
   return { limit, rpmFactor };
 }
+export function mixtureSettings(mixture: Scenario["mixture"]) {
+  return {
+    mixture,
+    bsfcLbHpHr: mixture === "rich" ? 0.6 : mixture === "power" ? 0.5 : 0.46,
+  };
+}
+
 export const hasMixtureControl = (e: Engine) =>
   (e.kind === "na" || e.kind === "turbo") &&
   !e.automaticFuelControl &&
@@ -388,12 +404,17 @@ export function requiredPower(
   const dragN = q * a.wingAreaM2 * (m.cd0 + m.inducedK * cl ** 2);
   return (dragN * speedMs) / efficiency;
 }
-export function speedLimit(a: Aircraft, at: Atmosphere) {
-  return a.vne
+export function flapSpeed(s: Scenario, at: Atmosphere) {
+  const limit = flapLimit(s);
+  return Number.isFinite(limit) ? casToTas(limit, at) : Infinity;
+}
+export function speedLimit(a: Aircraft, at: Atmosphere, s?: Scenario) {
+  const vne = a.vne
     ? a.vne.basis === "CAS"
       ? casToTas(a.vne.speedMs, at)
       : a.vne.speedMs
     : Infinity;
+  return s ? Math.min(vne, flapSpeed(s, at)) : vne;
 }
 export const modelSpeedBound = (at: Atmosphere) =>
   Math.min(400 * U.knot, 0.65 * at.soundSpeed);
@@ -421,7 +442,7 @@ export function flightPoint(
   const flow = count * fuelFlow(propeller.powerW, e, s);
   const reserveM3 = flow * s.reserveSeconds;
   const availableFuel = Math.max(0, s.fuelM3 - reserveM3);
-  const groundSpeed = speedMs + s.windMs;
+  const groundSpeed = speedMs + windAt(s, s.altitudeM);
   const excessW =
     count * propeller.thrustN * speedMs -
     requiredPower(speedMs, massKg, a, m, at, 1);
@@ -443,6 +464,7 @@ export function flightPoint(
       s.manualPowerW !== null
         ? s.manualPowerW / e.ratedPowerW
         : s.powerFraction,
+    aboveVfe: speedMs > flapSpeed(s, at) + 1e-6,
     aboveVne: speedMs > speedLimit(a, at) + 1e-6,
   };
 }
@@ -479,6 +501,22 @@ export function shaftSchedule(e: Engine, at: Atmosphere, s: Scenario) {
         : Math.min(s.powerFraction * e.ratedPowerW, maxSchedule);
   return { maximum, target, controls: s };
 }
+// Range optimization reads the wind at the scenario altitude. Move the
+// weather and the operating point together for each altitude chart sample.
+export function cruiseAtAltitude(
+  a: Aircraft,
+  e: Engine,
+  m: AeroModel,
+  massKg: number,
+  s: Scenario,
+  altitudeM: number,
+) {
+  return solveCruise(a, e, m, massKg, atmosphereAt(s.atmosphere, altitudeM), {
+    ...s,
+    altitudeM,
+  });
+}
+
 export function solveCruise(
   a: Aircraft,
   e: Engine,
@@ -486,6 +524,7 @@ export function solveCruise(
   massKg: number,
   at: Atmosphere,
   s: Scenario,
+  previousSpeed?: number,
 ): FlightPoint | null {
   const schedule = shaftSchedule(e, at, s);
   if (!schedule) return null;
@@ -496,13 +535,17 @@ export function solveCruise(
   if (low >= high) return null;
   if (s.objective === "range" || s.objective === "endurance") {
     let best: FlightPoint | null = null;
-    for (let fraction = 0.35; fraction <= 1.00001; fraction += 0.01) {
+    for (let percent = 35; percent <= 100; percent++) {
       const point = solveCruise(a, e, m, massKg, at, {
         ...s,
         objective: "selected",
-        powerFraction: fraction,
+        powerFraction: percent / 100,
       });
-      if (!point || (s.objective === "range" && point.specificRange <= 0))
+      if (
+        !point ||
+        point.aboveVfe ||
+        (s.objective === "range" && point.specificRange <= 0)
+      )
         continue;
       if (
         !best ||
@@ -520,6 +563,34 @@ export function solveCruise(
       propellerPoint(e, at, s, v, target, maximum, s.objective === "optimized")
         .thrustN *
       v;
+  function solution(root: number) {
+    return flightPoint(root, target, massKg, a, e, m, at, {
+      ...s,
+      powerFraction:
+        s.objective === "fast" ? target / e.ratedPowerW : s.powerFraction,
+    });
+  }
+  // During cruise the only changing quantity between steps is fuel mass.
+  // Follow the previous stable branch with a bracketed secant solve. If a
+  // propeller limit creates a discontinuity, fall back to the full search.
+  if (previousSpeed !== undefined) {
+    let left = Math.max(low, previousSpeed - 0.05),
+      right = Math.min(high, previousSpeed + 0.5);
+    let fl = balance(left),
+      fr = balance(right);
+    for (let i = 0; i < 10 && fl <= 0 && fr > 0; i++) {
+      const v = left - (fl * (right - left)) / (fr - fl);
+      const f = balance(v);
+      if (Math.abs(f) < 1e-6) return solution(v);
+      if (f > 0) {
+        right = v;
+        fr = f;
+      } else {
+        left = v;
+        fl = f;
+      }
+    }
+  }
   let root: number | null = null,
     prevV = low,
     prev = balance(low);
@@ -543,11 +614,7 @@ export function solveCruise(
     prevV = end;
   }
   if (root === null) return null;
-  return flightPoint(root, target, massKg, a, e, m, at, {
-    ...s,
-    powerFraction:
-      s.objective === "fast" ? target / e.ratedPowerW : s.powerFraction,
-  });
+  return solution(root);
 }
 // The independently fitted climb installation factor is retained. Propeller changes
 // scale useful power relative to the stock propeller at the same flight condition.
@@ -558,15 +625,16 @@ export function climbPower(
   s: Scenario,
   speed: number,
   stock: Engine = e,
+  requestedFraction = 1,
 ) {
   const maximum = availablePower(e, at, s);
   if (maximum === null) return null;
   const selected = propellerPoint(
     e,
     at,
-    s.objective === "controls" ? { ...s, propControl: "constant-speed" } : s,
+    activeControls(s),
     speed,
-    maximum,
+    maximum * requestedFraction,
     maximum,
   );
   const baseline = {
@@ -595,6 +663,7 @@ export function climbPower(
       ? (referencePower! * s.climbPowerFactor) / (reference.thrustN * speed)
       : 1;
   return {
+    propellerThrustN: selected.thrustN,
     usefulW: Math.min(
       0.94 * selected.powerW * (a.engineCount ?? 1),
       selected.thrustN * speed * installationScale * (a.engineCount ?? 1),
@@ -618,7 +687,7 @@ export function bestClimb(
   const start = (1.2 * stallEAS(massKg, a, m)) / Math.sqrt(at.densityRatio);
   for (
     let v = start;
-    v < Math.min(speedLimit(a, at), modelSpeedBound(at));
+    v < Math.min(speedLimit(a, at, s), modelSpeedBound(at));
     v += 0.5
   ) {
     const useful = climbPower(a, e, at, s, v, stock)!;
@@ -674,7 +743,7 @@ export function glide(
     (2 * massKg * U.g) / (at.density * a.wingAreaM2 * cl),
   );
   const ratio = 1 / (2 * Math.sqrt(m.cd0 * m.inducedK));
-  return { speedMs, ratio, sinkMs: speedMs / ratio }; // Clean polar only; no stopped/windmilling prop drag increment inferred.
+  return { speedMs, ratio, sinkMs: speedMs / ratio }; // Configured airframe polar without stopped or windmilling propeller drag.
 }
 export function turn(speedMs: number, bankDeg: number) {
   const angle = (bankDeg * Math.PI) / 180;
@@ -736,6 +805,10 @@ export function analyze(
     )
       warnings.push(
         "The propeller or engine limits delivered power at this setting.",
+      );
+    if (point?.aboveVfe)
+      warnings.push(
+        "Calculated TAS exceeds VFE for the selected flap position. Reduce power or retract the flaps.",
       );
     if (point?.aboveVne)
       warnings.push(

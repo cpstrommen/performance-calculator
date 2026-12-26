@@ -1,7 +1,5 @@
-import models from "../../data/models.json";
 import catalog from "../../data/propellers.json";
 import type {
-  Aircraft,
   Atmosphere,
   Engine,
   Propeller,
@@ -10,29 +8,23 @@ import type {
 } from "./types";
 import { clamp } from "./units";
 export const propellers = catalog as Propeller[];
-// Count catalog configurations, not fleet registrations. These break ties
-// and provide an engine-specific fallback for sparse application records.
-const pairings = new Map<string, number>();
-for (const a of models.aircraft) {
-  const key = a.engineId + ":" + a.defaultPropellerId;
-  pairings.set(key, (pairings.get(key) ?? 0) + 1);
+// RPM/MAP temporarily governs even a propeller whose catalog default is
+// fixed pitch. Use the active controls for comparisons, leaving the stock
+// installation untouched when fitting the airframe or climb correction.
+export function activeControls(s: Scenario): Scenario {
+  return s.objective === "controls" && s.propControl !== "constant-speed"
+    ? { ...s, propControl: "constant-speed" }
+    : s;
 }
-export function rankedPropellers(e: Engine, a: Aircraft) {
-  function priority(p: Propeller) {
-    if (p.id === e.preferredPropellerId) return 6;
-    if (p.engines.includes(e.id)) return p.aircraft.includes(a.id) ? 5 : 4;
-    if (count(p)) return 3;
-    if (p.id === a.defaultPropellerId) return 2;
-    return p.aircraft.includes(a.id) ? 1 : 0;
-  }
-  const count = (p: Propeller) => pairings.get(e.id + ":" + p.id) ?? 0;
-  return [...propellers].sort(
-    (p, q) =>
-      priority(q) - priority(p) ||
-      count(q) - count(p) ||
-      p.name.localeCompare(q.name),
-  );
+
+export function powerRequest(s: Scenario, powerFraction: number) {
+  return {
+    powerFraction,
+    objective: s.objective === "optimized" ? "optimized" : "selected",
+    propControl: activeControls(s).propControl,
+  } as const;
 }
+
 export function propDefaults(p: Propeller, e: Engine) {
   const ratio = e.reductionRatio ?? 1,
     rated = e.ratedRPM ?? 2700;
@@ -54,7 +46,8 @@ const cache = new Map<string, { ct: number; cp: number }[]>();
 const STEP = 0.05,
   NJ = 81,
   NB = 14;
-function element(p: Propeller, beta: number, j: number) {
+type Station = { radius: number; ct: number; cp: number; axial: number };
+function element(p: Propeller, beta: number, j: number, stations?: Station[]) {
   let induced = 0.05,
     thrust = 0,
     torque = 0;
@@ -81,8 +74,12 @@ function element(p: Propeller, beta: number, j: number) {
           chord *
           dr *
           p.blades;
-      thrust += q * (cl * Math.cos(phi) - cd * Math.sin(phi));
-      torque += q * (cl * Math.sin(phi) + cd * Math.cos(phi)) * r;
+      const dt = q * (cl * Math.cos(phi) - cd * Math.sin(phi));
+      const dq = q * (cl * Math.sin(phi) + cd * Math.cos(phi)) * r;
+      thrust += dt;
+      torque += dq;
+      if (iter === 13 && stations)
+        stations.push({ radius: 2 * r, ct: dt, cp: dq * 2 * Math.PI, axial });
     }
     const next =
       (-j + Math.sqrt(j * j + Math.max(0, (2 * thrust) / (Math.PI / 4)))) / 2;
@@ -90,6 +87,14 @@ function element(p: Propeller, beta: number, j: number) {
   }
   return { ct: thrust, cp: torque * 2 * Math.PI };
 }
+function interpolation(beta: number, j: number) {
+  const x = clamp(j / STEP, 0, NJ - 1.000001),
+    y = clamp(beta / 5, 0, NB - 1.000001),
+    ix = Math.floor(x),
+    iy = Math.floor(y);
+  return { ix, iy, tx: x - ix, ty: y - iy };
+}
+
 function coefficients(p: Propeller, beta: number, j: number) {
   if (j > 4) return { ct: 0, cp: 0 };
   const key = `${p.blades}/${p.chordRatio}`;
@@ -100,12 +105,7 @@ function coefficients(p: Propeller, beta: number, j: number) {
       for (let k = 0; k < NJ; k++) table.push(element(p, b * 5, k * STEP));
     cache.set(key, table);
   }
-  const x = clamp(j / STEP, 0, NJ - 1.000001),
-    y = clamp(beta / 5, 0, NB - 1.000001),
-    ix = Math.floor(x),
-    iy = Math.floor(y),
-    tx = x - ix,
-    ty = y - iy;
+  const { ix, iy, tx, ty } = interpolation(beta, j);
   const lerp = (k: "ct" | "cp") =>
     (1 - ty) *
       ((1 - tx) * table![iy * NJ + ix][k] + tx * table![iy * NJ + ix + 1][k]) +
@@ -261,4 +261,38 @@ export function propellerPoint(
     ...evaluate(rpm, (lo + hi) / 2),
     state: rpm < s.propRPM ? "RPM limit" : "Governing",
   };
+}
+
+// Interpolate the same four map nodes as the operating-point solver. Distribute
+// the installation correction and efficiency cap over each annular contribution.
+export function bladeDistribution(
+  s: Scenario,
+  at: Atmosphere,
+  point: PropellerPoint,
+) {
+  const p = propellers.find((row) => row.id === s.propellerId)!;
+  if (point.advanceRatio > 4 || !(point.rpm > 0)) return [];
+  const { ix, iy, tx, ty } = interpolation(point.pitchDeg, point.advanceRatio);
+  const nodes = [0, 1, 2, 3].map((k) => {
+    const x = k % 2,
+      y = Math.floor(k / 2);
+    const stations: Station[] = [];
+    element(p, (iy + y) * 5, (ix + x) * STEP, stations);
+    return { stations, weight: (x ? tx : 1 - tx) * (y ? ty : 1 - ty) };
+  });
+  const { ct, cp } = coefficients(p, point.pitchDeg, point.advanceRatio);
+  const nd = (point.rpm / 60) * s.propDiameterM;
+  return nodes[0].stations.map(({ radius }, i) => {
+    const mean = (key: keyof Station) =>
+      nodes.reduce((sum, n) => sum + n.weight * n.stations[i][key], 0);
+    return {
+      radius,
+      thrustN: ct > 0 ? (mean("ct") * point.thrustN) / ct : 0,
+      torqueNm:
+        cp > 0
+          ? (mean("cp") * point.powerW) / ((cp * 2 * Math.PI * point.rpm) / 60)
+          : 0,
+      mach: (nd * Math.hypot(mean("axial"), Math.PI * radius)) / at.soundSpeed,
+    };
+  });
 }

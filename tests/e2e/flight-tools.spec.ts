@@ -86,7 +86,7 @@ test("shades each visible profile between its minimum and maximum on every speed
 test("air-data calculator transfers the solved condition to both charts and preserves it on refresh", async ({
   page,
 }) => {
-  await navigate(page, "Calculator");
+  await navigate(page, "Calculators");
   await expect(page.locator(".sidebar")).toHaveCount(0);
   await expect(page.getByTestId("airdata-status")).toContainText("All values");
   await expect(page.getByTestId("airdata-massFlux")).toHaveAttribute(
@@ -108,7 +108,7 @@ test("air-data calculator transfers the solved condition to both charts and pres
   await expect(
     page.getByLabel("Inspect pressure altitude", { exact: true }),
   ).toHaveValue("35000");
-  await navigate(page, "Calculator");
+  await navigate(page, "Calculators");
   await page
     .getByRole("button", { name: "Show in Icing", exact: true })
     .click();
@@ -129,7 +129,7 @@ test("air-data calculator transfers the solved condition to both charts and pres
 test("accepts non-ISA input combinations, rejects conflicts and transfers the actual temperature", async ({
   page,
 }) => {
-  await navigate(page, "Calculator");
+  await navigate(page, "Calculators");
   await page.getByRole("button", { name: "Clear inputs", exact: true }).click();
   await page.getByLabel("Assume ISA", { exact: true }).uncheck();
   await page.getByTestId("airdata-ktas").fill("350");
@@ -247,7 +247,7 @@ test("new tabs fit both themes and remain usable with storage unavailable", asyn
       });
   });
   await page.reload();
-  for (const name of ["Envelope", "Icing", "Calculator"]) {
+  for (const name of ["Envelope", "Icing", "Calculators"]) {
     await navigate(page, name);
     expect(
       await page.evaluate(
@@ -298,7 +298,7 @@ test("keeps both Appendix D intervals shaded and inspectable", async ({
 test("converts air flux and mixed-unit inputs, chart points and icing distances without changing the solution", async ({
   page,
 }) => {
-  await navigate(page, "Calculator");
+  await navigate(page, "Calculators");
   const field = (name: string) => page.getByTestId("airdata-" + name);
   const units = async (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
@@ -476,7 +476,7 @@ test("transfers scenario cruise and the full trip and shows actual loading endpo
 test("converts saved Aviation flux per square inch exactly once", async ({
   page,
 }) => {
-  await navigate(page, "Calculator");
+  await navigate(page, "Calculators");
   await page.evaluate(() => {
     const key = "aerfec.flight-tools.v1";
     const saved = JSON.parse(localStorage.getItem(key)!);
@@ -807,7 +807,7 @@ test("shares the speed axis and preserves a supersonic inspection across convers
 test("edits a calculator handoff in either inspector and recalculates the plotted point", async ({
   page,
 }) => {
-  await navigate(page, "Calculator");
+  await navigate(page, "Calculators");
   await page.getByRole("button", { name: "Show in Icing" }).click();
   const field = (key: string) => page.getByTestId("airdata-" + key);
   await expect(
@@ -827,7 +827,7 @@ test("edits a calculator handoff in either inspector and recalculates the plotte
   expect(Number(await field("tat").inputValue())).toBeLessThan(tat);
   await field("massFlux").fill("25");
   await expect(field("ktas")).toHaveAttribute("data-value-kind", "calculated");
-  await navigate(page, "Calculator");
+  await navigate(page, "Calculators");
   await expect(field("massFlux")).toHaveValue("25");
   await navigate(page, "Envelope");
   await page.getByRole("button", { name: "Clear inputs" }).click();

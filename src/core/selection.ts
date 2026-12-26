@@ -1,7 +1,31 @@
-import type { Aircraft, Engine, Scenario } from "./types";
-import { rankedPropellers, propDefaults } from "./propeller";
+import models from "../../data/models.json";
+import type { Propeller, Aircraft, Engine, Scenario } from "./types";
+import { propellers, propDefaults } from "./propeller";
 import { tripDefaults } from "./mission";
 import { analyze, pressureDefaults, piston } from "./performance";
+// Count catalog configurations, not fleet registrations. These break ties
+// and provide an engine-specific fallback for sparse application records.
+const pairings = new Map<string, number>();
+for (const a of models.aircraft) {
+  const key = a.engineId + ":" + a.defaultPropellerId;
+  pairings.set(key, (pairings.get(key) ?? 0) + 1);
+}
+export function rankedPropellers(e: Engine, a: Aircraft) {
+  function priority(p: Propeller) {
+    if (p.id === e.preferredPropellerId) return 6;
+    if (p.engines.includes(e.id)) return p.aircraft.includes(a.id) ? 5 : 4;
+    if (count(p)) return 3;
+    if (p.id === a.defaultPropellerId) return 2;
+    return p.aircraft.includes(a.id) ? 1 : 0;
+  }
+  const count = (p: Propeller) => pairings.get(e.id + ":" + p.id) ?? 0;
+  return [...propellers].sort(
+    (p, q) =>
+      priority(q) - priority(p) ||
+      count(q) - count(p) ||
+      p.name.localeCompare(q.name),
+  );
+}
 export const engineCategories = [
   "Opposed NA",
   "Opposed Turbo",
