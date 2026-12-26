@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.24.1",
+  "version": "2026.12.25.1",
   "aircraft": [
     {
       "id": "rv-7",
@@ -20765,6 +20765,2121 @@
       "cd0Default": 0.034,
       "loadingBasis": "chord-reference",
       "retractableGear": false
+    },
+    {
+      "id": "c310",
+      "name": "Cessna 310",
+      "family": "Cessna",
+      "description": "Cessna / 5 seats",
+      "engineId": "o470-g",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 10.972800000000001,
+      "maxMassKg": 2086.524902,
+      "exampleEmptyMassKg": 1292.7382545,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3704166666666666,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3407833333333333
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3704166666666666
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2594166666666664
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.6298333333333335
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.22224999999999995,
+          "aftM": 0.5185833333333333
+        },
+        {
+          "massKg": 2086.524902,
+          "forwardM": 0.22224999999999995,
+          "aftM": 0.5185833333333333
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_179",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310c",
+      "name": "Cessna 310C",
+      "family": "Cessna",
+      "description": "Cessna / 5 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 10.972800000000001,
+      "maxMassKg": 2190.8511471,
+      "exampleEmptyMassKg": 1417.47615625,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3704166666666666,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3407833333333333
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3704166666666666
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2594166666666664
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.6298333333333335
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.22224999999999995,
+          "aftM": 0.5185833333333333
+        },
+        {
+          "massKg": 2190.8511471,
+          "forwardM": 0.22224999999999995,
+          "aftM": 0.5185833333333333
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "C310_TCDS",
+        "RU_175",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. 310K series empty mass proxy."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310d",
+      "name": "Cessna 310D",
+      "family": "Cessna",
+      "description": "Cessna / 5 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 10.972800000000001,
+      "maxMassKg": 2190.8511471,
+      "exampleEmptyMassKg": 1417.47615625,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3704166666666666,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3407833333333333
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3704166666666666
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2594166666666664
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.6298333333333335
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.22224999999999995,
+          "aftM": 0.5185833333333333
+        },
+        {
+          "massKg": 2190.8511471,
+          "forwardM": 0.22224999999999995,
+          "aftM": 0.5185833333333333
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "C310_TCDS",
+        "RU_175",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. 310K series empty mass proxy."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310i",
+      "name": "Cessna 310I",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 11.253216000000002,
+      "maxMassKg": 2313.3210870000003,
+      "exampleEmptyMassKg": 1403.41479278,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3611863488624052,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3322914409534128
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3611863488624052
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2280335861321776
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.589219934994583
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        },
+        {
+          "massKg": 2313.3210870000003,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_176",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310j",
+      "name": "Cessna 310J",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 11.253216000000002,
+      "maxMassKg": 2313.3210870000003,
+      "exampleEmptyMassKg": 1403.41479278,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3611863488624052,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3322914409534128
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3611863488624052
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2280335861321776
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.589219934994583
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        },
+        {
+          "massKg": 2313.3210870000003,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_176",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310k",
+      "name": "Cessna 310K",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 11.253216000000002,
+      "maxMassKg": 2358.680324,
+      "exampleEmptyMassKg": 1417.47615625,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3611863488624052,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3322914409534128
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3611863488624052
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2280335861321776
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.589219934994583
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        },
+        {
+          "massKg": 2358.680324,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_175",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310l",
+      "name": "Cessna 310L",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 11.253216000000002,
+      "maxMassKg": 2358.680324,
+      "exampleEmptyMassKg": 1417.47615625,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3611863488624052,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3322914409534128
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3611863488624052
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2280335861321776
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.589219934994583
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        },
+        {
+          "massKg": 2358.680324,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_175",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310n",
+      "name": "Cessna 310N",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 11.253216000000002,
+      "maxMassKg": 2358.680324,
+      "exampleEmptyMassKg": 1417.47615625,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3611863488624052,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3322914409534128
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3611863488624052
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2280335861321776
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.589219934994583
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        },
+        {
+          "massKg": 2358.680324,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_175",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c310p",
+      "name": "Cessna 310P",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 11.253216000000002,
+      "maxMassKg": 2358.680324,
+      "exampleEmptyMassKg": 1437.8878129,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3611863488624052,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3322914409534128
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3611863488624052
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2280335861321776
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.589219934994583
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        },
+        {
+          "massKg": 2358.680324,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_174",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c340",
+      "name": "Cessna 340",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "tsio520-p",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 17.094159360000003,
+      "spanM": 11.606784,
+      "maxMassKg": 2710.2144107500003,
+      "exampleEmptyMassKg": 1691.8995401000002,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3681932773109244,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.33873781512605045
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3681932773109244
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.251857142857143
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.6200504201680674
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.22091596638655464,
+          "aftM": 0.5154705882352941
+        },
+        {
+          "massKg": 2710.2144107500003,
+          "forwardM": 0.22091596638655464,
+          "aftM": 0.5154705882352941
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_164",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "ct310r",
+      "name": "Cessna T310R",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "tsio520-r",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.258032000000004,
+      "spanM": 11.253216000000002,
+      "maxMassKg": 2494.7580350000003,
+      "exampleEmptyMassKg": 1688.72439351,
+      "fuelCapacityM3": 0.386112001968,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3611863488624052,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3322914409534128
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3611863488624052
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2280335861321776
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.589219934994583
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        },
+        {
+          "massKg": 2494.7580350000003,
+          "forwardM": 0.21671180931744313,
+          "aftM": 0.5056608884073672
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_169",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c402c",
+      "name": "Cessna 402C",
+      "family": "Cessna",
+      "description": "Cessna / 10 seats",
+      "engineId": "tsio520-325",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 20.977506432000002,
+      "spanM": 13.450824,
+      "maxMassKg": 3107.1077345000003,
+      "exampleEmptyMassKg": 1922.32446406,
+      "fuelCapacityM3": 0.806292709992,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.38989259007477906,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3587011828687967
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.38989259007477906
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3256348062542487
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.7155273963290278
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.23393555404486743,
+          "aftM": 0.5458496261046906
+        },
+        {
+          "massKg": 3107.1077345000003,
+          "forwardM": 0.23393555404486743,
+          "aftM": 0.5458496261046906
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_159",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "ct337g",
+      "name": "Cessna T337G Skymaster",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "tsio360-225",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.67351104,
+      "spanM": 11.643360000000001,
+      "maxMassKg": 2131.8841390000002,
+      "exampleEmptyMassKg": 1444.23810608,
+      "fuelCapacityM3": 0.5678117676000001,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4009476439790576,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36887183246073296
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4009476439790576
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3632219895287956
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.7641696335078534
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24056858638743453,
+          "aftM": 0.5613267015706805
+        },
+        {
+          "massKg": 2131.8841390000002,
+          "forwardM": 0.24056858638743453,
+          "aftM": 0.5613267015706805
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_181",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. Centerline thrust. Uses the pressurized G-P series reference."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c337g",
+      "name": "Cessna 337G Skymaster",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io360-cb",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.67351104,
+      "spanM": 11.643360000000001,
+      "maxMassKg": 2100.1326731,
+      "exampleEmptyMassKg": 1326.75768225,
+      "fuelCapacityM3": 0.34068706056000003,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4009476439790576,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36887183246073296
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4009476439790576
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3632219895287956
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.7641696335078534
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24056858638743453,
+          "aftM": 0.5613267015706805
+        },
+        {
+          "massKg": 2100.1326731,
+          "forwardM": 0.24056858638743453,
+          "aftM": 0.5613267015706805
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_187",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c337a",
+      "name": "Cessna 337A Skymaster",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "io360-cb",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.67351104,
+      "spanM": 11.643360000000001,
+      "maxMassKg": 1905.087954,
+      "exampleEmptyMassKg": 1186.14404755,
+      "fuelCapacityM3": 0.352043295912,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4009476439790576,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36887183246073296
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4009476439790576
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3632219895287956
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.7641696335078534
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24056858638743453,
+          "aftM": 0.5613267015706805
+        },
+        {
+          "massKg": 1905.087954,
+          "forwardM": 0.24056858638743453,
+          "aftM": 0.5613267015706805
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_193",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "ct303",
+      "name": "Cessna T303 Crusader",
+      "family": "Cessna",
+      "description": "Cessna / 6 seats",
+      "engineId": "tsio520-250",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 17.632996992000002,
+      "spanM": 11.91768,
+      "maxMassKg": 2267.96185,
+      "exampleEmptyMassKg": 1499.12278285,
+      "fuelCapacityM3": 0.58673882652,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3698915601023018,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3403002352941176
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3698915601023018
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.257631304347826
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.6275228644501278
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.22193493606138104,
+          "aftM": 0.5178481841432224
+        },
+        {
+          "massKg": 2267.96185,
+          "forwardM": 0.22193493606138104,
+          "aftM": 0.5178481841432224
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_180",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "b60",
+      "name": "Beechcraft B60 Duke",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 6 seats",
+      "engineId": "tio541-380",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 19.695444480000003,
+      "spanM": 11.9634,
+      "maxMassKg": 3073.0883067500004,
+      "exampleEmptyMassKg": 2007.14623725,
+      "fuelCapacityM3": 0.537528473328,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.41157707006369426,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3786509044585987
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.41157707006369426
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3993620382165604
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.8109391082802548
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24694624203821655,
+          "aftM": 0.5762078980891719
+        },
+        {
+          "massKg": 3073.0883067500004,
+          "forwardM": 0.24694624203821655,
+          "aftM": 0.5762078980891719
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_63",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "c55",
+      "name": "Beechcraft Baron C55",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 6 seats",
+      "engineId": "io520-bb",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.506285568000003,
+      "spanM": 11.530584,
+      "maxMassKg": 2404.039561,
+      "exampleEmptyMassKg": 1394.79653775,
+      "fuelCapacityM3": 0.42396611980800003,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4012434575733545,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36914398096748613
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4012434575733545
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3642277557494051
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.76547121332276
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        },
+        {
+          "massKg": 2404.039561,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_86",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.03,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "d55",
+      "name": "Beechcraft Baron D55",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 6 seats",
+      "engineId": "io520-bb",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.506285568000003,
+      "spanM": 11.530584,
+      "maxMassKg": 2404.039561,
+      "exampleEmptyMassKg": 1394.79653775,
+      "fuelCapacityM3": 0.42396611980800003,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4012434575733545,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36914398096748613
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4012434575733545
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3642277557494051
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.76547121332276
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        },
+        {
+          "massKg": 2404.039561,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_86",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.03,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "a55",
+      "name": "Beechcraft Baron A55",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 6 seats",
+      "engineId": "io470-n",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.506285568000003,
+      "spanM": 11.530584,
+      "maxMassKg": 2213.5307656,
+      "exampleEmptyMassKg": 1342.6334152000002,
+      "fuelCapacityM3": 0.42396611980800003,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4012434575733545,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36914398096748613
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4012434575733545
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3642277557494051
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.76547121332276
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        },
+        {
+          "massKg": 2213.5307656,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_89",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.03,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "baron58tc",
+      "name": "Beechcraft Baron 58TC",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 6 seats",
+      "engineId": "tsio520-325",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.506285568000003,
+      "spanM": 11.530584,
+      "maxMassKg": 2812.2726940000002,
+      "exampleEmptyMassKg": 1718.20789756,
+      "fuelCapacityM3": 0.6283783561440001,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4012434575733545,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36914398096748613
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4012434575733545
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3642277557494051
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.76547121332276
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        },
+        {
+          "massKg": 2812.2726940000002,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_79",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.03,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "be76",
+      "name": "Beechcraft 76 Duchess",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 4 seats",
+      "engineId": "o360-a1a",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.81545024,
+      "spanM": 11.5824,
+      "maxMassKg": 1769.0102430000002,
+      "exampleEmptyMassKg": 1115.8372302,
+      "fuelCapacityM3": 0.3785411784,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.36295263157894736,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3339164210526316
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.36295263157894736
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.234038947368421
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.5969915789473688
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.21777157894736843,
+          "aftM": 0.5081336842105263
+        },
+        {
+          "massKg": 1769.0102430000002,
+          "forwardM": 0.21777157894736843,
+          "aftM": 0.5081336842105263
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_94",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "be95",
+      "name": "Beechcraft 95 Travel Air",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 4 seats",
+      "engineId": "o360-a1a",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.506285568000003,
+      "spanM": 11.530584,
+      "maxMassKg": 1859.7287170000002,
+      "exampleEmptyMassKg": 1195.2158949500001,
+      "fuelCapacityM3": 0.30283294272,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4012434575733545,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36914398096748613
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4012434575733545
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3642277557494051
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.76547121332276
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        },
+        {
+          "massKg": 1859.7287170000002,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_93",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "d95a",
+      "name": "Beechcraft D95A Travel Air",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 4 seats",
+      "engineId": "io360-b1e",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.506285568000003,
+      "spanM": 11.530584,
+      "maxMassKg": 1905.087954,
+      "exampleEmptyMassKg": 1195.2158949500001,
+      "fuelCapacityM3": 0.30283294272,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4012434575733545,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36914398096748613
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4012434575733545
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3642277557494051
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.76547121332276
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        },
+        {
+          "massKg": 1905.087954,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_92",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.033,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "g58",
+      "name": "Beechcraft Baron G58",
+      "family": "Beechcraft",
+      "description": "Beechcraft / 6 seats",
+      "engineId": "io550-b",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 18.506285568000003,
+      "spanM": 11.530584,
+      "maxMassKg": 2494.7580350000003,
+      "exampleEmptyMassKg": 1798.4937470500001,
+      "fuelCapacityM3": 0.7343698860960001,
+      "fuelBasis": "usable",
+      "fuelArmM": 0.4012434575733545,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.36914398096748613
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4012434575733545
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3642277557494051
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.76547121332276
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        },
+        {
+          "massKg": 2494.7580350000003,
+          "forwardM": 0.24074607454401267,
+          "aftM": 0.5617408406026962
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "G58_CARD",
+        "G58_SPEC",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.03,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "pa23",
+      "name": "Piper PA-23 Apache 150",
+      "family": "Piper",
+      "description": "Piper / 4 seats",
+      "engineId": "o320-a1a",
+      "propeller": "Hartzell blended airfoil · 2 blades",
+      "wingAreaM2": 19.32383232,
+      "spanM": 11.277600000000001,
+      "maxMassKg": 1587.5732950000001,
+      "exampleEmptyMassKg": 988.8313666,
+      "fuelCapacityM3": 0.272549648448,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4283675675675676,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3940981621621622
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4283675675675676
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.4564497297297299
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.8848172972972974
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.2570205405405406,
+          "aftM": 0.5997145945945945
+        },
+        {
+          "massKg": 1587.5732950000001,
+          "forwardM": 0.2570205405405406,
+          "aftM": 0.5997145945945945
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_399",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "hartzell-blended",
+      "cd0Default": 0.035,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "pa23-160",
+      "name": "Piper PA-23-160 Apache",
+      "family": "Piper",
+      "description": "Piper / 4 seats",
+      "engineId": "o320-b2b",
+      "propeller": "Hartzell blended airfoil · 2 blades",
+      "wingAreaM2": 19.32383232,
+      "spanM": 11.277600000000001,
+      "maxMassKg": 1723.651006,
+      "exampleEmptyMassKg": 1011.5109851000001,
+      "fuelCapacityM3": 0.272549648448,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.4283675675675676,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.3940981621621622
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.4283675675675676
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.4564497297297299
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.8848172972972974
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.2570205405405406,
+          "aftM": 0.5997145945945945
+        },
+        {
+          "massKg": 1723.651006,
+          "forwardM": 0.2570205405405406,
+          "aftM": 0.5997145945945945
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_398",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "hartzell-blended",
+      "cd0Default": 0.035,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "pa34-200",
+      "name": "Piper PA-34-200 Seneca",
+      "family": "Piper",
+      "description": "Piper / 6 seats",
+      "engineId": "io360-a1a",
+      "propeller": "Hartzell blended airfoil · 2 blades",
+      "wingAreaM2": 19.388864448,
+      "spanM": 11.862816,
+      "maxMassKg": 1814.36948,
+      "exampleEmptyMassKg": 1172.98986882,
+      "fuelCapacityM3": 0.3785411784,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.40860585817060635,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.37591738951695786
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.40860585817060635
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.3892599177800615
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.797865775950668
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.2451635149023638,
+          "aftM": 0.5720482014388488
+        },
+        {
+          "massKg": 1814.36948,
+          "forwardM": 0.2451635149023638,
+          "aftM": 0.5720482014388488
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_388",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "hartzell-blended",
+      "cd0Default": 0.035,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "pa39",
+      "name": "Piper PA-39 Twin Comanche",
+      "family": "Piper",
+      "description": "Piper / 4 seats",
+      "engineId": "io320-160",
+      "propeller": "Hartzell blended airfoil · 2 blades",
+      "wingAreaM2": 16.536741120000002,
+      "spanM": 10.972800000000001,
+      "maxMassKg": 1632.932532,
+      "exampleEmptyMassKg": 1029.6546799,
+      "fuelCapacityM3": 0.34068706056000003,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.3767666666666667,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.34662533333333334
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3767666666666667
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2810066666666666
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.6577733333333335
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.22606,
+          "aftM": 0.5274733333333332
+        },
+        {
+          "massKg": 1632.932532,
+          "forwardM": 0.22606,
+          "aftM": 0.5274733333333332
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "RU_392",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "hartzell-blended",
+      "cd0Default": 0.027,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "pa601p",
+      "name": "Piper Aerostar 601P",
+      "family": "Piper",
+      "description": "Piper / 6 seats",
+      "engineId": "io540-s1a5",
+      "propeller": "MTV-14-B-C-F / CF195-30 · 4 blades",
+      "wingAreaM2": 16.536741120000002,
+      "spanM": 11.177016000000002,
+      "maxMassKg": 2721.55422,
+      "exampleEmptyMassKg": 1814.36948,
+      "fuelCapacityM3": 0.626485650252,
+      "fuelBasis": "usable",
+      "fuelArmM": 0.36988273793291515,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.340292118898282
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.36988273793291515
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.2576013089719116
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.627484046904827
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.2219296427597491,
+          "aftM": 0.5178358331060812
+        },
+        {
+          "massKg": 2721.55422,
+          "forwardM": 0.2219296427597491,
+          "aftM": 0.5178358331060812
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "601P_SERIES",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv14-195-4",
+      "cd0Default": 0.026,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "da42",
+      "name": "Diamond DA42 Twin Star",
+      "family": "Diamond",
+      "description": "Diamond / 4 seats",
+      "engineId": "tae135",
+      "propeller": "MTV-9-B-C/C188-18b · 3 blades",
+      "wingAreaM2": 16.462418688,
+      "spanM": 13.563600000000001,
+      "maxMassKg": 1784.88597595,
+      "exampleEmptyMassKg": 1247.3790175000001,
+      "fuelCapacityM3": 0.1892705892,
+      "fuelBasis": "usable",
+      "fuelArmM": 0.30343011235955053,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.27915570337078655
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.30343011235955053
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.0316623820224717
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.3350924943820224
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.18205806741573033,
+          "aftM": 0.42480215730337073
+        },
+        {
+          "massKg": 1784.88597595,
+          "forwardM": 0.18205806741573033,
+          "aftM": 0.42480215730337073
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "DA42_ORIG",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv9-188",
+      "cd0Default": 0.025,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "da42ng",
+      "name": "Diamond DA42 NG",
+      "family": "Diamond",
+      "description": "Diamond / 4 seats",
+      "engineId": "ae300",
+      "propeller": "MTV-9-B-C/C188-18b · 3 blades",
+      "wingAreaM2": 16.462418688,
+      "spanM": 13.563600000000001,
+      "maxMassKg": 1998.98157459,
+      "exampleEmptyMassKg": 1420.1977104700002,
+      "fuelCapacityM3": 0.2892054602976,
+      "fuelBasis": "capacity",
+      "fuelArmM": 0.30343011235955053,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.27915570337078655
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.30343011235955053
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.0316623820224717
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.3350924943820224
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.18205806741573033,
+          "aftM": 0.42480215730337073
+        },
+        {
+          "massKg": 1998.98157459,
+          "forwardM": 0.18205806741573033,
+          "aftM": 0.42480215730337073
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "DA42_VI",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. DA42-VI mass and extended tank basis."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv9-188",
+      "cd0Default": 0.025,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
+    },
+    {
+      "id": "da62",
+      "name": "Diamond DA62",
+      "family": "Diamond",
+      "description": "Diamond / 7 seats",
+      "engineId": "ae330",
+      "propeller": "MTV-9-B-C/C188-18b · 3 blades",
+      "wingAreaM2": 17.493642432,
+      "spanM": 14.56944,
+      "maxMassKg": 2300.16690827,
+      "exampleEmptyMassKg": 1598.00591951,
+      "fuelCapacityM3": 0.32705957813760006,
+      "fuelBasis": "usable",
+      "fuelArmM": 0.3001769874476988,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "armM": 0.2761628284518829
+        },
+        {
+          "id": "passenger",
+          "name": "Passenger",
+          "armM": 0.3001769874476988
+        },
+        {
+          "id": "rear",
+          "name": "Rear occupants",
+          "armM": 1.020601757322176
+        },
+        {
+          "id": "baggage",
+          "name": "Baggage",
+          "armM": 1.3207787447698747
+        }
+      ],
+      "cgEnvelope": [
+        {
+          "massKg": 0.0,
+          "forwardM": 0.18010619246861928,
+          "aftM": 0.42024778242677824
+        },
+        {
+          "massKg": 2300.16690827,
+          "forwardM": 0.18010619246861928,
+          "aftM": 0.42024778242677824
+        }
+      ],
+      "datum": "Wing-chord leading-edge coordinate reference.",
+      "gearMomentKgM": 0.0,
+      "sources": [
+        "DA62_SPEC",
+        "FAA_FLEET"
+      ],
+      "notes": [
+        "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+      ],
+      "reference": null,
+      "defaultPropellerId": "mtv9-188",
+      "cd0Default": 0.026,
+      "loadingBasis": "chord-reference",
+      "engineCount": 2,
+      "retractableGear": true
     }
   ],
   "engines": [
@@ -22965,6 +25080,119 @@
       "fuelDensityKgM3": 718.9585639013798,
       "ratedRPM": 2850,
       "reductionRatio": 1
+    },
+    {
+      "id": "ae330",
+      "name": "Austro AE330 output shaft · 180 hp",
+      "ratedPowerW": 134225.97688480865,
+      "kind": "turbo",
+      "sources": [
+        "DA62_SPEC"
+      ],
+      "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons.",
+      "category": "Electronic Ignition (Rotax et al)",
+      "defaultBSFC": 0.38,
+      "fuelDensityKgM3": 800,
+      "ratedRPM": 2300,
+      "reductionRatio": 1,
+      "criticalAltitudeM": 3048,
+      "automaticFuelControl": true
+    },
+    {
+      "id": "tae135",
+      "name": "Thielert Centurion output shaft · 135 hp",
+      "ratedPowerW": 100669.48266360648,
+      "kind": "turbo",
+      "sources": [
+        "DA42_ORIG"
+      ],
+      "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons.",
+      "category": "Electronic Ignition (Rotax et al)",
+      "defaultBSFC": 0.38,
+      "fuelDensityKgM3": 800,
+      "ratedRPM": 2300,
+      "reductionRatio": 1,
+      "criticalAltitudeM": 3048,
+      "automaticFuelControl": true
+    },
+    {
+      "id": "tio541-380",
+      "name": "Lycoming TIO-541 Duke · 380 hp",
+      "ratedPowerW": 283365.9512012627,
+      "kind": "turbo",
+      "sources": [
+        "RU_63"
+      ],
+      "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons.",
+      "category": "Opposed Turbo",
+      "defaultBSFC": 0.47,
+      "fuelDensityKgM3": 718.9585639013798,
+      "ratedRPM": 2900,
+      "reductionRatio": 1,
+      "criticalAltitudeM": 4876.8
+    },
+    {
+      "id": "tsio520-250",
+      "name": "Continental TSIO-520 Crusader · 250 hp",
+      "ratedPowerW": 186424.96789556756,
+      "kind": "turbo",
+      "sources": [
+        "RU_180"
+      ],
+      "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons.",
+      "category": "Opposed Turbo",
+      "defaultBSFC": 0.47,
+      "fuelDensityKgM3": 718.9585639013798,
+      "ratedRPM": 2400,
+      "reductionRatio": 1,
+      "criticalAltitudeM": 4876.8
+    },
+    {
+      "id": "tsio360-225",
+      "name": "Continental TSIO-360 Skymaster · 225 hp",
+      "ratedPowerW": 167782.4711060108,
+      "kind": "turbo",
+      "sources": [
+        "RU_181"
+      ],
+      "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons.",
+      "category": "Opposed Turbo",
+      "defaultBSFC": 0.47,
+      "fuelDensityKgM3": 718.9585639013798,
+      "ratedRPM": 2800,
+      "reductionRatio": 1,
+      "criticalAltitudeM": 4876.8
+    },
+    {
+      "id": "io540-s1a5",
+      "name": "Lycoming IO-540-S1A5 · Aerostar turbo · 290 hp",
+      "ratedPowerW": 216252.96275885837,
+      "kind": "turbo",
+      "sources": [
+        "601P_SERIES"
+      ],
+      "notes": "Turbo-normalized installation. Critical altitude and fuel consumption use a class model.",
+      "category": "Opposed Turbo",
+      "defaultBSFC": 0.47,
+      "fuelDensityKgM3": 718.9585639013798,
+      "ratedRPM": 2575,
+      "reductionRatio": 1,
+      "criticalAltitudeM": 4876.8
+    },
+    {
+      "id": "io320-160",
+      "name": "Lycoming IO-320 Twin Comanche · 160 hp",
+      "ratedPowerW": 119311.97945316324,
+      "kind": "na",
+      "sources": [
+        "RU_392"
+      ],
+      "notes": "Installed power class with representative shaft speed.",
+      "category": "Opposed NA",
+      "defaultBSFC": 0.47,
+      "fuelDensityKgM3": 718.9585639013798,
+      "ratedRPM": 2700,
+      "reductionRatio": 1
     }
   ],
   "benchmarks": [
@@ -23049,5 +25277,1103 @@
       "source": "CESSNA_172_POH",
       "locator": "Fig. 5-7, standard atmosphere, 2550 lb"
     }
-  ]
+  ],
+  "sources": {
+    "VANS_BROCHURE": {
+      "title": "Van's RV-3 through RV-9 comparison brochure, July 2025",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2022/10/RV-3-9-Brochure-JUL_2025.pdf"
+    },
+    "KITFOX_BROCHURE": {
+      "title": "Kitfox brochure, Rev. H, June 30 2025",
+      "url": "https://kitfoxaircraft.com/wp-content/uploads/Kitfox-Brochure-Rev-H-6-30-25-sm.pdf"
+    },
+    "MAULE_BROCHURE": {
+      "title": "Maule 2025 aircraft brochure",
+      "url": "https://mauleairinc.com/wp-content/uploads/2025/02/Maule-Brochure-2025-SMALL-NEW.pdf"
+    },
+    "RANS_BROCHURE": {
+      "title": "RANS aircraft brochure / S-21 material",
+      "url": "https://www.rans.com/_files/ugd/6e941e_f6adf48f278549b59e9021b0748d839e.pdf"
+    },
+    "MOONEY_MAINTENANCE": {
+      "title": "Mooney M20-series service and maintenance manual",
+      "url": "https://mxdocs.thrustinstitute.com/wp-content/uploads/2025/06/M20_Series_MM.pdf"
+    },
+    "MOONEY_E_POH": {
+      "title": "N3275F M20F Executive 21 manual compilation with M20E/F propeller supplement",
+      "url": "https://threechoptfc.org/aircraft/N3275F/N3275F%20POH%20Complete%20-%20Reduced.pdf"
+    },
+    "LYCOMING_235": {
+      "title": "Lycoming O-235/O-290 operator manual 60297-9",
+      "url": "https://www.lycoming.com/sites/default/files/file/2025-02/60297-9%20-%20O-235%20and%20O-290%20Series.pdf"
+    },
+    "LYCOMING_360": {
+      "title": "Lycoming O/IO/HO/AIO/HIO/TIO-360 operator manual 60297-12",
+      "url": "https://www.lycoming.com/sites/default/files/file/2025-11/60297-12%20-%20O-360%2C%20HO-360%2C%20IO-360%2C%20AIO-360%2C%20HIO-360%2C%20and%20TIO-360%20Series.pdf"
+    },
+    "ROTAX_TCDS": {
+      "title": "EASA E.121, Issue 17, December 18 2023",
+      "url": "https://www.flyrotax.com/assets/files/TC-TCDS-EASA-E-121-912-915-916_2024-01-08-130907_zjnx.pdf"
+    },
+    "CONTINENTAL_360": {
+      "title": "Continental Avgas 360-series specification sheet",
+      "url": "https://continental.aero/media-kit/collateral/specsheets/Continental-Avgas-360-Engine-Series.pdf"
+    },
+    "PT6_TCDS": {
+      "title": "ANAC EM-8005-13, June 3 2025",
+      "url": "https://sistemas.anac.gov.br/certificacao/Produtos/Espec/EM-8005-13i.pdf"
+    },
+    "CESSNA_150_TCDS": {
+      "title": "FAA 3A19, Revision 44, March 31 2003",
+      "url": "https://cessna150152club.org/wp-content/uploads/2023/01/150-152-TCDS.pdf"
+    },
+    "SPORTSMAN_MANUAL": {
+      "title": "Sportsman owner manual 063-03003-01",
+      "url": "https://glasair-owners.com/wp-content/uploads/dlm_uploads/2017/03/063-03003-01-sportsman-owners-manual.pdf"
+    },
+    "LANCAIR_LEGACY": {
+      "title": "Lancair Legacy RG/FG brochure",
+      "url": "https://lancair.com/wp-content/uploads/2022/04/Lancair_Legacy_Broch04.pdf"
+    },
+    "SENSENICH_APP": {
+      "title": "Sensenich aircraft propeller application guide, September 2025",
+      "url": "https://www.sensenich.com/wp-content/uploads/2025/09/app-guide.pdf"
+    },
+    "MOONEY_TCDS": {
+      "title": "FAA 2A3, Revision 58, August 20 2018",
+      "url": "https://openairdocs.org/files/sha256/a6/56/a65657d37176633f31d34bd7a717a2cf6a6c86d925cabdf4cb9317fdbaacf2b7"
+    },
+    "COMMANDER_TCDS": {
+      "title": "FAA A12SO, Revision 23, October 3 2013",
+      "url": "https://openairdocs.org/files/sha256/40/eb/40ebc06cfeae13337b71a3b7e55eeb5e5ce22c13c3b4b587b27de7bb020aafe2"
+    },
+    "GRUMMAN_TCDS": {
+      "title": "FAA A16EA, Revision 16, December 12 2013",
+      "url": "https://openairdocs.org/files/sha256/25/b4/25b450a4529f43040656962d17842c4ee5e61220dc9d892d885ddc3237f32c8e"
+    },
+    "BONANZA_TCDS": {
+      "title": "FAA 3A15, Revision 100, December 16 2025",
+      "url": "https://openairdocs.org/files/sha256/1a/71/1a719e365e951197f60ddd48f033c5cc1729d21d46b751a17f9fd02b3fe8f76f"
+    },
+    "CHAMPION_TCDS": {
+      "title": "FAA A-759, Revision 73",
+      "url": "https://openairdocs.org/files/sha256/a3/89/a3893108540fde3ff3e89d9dab0537c3211414936079e879e7c45c4bf34f3293"
+    },
+    "CESSNA_210_TCDS": {
+      "title": "FAA 3A21, Revision 50, November 18 2021",
+      "url": "https://openairdocs.org/files/sha256/59/9d/599d896e2ba92f656fe30b855a275972dbc5013cc471345683b2e7be0ff9da57"
+    },
+    "CESSNA_170_TCDS": {
+      "title": "FAA A-799, Revision 55, July 29 2015",
+      "url": "https://dyzz9obi78pm5.cloudfront.net/app/image/id/615b6a2ce63f1d0c467b23dd/n/a-799-rev-55.pdf"
+    },
+    "CESSNA_180_TCDS": {
+      "title": "FAA 5A6, Revision 68",
+      "url": "https://dyzz9obi78pm5.cloudfront.net/app/image/id/615b6aa426e5f031327b268b/n/5a6-rev-68.pdf"
+    },
+    "CESSNA_185_TCDS": {
+      "title": "FAA 3A24, Revision 40",
+      "url": "https://dyzz9obi78pm5.cloudfront.net/app/image/id/615b6b13e63f1d1b467b253d/n/3a24-rev-40.pdf"
+    },
+    "CONTINENTAL_200_SHEET": {
+      "title": "Continental Avgas 200-series specification sheet",
+      "url": "https://continental.aero/wp-content/uploads/2026/12/Continental-specsheet-Avgas-200-Engine-Series-v2_WEB.pdf"
+    },
+    "CONTINENTAL_520_SHEET": {
+      "title": "Continental Avgas 520-series specification sheet",
+      "url": "https://continental.aero/wp-content/uploads/2026/12/Continental-specsheet-Avgas-520-Engine-Series-v4_WEB.pdf"
+    },
+    "COMMANDER_114_POH": {
+      "title": "Commander 114 POH, Rev. 11, July 16 1986",
+      "url": "https://www.commander.org/Bergcom/Tech/Documents/Commander_114_POH_%2007_16_86_Rev_11.pdf"
+    },
+    "PA32_SPECS": {
+      "title": "Piper Cherokee Six 260/300 specification sheet",
+      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Piper+PA-32-300+Specifications+Sheet-Master.PDF&ID=40476669"
+    },
+    "PA28_POH": {
+      "title": "Piper Archer II POH VB-1120, G-BYSP copy",
+      "url": "https://www.takeflightaviation.co.uk/uploads/7/2/0/9/72092367/pilots_operating_handbook_g-bysp.pdf"
+    },
+    "GRUMMAN_AA5_POH": {
+      "title": "Grumman American AA-5 owner-manual copy",
+      "url": "https://yankee-aviation.com/docs/AA5%20POH.pdf"
+    },
+    "RV4_WB": {
+      "title": "RV-4 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV4wb.pdf"
+    },
+    "RV6_WB": {
+      "title": "RV-6 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV6wb.pdf"
+    },
+    "RV6A_WB": {
+      "title": "RV-6A weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV6Awb.pdf"
+    },
+    "RV7_WB": {
+      "title": "RV-7 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV7wb.pdf"
+    },
+    "RV7A_WB": {
+      "title": "RV-7A weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV7Awb.pdf"
+    },
+    "RV8_WB": {
+      "title": "RV-8 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV8wb.pdf"
+    },
+    "RV8A_WB": {
+      "title": "RV-8A weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV8Awb.pdf"
+    },
+    "RV9_WB": {
+      "title": "RV-9 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV9wb.pdf"
+    },
+    "RV9A_WB": {
+      "title": "RV-9A weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV9Awb.pdf"
+    },
+    "RV10_WB": {
+      "title": "RV-10 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV10wb.pdf"
+    },
+    "RV12_WB": {
+      "title": "RV-12 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV12wb.pdf"
+    },
+    "RV14_WB": {
+      "title": "RV-14 weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV14wb.pdf"
+    },
+    "RV14A_WB": {
+      "title": "RV-14A weight and balance quick reference",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV14Awb.pdf"
+    },
+    "CESSNA_172_TCDS": {
+      "title": "FAA 3A12, Revision 89",
+      "url": "https://openairdocs.org/files/sha256/17/1a/171a9fab6d65b93d47341832030d40ab719af9dd2eb05cc1870e4fbccc7d8141"
+    },
+    "CESSNA_182_ALL_TCDS": {
+      "title": "FAA 3A13, Revision 76",
+      "url": "https://openairdocs.org/files/sha256/ef/59/ef592b4f51febf5b7b82d159405ff159cb9133619bb83df2c8b7729aef6b8e38"
+    },
+    "CESSNA_206_TCDS": {
+      "title": "FAA A4CE, Revision 52",
+      "url": "https://openairdocs.org/files/sha256/87/c1/87c15bfdf991f8e34ec362b8b0eefcd844615cf664d2e4af00aa98dbd9f33e1f"
+    },
+    "CESSNA_177_TCDS": {
+      "title": "FAA A13CE, Revision 32",
+      "url": "https://openairdocs.org/files/sha256/d7/df/d7df790d3267f521ea7ed8680fc96fb7b428c44aa1ab53a361786589202a2b3b"
+    },
+    "CESSNA_177RG_TCDS": {
+      "title": "FAA A20CE, Revision 25",
+      "url": "https://openairdocs.org/files/sha256/f8/25/f8251fb3e98df1f13da81b85af76e51524ace5d7ce3c641366481de867f58495"
+    },
+    "PIPER_28_TCDS": {
+      "title": "FAA 2A13, Revision 66",
+      "url": "https://openairdocs.org/files/sha256/28/43/284334b7de705d5549fb9484e57a264b4266d02d8ccc67981e08d5295057c1b1"
+    },
+    "PIPER_32_TCDS": {
+      "title": "FAA A3SO, Revision 33",
+      "url": "https://openairdocs.org/files/sha256/65/93/65934cd0400de82345d7b7da46dba133bd7fc3b717e39a53499a6d6d292ec6b3"
+    },
+    "PIPER_18_TCDS": {
+      "title": "FAA 1A2, Revision 38",
+      "url": "https://openairdocs.org/files/sha256/d9/f1/d9f15ec2fed3a3d453240a71b104dbab637820f2b5039673694931d47137d4e5"
+    },
+    "PIPER_46_ALL_TCDS": {
+      "title": "FAA A25SO, Revision 42, February 16 2026",
+      "url": "https://openairdocs.org/files/sha256/f0/aa/f0aa3d15bf1b28a7fd4b449a5af6f19045d4a93df4e78f391c300e26af1f7bfd"
+    },
+    "MAULE_TCDS": {
+      "title": "FAA 3A23, Revision 34",
+      "url": "https://openairdocs.org/files/sha256/b1/2a/b12afb79b6d239f25adb7d6c6f28f1adf57ebaadec687fc42cc4eab29bb550b2"
+    },
+    "DECATHLON_TCDS": {
+      "title": "FAA A21CE, Revision 16",
+      "url": "https://openairdocs.org/files/sha256/ab/b0/abb06831755be070da13fe7c291b06cde4b04d3546f52f35fcbdaaeec528a7ab"
+    },
+    "LYCOMING_320_INDEX": {
+      "title": "O-320 operator manual 60297-30",
+      "url": "https://www.lycoming.com/content/operator%27s-manual-O-320-60297-30"
+    },
+    "ROTAX_914_OM": {
+      "title": "914 series operator manual, Edition 2 Rev. 2",
+      "url": "https://rotax.my.salesforce-sites.com/DocumentsSearch/sfc/servlet.shepherd/version/download/06812000001wmgsAAA?asPdf=false"
+    },
+    "TPR150": {
+      "title": "TP-R150 specifications",
+      "url": "https://www.turbotech-aero.com/solutions/"
+    },
+    "PBS_TJ100": {
+      "title": "PBS TJ100 technical parameters",
+      "url": "https://www.pbs.cz/en/aerospace/aircraft-engines/pbs-tj100"
+    },
+    "JABIRU2200": {
+      "title": "Jabiru GEN4 2200",
+      "url": "https://jabiru.aero/2200-gen4/"
+    },
+    "JABIRU3300": {
+      "title": "Jabiru GEN4 3300",
+      "url": "https://jabiru.aero/3300-gen4/"
+    },
+    "UL350IS": {
+      "title": "UL350iS specifications and performance graphs",
+      "url": "https://ulpower.com/en/engines/ul350/ul350is"
+    },
+    "UL520IS": {
+      "title": "UL520iS specifications and performance graphs",
+      "url": "https://ulpower.com/en/engines/ul520/ul520is"
+    },
+    "VANS10": {
+      "title": "RV-10 model page",
+      "url": "https://www.vansaircraft.com/rv-10/"
+    },
+    "VANS14": {
+      "title": "RV-14/14A model page",
+      "url": "https://www.vansaircraft.com/rv-14/"
+    },
+    "VANS_DOWNLOADS": {
+      "title": "Van's downloads and loading examples",
+      "url": "https://www.vansaircraft.com/downloads/"
+    },
+    "VANS_LEGACY": {
+      "title": "Van's legacy model archive",
+      "url": "https://www.vansaircraft.com/legacyrvs/"
+    },
+    "VANS15": {
+      "title": "RV-15 model page",
+      "url": "https://www.vansaircraft.com/rv-15/"
+    },
+    "VANS12IS": {
+      "title": "RV-12iS model page",
+      "url": "https://www.vansaircraft.com/rv-12is/"
+    },
+    "SLING_COMPARE": {
+      "title": "Sling model comparison",
+      "url": "https://slingaircraft.com/aircraft/compare-models/"
+    },
+    "SLING_MANUALS": {
+      "title": "Sling aircraft manuals",
+      "url": "https://slingaircraft.com/technical-documents/aircraft-manuals/"
+    },
+    "SONEX": {
+      "title": "Sonex-B specifications",
+      "url": "https://www.sonexaircraft.com/sonex/"
+    },
+    "WAIEX": {
+      "title": "Waiex-B specifications",
+      "url": "https://www.sonexaircraft.com/waiex/"
+    },
+    "XENOS": {
+      "title": "Xenos-B specifications",
+      "url": "https://www.sonexaircraft.com/xenos/"
+    },
+    "ONEX": {
+      "title": "Onex specifications",
+      "url": "https://www.sonexaircraft.com/onex/"
+    },
+    "SUBSONEX": {
+      "title": "SubSonex JSX-2 specifications",
+      "url": "https://www.sonexaircraft.com/subsonex/"
+    },
+    "GLASAIR_SPECS": {
+      "title": "Sportsman specifications",
+      "url": "https://glasairaviation.com/specs/"
+    },
+    "LANCAIR_LIBRARY": {
+      "title": "Lancair builder/support document library",
+      "url": "https://documents.lancair.com/"
+    },
+    "CHAMP_AURORA": {
+      "title": "7ECA Aurora",
+      "url": "https://www.americanchampionaircraft.com/citabria-aurora"
+    },
+    "CHAMP_EXPLORER": {
+      "title": "7GCBC Explorer",
+      "url": "https://www.americanchampionaircraft.com/citabria-explorer"
+    },
+    "CHAMP_DECATHLON": {
+      "title": "8KCAB Super Decathlon",
+      "url": "https://www.americanchampionaircraft.com/super-decathlon"
+    },
+    "CESSNA_SKYHAWK": {
+      "title": "Cessna Skyhawk current specifications",
+      "url": "https://cessna.txtav.com/en/piston/cessna-skyhawk"
+    },
+    "TECNAM_P92": {
+      "title": "P92 Echo MkII",
+      "url": "https://tecnam.com/aircraft/p92-echo-mkii/"
+    },
+    "TECNAM_P2002": {
+      "title": "P2002 Sierra MkII",
+      "url": "https://tecnam.com/aircraft/p2002-sierra-mkii/"
+    },
+    "TECNAM_P2008": {
+      "title": "P2008 LSA",
+      "url": "https://tecnam.com/aircraft/p2008-lsa/"
+    },
+    "TECNAM_P2010": {
+      "title": "P2010 TDI",
+      "url": "https://tecnam.com/aircraft/p2010-tdi/"
+    },
+    "TECNAM_P2006T": {
+      "title": "P2006T NG",
+      "url": "https://tecnam.com/aircraft/p2006t-ng/"
+    },
+    "TECNAM_P2012": {
+      "title": "P2012 Traveller",
+      "url": "https://tecnam.com/aircraft/p2012-traveller/"
+    },
+    "SLING2": {
+      "title": "Sling 2 specifications",
+      "url": "https://slingaircraft.com/aircraft/sling-2/"
+    },
+    "SLINGHW": {
+      "title": "Sling HW specifications",
+      "url": "https://slingaircraft.com/aircraft/sling-hw/"
+    },
+    "RANS20": {
+      "title": "S-20 Raven specs, 2020-10-06",
+      "url": "https://www.rans.com/_files/ugd/6e941e_e503c9df00eb4cdbbf312bf1c1395cef.pdf"
+    },
+    "RANS19": {
+      "title": "S-19 Venterra specs, 2020-10-06",
+      "url": "https://www.rans.com/_files/ugd/6e941e_e93a5c77cf6e4408b2689d7802f31332.pdf"
+    },
+    "RANS7": {
+      "title": "S-7S Courier specs, 2020-10-06",
+      "url": "https://www.rans.com/_files/ugd/6e941e_44ef3700718742fa95696051a006de65.pdf"
+    },
+    "RANS_DOWNLOADS": {
+      "title": "RANS aircraft manuals and legacy archive",
+      "url": "https://www.rans.com/aircraft-downloads/"
+    },
+    "GLASAIR_LEGACY_SPECS": {
+      "title": "Glasair I / Super II / III specification comparison",
+      "url": "https://glasair-owners.com/resources/glasair-specifications-and-performance/"
+    },
+    "GLASAIR_ARCHIVE": {
+      "title": "Glasair legacy document archive",
+      "url": "https://glasair-owners.com/downloads/glasair-files/"
+    },
+    "KITFOX4": {
+      "title": "Kitfox IV owner manual / POH excerpt, 1994-07-19",
+      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Extract+Pilot+Operating+Handbook-Redacted.PDF&ID=40312258"
+    },
+    "HARTZELL193": {
+      "title": "Hartzell Manual 193 Volume 1",
+      "url": "https://hartzellprop.com/EXP-AIRCRAFT/Man-193-Vol-01.pdf"
+    },
+    "SENS72FM": {
+      "title": "Sensenich 72FM8S9 specification",
+      "url": "https://www.sensenich.com/shop/aircraft/metal/72fm8s9/"
+    },
+    "LYCOMING_320": {
+      "title": "Lycoming O-320 operator manual 60297-30, 3rd edition, October 2006",
+      "url": "https://www.lycoming.com/sites/default/files/attachments/O-320%2520Operator%2520Manual%252060297-30.pdf"
+    },
+    "BONANZA_EARLY_TCDS": {
+      "title": "FAA A-777, Revision 62, November 27 2017",
+      "url": "https://openairdocs.org/files/sha256/8b/c5/8bc5ca24a7dc93c92ac4abef07661e35699063ded5978780caf0ea389dbc5793"
+    },
+    "PT6_FAA_TCDS": {
+      "title": "FAA E4EA, Revision 30, June 16 2021",
+      "url": "https://openairdocs.org/files/sha256/66/76/6676b2d439c54061e79b398716624033c287e5280255bca6e44ff782638982b2"
+    },
+    "CESSNA_172_POH": {
+      "title": "Cessna 172S NAV III information manual, 2005/2006",
+      "url": "https://independentaviation.training/wp-content/uploads/2025/03/Cessna-172S-POH.pdf"
+    },
+    "RV10_BROCHURE": {
+      "title": "Van's RV-10 brochure",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/10FLY-2-19-Screen.pdf"
+    },
+    "RV14_BROCHURE": {
+      "title": "Van's RV-14 brochure",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2019/01/14FLY-e-02012019.pdf"
+    },
+    "MOONEY_C_POH": {
+      "title": "Mooney Mark 21 M20C owner manual, 1962–65 applicability",
+      "url": "https://www.mattbeyer.com/poh/Mooney-M20C-Mark21.pdf"
+    },
+    "MOONEY_E_ORIGINAL": {
+      "title": "Mooney M20E Super 21 owner manual, March 1967",
+      "url": "https://jasonblair.net/wp-content/uploads/2017/10/Mooney-M20E-1966-67-Owners-Manual.pdf"
+    },
+    "RV14_EXP119": {
+      "title": "Van's RV-14/14A EXP119 comparison, July 2020",
+      "url": "https://www.vansaircraft.com/2020/07/vans-announces-new-optional-rv-14-engine-configuration/"
+    },
+    "PISTON_LAPSE": {
+      "title": "Gagg–Ferrar preliminary piston-power model, Georgia Tech dissertation",
+      "url": "https://repository.gatech.edu/server/api/core/bitstreams/8c5f1b39-6a16-441c-808f-ce238bceb9f2/content"
+    },
+    "NASA_ATMOSPHERE": {
+      "title": "NASA Glenn atmosphere model",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html"
+    },
+    "FAA_WEIGHT_BALANCE": {
+      "title": "FAA PHAK weight and balance chapter",
+      "url": "https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf"
+    },
+    "FAA_FLIGHT_TEST": {
+      "title": "FAA AC 90-89C",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-89C.pdf"
+    },
+    "MIT_PROP": {
+      "title": "MIT propeller performance notes",
+      "url": "https://web.mit.edu/course/16/16.unified/www/FALL/thermodynamics/notes/node86.html"
+    },
+    "RV14_SPEEDS": {
+      "title": "Van's RV-14/14A V-speed guidance, Rev. 3, March 21 2022",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2022/03/RV-14-V-speeds-Web-Post-Rev-3.pdf"
+    },
+    "NASA_PITOT": {
+      "title": "NASA Glenn isentropic flow relations",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/isentrop.html"
+    },
+    "TSIO520_TCDS": {
+      "title": "FAA E8CE Revision 24",
+      "url": "https://openairdocs.org/tcds/E8CE"
+    },
+    "TSIO550_TCDS": {
+      "title": "EASA IM.E.105 Issue 03 — Continental TSIO-550",
+      "url": "https://www.easa.europa.eu/en/downloads/7639/en"
+    },
+    "WW300_MANUAL": {
+      "title": "WhirlWind 300 Series owner manual v17",
+      "url": "https://whirlwindpropellers.com/aircraft/wp-content/uploads/2024/01/300_Series_Propeller_WWPC_Owner_s_Manual__v17.pdf"
+    },
+    "AIRMASTER_AP332": {
+      "title": "Airmaster propeller systems — AP332CTF-WWR70Z",
+      "url": "https://www.propellor.com/propeller-systems"
+    },
+    "NTSB_RV4_PROP": {
+      "title": "NTSB RV-4 N87LW wreckage examination",
+      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=17+-+Wreckage+Examination+Summary-Rel.pdf&ID=15784634"
+    },
+    "VANS_SPEED_MARKINGS": {
+      "title": "Van’s airspeed indicator markings, Rev. 1, December 2023",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2022/10/AIRSPEED-INDICATOR-MARKINGS-chart.pdf"
+    },
+    "RV7_N585RV_POH": {
+      "title": "RV-7A N585RV operating handbook",
+      "url": "https://www.letsflyrvtraining.com/wp-content/uploads/2023/11/RV7A_POH.pdf"
+    },
+    "RV7_OWNER_AFM": {
+      "title": "RV-7 aircraft flight manual Rev. 0.1",
+      "url": "https://www.scribd.com/document/660823411/rv7"
+    },
+    "RV9_OWNER_SPEEDS": {
+      "title": "RV-9A owner airspeed reports, March 2012",
+      "url": "https://vansairforce.net/threads/do-these-airspeeds-look-correct.83987/"
+    },
+    "RV4_OWNER_POH": {
+      "title": "RV-4 owner operating handbook",
+      "url": "https://www.scribd.com/document/892623041/RV4-POH"
+    },
+    "RV10_OWNER_CHECKLIST": {
+      "title": "RV-10 N104CD operational checklist",
+      "url": "https://studylib.net/doc/7849630/poh---myrv10.com"
+    },
+    "RV10_OWNER_POH": {
+      "title": "RV-10 owner operating handbook",
+      "url": "https://studylib.net/doc/25985506/rv10-poh"
+    },
+    "RV14_OWNER_TM": {
+      "title": "Thomas Morris RV-14A checklist",
+      "url": "https://data.tmorris.net/vans-rv14a-checklist.pdf"
+    },
+    "RV14_OWNER_FR": {
+      "title": "RV-14A F-PJEM owner report",
+      "url": "https://vansclubdefrance.fr/le-rv14-deric-prend-son-envol/"
+    },
+    "TSIO360_TCDS": {
+      "title": "FAA E9CE Revision 22 — Continental TSIO-360",
+      "url": "https://openairdocs.org/files/sha256/c0/d2/c0d28c237a5c0e5524228afdc96d9082be31071392187676066bef64b947da3e"
+    },
+    "LYCOMING_540": {
+      "title": "Lycoming O-540/IO-540 operator manual 60297-10",
+      "url": "https://www.lycoming.com/publications/o-540-io-540-series-operators-manual"
+    },
+    "CONTINENTAL_550_SHEET": {
+      "title": "Continental 550 series specification sheet",
+      "url": "https://continental.aero/specsheets/Continental-specsheet-Avgas-550-Engine-Series-v2_WEB.pdf"
+    },
+    "WW330_MANUAL": {
+      "title": "WhirlWind 330 series owner manual, May 2025",
+      "url": "https://whirlwindpropellers.com/aircraft/wp-content/uploads/2025/07/330-Series-WWPC-Owners-Manual-RevX-May-2025.pdf"
+    },
+    "HARTZELL_PC6": {
+      "title": "Hartzell PC-6 Turbo Porter Top Prop conversion",
+      "url": "https://hartzellprop.com/products/top-prop/other/pc-6b1-h2-pc-6b2-h2-pc-6b2-h4-turbo-porter/"
+    },
+    "RAJAY_STCS": {
+      "title": "RAJAY engine and airframe STC list",
+      "url": "https://rajay.aero/pages/list-of-stcs"
+    },
+    "RAJAY_M20_AFMS": {
+      "title": "RAJAY M20E/F FAA-approved flight manual supplement SA1411WE, revised 9 May 1977",
+      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Rajay-Rel.pdf&ID=14358964"
+    },
+    "RV12_LEGACY_POH": {
+      "title": "RV-12 Pilot Operating Handbook revision 19",
+      "url": "https://www.vansaircraft.com/wp-content/uploads/2022/10/RV-12-POH-Rev-19.pdf"
+    },
+    "RV12M": {
+      "title": "RV-12M factory model description",
+      "url": "https://www.vansaircraft.com/rv-12is-slsa/"
+    },
+    "SONEX_PHOENIX": {
+      "title": "Sonex Phoenix announced reference specifications",
+      "url": "https://www.kitplanes.com/sonex-renames-high-wing-the-phoenix/"
+    },
+    "SONEX_ONEX": {
+      "title": "Sonex Onex specifications",
+      "url": "https://www.sonexaircraft.com/onex/"
+    },
+    "SONEX_XENOS": {
+      "title": "Sonex Xenos specifications",
+      "url": "https://www.sonexaircraft.com/xenos/"
+    },
+    "AEROVEE_TURBO": {
+      "title": "AeroVee Turbo reference specifications",
+      "url": "https://www.aeroconversions.com/products/aerovee/turbo.html"
+    },
+    "CONTINENTAL_TITAN": {
+      "title": "Titan engine family",
+      "url": "https://continental.aero/engines/titan/"
+    },
+    "KITFOX_HISTORY": {
+      "title": "Kitfox model history and reference configurations",
+      "url": "https://kitfoxaircraft.com/aircraft/kitfox-history/"
+    },
+    "TECNAM_PMENTOR": {
+      "title": "Tecnam P-Mentor specifications",
+      "url": "https://tecnam.com/aircraft/p-mentor/"
+    },
+    "PIPER_M700": {
+      "title": "Piper M700 Fury aircraft specifications",
+      "url": "https://www.piper.com/aircraft/m700-fury/"
+    },
+    "PIPER_M600": {
+      "title": "Piper M600 aircraft specifications",
+      "url": "https://www.piper.com/aircraft/m600sls/"
+    },
+    "CONTINENTAL_DIESEL": {
+      "title": "Continental Jet-A engine references",
+      "url": "https://continental.aero/engines/jet-a/"
+    },
+    "TECNAM_P2012_TCDS": {
+      "title": "Tecnam P2012 EASA.A.637 Issue 06 type certificate data",
+      "url": "https://tecnam.com/wp-content/uploads/2020/12/EASA_P2012_issue-06.pdf"
+    },
+    "FAA_FLEET": {
+      "title": "FAA registration database, model and propulsion codes",
+      "url": "https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/releasable_aircraft_download/index.cfm"
+    },
+    "SR22T_DATA": {
+      "title": "SR22T specifications",
+      "url": "https://cirrusaircraft.com/wp-content/uploads/2025/10/International_SR22T_PriceList_2026.pdf"
+    },
+    "HUSKY_DATA": {
+      "title": "Husky 180",
+      "url": "https://aviataircraft.com/husky-180hp/"
+    },
+    "CUB_SS": {
+      "title": "Carbon Cub SS specifications",
+      "url": "https://cubcrafters.com/carboncub/ss"
+    },
+    "DA_NG": {
+      "title": "DA40 NG technical specifications",
+      "url": "https://www.diamondaircraft.com/en/flight-school-solution/aircraft/da40/tech-specs/"
+    },
+    "SWIFT_DATA": {
+      "title": "GC-1B specifications",
+      "url": "https://www.aopa.org/news-and-media/all-news/2001/june/pilot/globe-swift-gc-1a-gc-1b-specifications"
+    },
+    "STEARMAN_DATA": {
+      "title": "A75N1 training guide",
+      "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Boeing+A75N1+%28PT17%29+Training+Manual-Master.PDF&ID=40460491"
+    },
+    "STINSON_DATA": {
+      "title": "Model 108 series service manual",
+      "url": "https://jasonblair.net/wp-content/uploads/2017/11/Stinson-Model-108-Series-Airplanes-General-Service-Manual.pdf"
+    },
+    "BC12_DATA": {
+      "title": "Taylorcraft service manual",
+      "url": "https://www.taylorcraft.org/docs/taylorcraft%20service%20manual%20BB12.pdf"
+    },
+    "COL400_DATA": {
+      "title": "Columbia 400 specifications",
+      "url": "https://www.aopa.org/news-and-media/all-news/2007/october/01/columbia-400"
+    },
+    "RU_8": {
+      "title": "Aircraft performance data · 8",
+      "url": "https://www.risingup.com/planespecs/info/airplane8.shtml"
+    },
+    "RU_310": {
+      "title": "Aircraft performance data · 310",
+      "url": "https://www.risingup.com/planespecs/info/airplane310.shtml"
+    },
+    "RU_279": {
+      "title": "Aircraft performance data · 279",
+      "url": "https://www.risingup.com/planespecs/info/airplane279.shtml"
+    },
+    "RU_236": {
+      "title": "Aircraft performance data · 236",
+      "url": "https://www.risingup.com/planespecs/info/airplane236.shtml"
+    },
+    "AOPA_CIRRUS_SR20": {
+      "title": "Aircraft guide · Cirrus Sr20",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cirrus-sr20"
+    },
+    "AOPA_DIAMOND_DA20": {
+      "title": "Aircraft guide · Diamond Da20",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/diamond-da20"
+    },
+    "RU_454": {
+      "title": "Aircraft performance data · 454",
+      "url": "https://www.risingup.com/planespecs/info/airplane454.shtml"
+    },
+    "RU_442": {
+      "title": "Aircraft performance data · 442",
+      "url": "https://www.risingup.com/planespecs/info/airplane442.shtml"
+    },
+    "RU_452": {
+      "title": "Aircraft performance data · 452",
+      "url": "https://www.risingup.com/planespecs/info/airplane452.shtml"
+    },
+    "RU_405": {
+      "title": "Aircraft performance data · 405",
+      "url": "https://www.risingup.com/planespecs/info/airplane405.shtml"
+    },
+    "RU_381": {
+      "title": "Aircraft performance data · 381",
+      "url": "https://www.risingup.com/planespecs/info/airplane381.shtml"
+    },
+    "RU_282": {
+      "title": "Aircraft performance data · 282",
+      "url": "https://www.risingup.com/planespecs/info/airplane282.shtml"
+    },
+    "RU_76": {
+      "title": "Aircraft performance data · 76",
+      "url": "https://www.risingup.com/planespecs/info/airplane76.shtml"
+    },
+    "RU_385": {
+      "title": "Aircraft performance data · 385",
+      "url": "https://www.risingup.com/planespecs/info/airplane385.shtml"
+    },
+    "AOPA_CESSNA_120_140": {
+      "title": "Aircraft guide · Cessna 120 140",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cessna-120-140"
+    },
+    "RU_309": {
+      "title": "Aircraft performance data · 309",
+      "url": "https://www.risingup.com/planespecs/info/airplane309.shtml"
+    },
+    "RU_308": {
+      "title": "Aircraft performance data · 308",
+      "url": "https://www.risingup.com/planespecs/info/airplane308.shtml"
+    },
+    "RU_307": {
+      "title": "Aircraft performance data · 307",
+      "url": "https://www.risingup.com/planespecs/info/airplane307.shtml"
+    },
+    "RU_305": {
+      "title": "Aircraft performance data · 305",
+      "url": "https://www.risingup.com/planespecs/info/airplane305.shtml"
+    },
+    "RU_303": {
+      "title": "Aircraft performance data · 303",
+      "url": "https://www.risingup.com/planespecs/info/airplane303.shtml"
+    },
+    "RU_300": {
+      "title": "Aircraft performance data · 300",
+      "url": "https://www.risingup.com/planespecs/info/airplane300.shtml"
+    },
+    "RU_296": {
+      "title": "Aircraft performance data · 296",
+      "url": "https://www.risingup.com/planespecs/info/airplane296.shtml"
+    },
+    "RU_295": {
+      "title": "Aircraft performance data · 295",
+      "url": "https://www.risingup.com/planespecs/info/airplane295.shtml"
+    },
+    "RU_294": {
+      "title": "Aircraft performance data · 294",
+      "url": "https://www.risingup.com/planespecs/info/airplane294.shtml"
+    },
+    "RU_293": {
+      "title": "Aircraft performance data · 293",
+      "url": "https://www.risingup.com/planespecs/info/airplane293.shtml"
+    },
+    "RU_292": {
+      "title": "Aircraft performance data · 292",
+      "url": "https://www.risingup.com/planespecs/info/airplane292.shtml"
+    },
+    "RU_286": {
+      "title": "Aircraft performance data · 286",
+      "url": "https://www.risingup.com/planespecs/info/airplane286.shtml"
+    },
+    "RU_280": {
+      "title": "Aircraft performance data · 280",
+      "url": "https://www.risingup.com/planespecs/info/airplane280.shtml"
+    },
+    "RU_270": {
+      "title": "Aircraft performance data · 270",
+      "url": "https://www.risingup.com/planespecs/info/airplane270.shtml"
+    },
+    "RU_269": {
+      "title": "Aircraft performance data · 269",
+      "url": "https://www.risingup.com/planespecs/info/airplane269.shtml"
+    },
+    "RU_507": {
+      "title": "Aircraft performance data · 507",
+      "url": "https://www.risingup.com/planespecs/info/airplane507.shtml"
+    },
+    "RU_263": {
+      "title": "Aircraft performance data · 263",
+      "url": "https://www.risingup.com/planespecs/info/airplane263.shtml"
+    },
+    "RU_262": {
+      "title": "Aircraft performance data · 262",
+      "url": "https://www.risingup.com/planespecs/info/airplane262.shtml"
+    },
+    "RU_261": {
+      "title": "Aircraft performance data · 261",
+      "url": "https://www.risingup.com/planespecs/info/airplane261.shtml"
+    },
+    "RU_260": {
+      "title": "Aircraft performance data · 260",
+      "url": "https://www.risingup.com/planespecs/info/airplane260.shtml"
+    },
+    "RU_259": {
+      "title": "Aircraft performance data · 259",
+      "url": "https://www.risingup.com/planespecs/info/airplane259.shtml"
+    },
+    "RU_258": {
+      "title": "Aircraft performance data · 258",
+      "url": "https://www.risingup.com/planespecs/info/airplane258.shtml"
+    },
+    "AOPA_CESSNA_182": {
+      "title": "Aircraft guide · Cessna 182",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cessna-182"
+    },
+    "RU_254": {
+      "title": "Aircraft performance data · 254",
+      "url": "https://www.risingup.com/planespecs/info/airplane254.shtml"
+    },
+    "RU_252": {
+      "title": "Aircraft performance data · 252",
+      "url": "https://www.risingup.com/planespecs/info/airplane252.shtml"
+    },
+    "RU_239": {
+      "title": "Aircraft performance data · 239",
+      "url": "https://www.risingup.com/planespecs/info/airplane239.shtml"
+    },
+    "RU_226": {
+      "title": "Aircraft performance data · 226",
+      "url": "https://www.risingup.com/planespecs/info/airplane226.shtml"
+    },
+    "RU_207": {
+      "title": "Aircraft performance data · 207",
+      "url": "https://www.risingup.com/planespecs/info/airplane207.shtml"
+    },
+    "RU_202": {
+      "title": "Aircraft performance data · 202",
+      "url": "https://www.risingup.com/planespecs/info/airplane202.shtml"
+    },
+    "RU_201": {
+      "title": "Aircraft performance data · 201",
+      "url": "https://www.risingup.com/planespecs/info/airplane201.shtml"
+    },
+    "RU_173": {
+      "title": "Aircraft performance data · 173",
+      "url": "https://www.risingup.com/planespecs/info/airplane173.shtml"
+    },
+    "RU_172": {
+      "title": "Aircraft performance data · 172",
+      "url": "https://www.risingup.com/planespecs/info/airplane172.shtml"
+    },
+    "RU_163": {
+      "title": "Aircraft performance data · 163",
+      "url": "https://www.risingup.com/planespecs/info/airplane163.shtml"
+    },
+    "RU_156": {
+      "title": "Aircraft performance data · 156",
+      "url": "https://www.risingup.com/planespecs/info/airplane156.shtml"
+    },
+    "RU_155": {
+      "title": "Aircraft performance data · 155",
+      "url": "https://www.risingup.com/planespecs/info/airplane155.shtml"
+    },
+    "RU_152": {
+      "title": "Aircraft performance data · 152",
+      "url": "https://www.risingup.com/planespecs/info/airplane152.shtml"
+    },
+    "RU_151": {
+      "title": "Aircraft performance data · 151",
+      "url": "https://www.risingup.com/planespecs/info/airplane151.shtml"
+    },
+    "AOPA_PIPER_J3_CUB": {
+      "title": "Aircraft guide · Piper J3 Cub",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/piper-j3-cub"
+    },
+    "RU_464": {
+      "title": "Aircraft performance data · 464",
+      "url": "https://www.risingup.com/planespecs/info/airplane464.shtml"
+    },
+    "RU_463": {
+      "title": "Aircraft performance data · 463",
+      "url": "https://www.risingup.com/planespecs/info/airplane463.shtml"
+    },
+    "RU_462": {
+      "title": "Aircraft performance data · 462",
+      "url": "https://www.risingup.com/planespecs/info/airplane462.shtml"
+    },
+    "RU_460": {
+      "title": "Aircraft performance data · 460",
+      "url": "https://www.risingup.com/planespecs/info/airplane460.shtml"
+    },
+    "RU_455": {
+      "title": "Aircraft performance data · 455",
+      "url": "https://www.risingup.com/planespecs/info/airplane455.shtml"
+    },
+    "RU_451": {
+      "title": "Aircraft performance data · 451",
+      "url": "https://www.risingup.com/planespecs/info/airplane451.shtml"
+    },
+    "RU_450": {
+      "title": "Aircraft performance data · 450",
+      "url": "https://www.risingup.com/planespecs/info/airplane450.shtml"
+    },
+    "RU_449": {
+      "title": "Aircraft performance data · 449",
+      "url": "https://www.risingup.com/planespecs/info/airplane449.shtml"
+    },
+    "RU_406": {
+      "title": "Aircraft performance data · 406",
+      "url": "https://www.risingup.com/planespecs/info/airplane406.shtml"
+    },
+    "RU_447": {
+      "title": "Aircraft performance data · 447",
+      "url": "https://www.risingup.com/planespecs/info/airplane447.shtml"
+    },
+    "RU_437": {
+      "title": "Aircraft performance data · 437",
+      "url": "https://www.risingup.com/planespecs/info/airplane437.shtml"
+    },
+    "RU_396": {
+      "title": "Aircraft performance data · 396",
+      "url": "https://www.risingup.com/planespecs/info/airplane396.shtml"
+    },
+    "RU_390": {
+      "title": "Aircraft performance data · 390",
+      "url": "https://www.risingup.com/planespecs/info/airplane390.shtml"
+    },
+    "RU_386": {
+      "title": "Aircraft performance data · 386",
+      "url": "https://www.risingup.com/planespecs/info/airplane386.shtml"
+    },
+    "RU_485": {
+      "title": "Aircraft performance data · 485",
+      "url": "https://www.risingup.com/planespecs/info/airplane485.shtml"
+    },
+    "RU_82": {
+      "title": "Aircraft performance data · 82",
+      "url": "https://www.risingup.com/planespecs/info/airplane82.shtml"
+    },
+    "RU_85": {
+      "title": "Aircraft performance data · 85",
+      "url": "https://www.risingup.com/planespecs/info/airplane85.shtml"
+    },
+    "RU_476": {
+      "title": "Aircraft performance data · 476",
+      "url": "https://www.risingup.com/planespecs/info/airplane476.shtml"
+    },
+    "RU_41": {
+      "title": "Aircraft performance data · 41",
+      "url": "https://www.risingup.com/planespecs/info/airplane41.shtml"
+    },
+    "RU_26": {
+      "title": "Aircraft performance data · 26",
+      "url": "https://www.risingup.com/planespecs/info/airplane26.shtml"
+    },
+    "RU_24": {
+      "title": "Aircraft performance data · 24",
+      "url": "https://www.risingup.com/planespecs/info/airplane24.shtml"
+    },
+    "RU_23": {
+      "title": "Aircraft performance data · 23",
+      "url": "https://www.risingup.com/planespecs/info/airplane23.shtml"
+    },
+    "RU_9": {
+      "title": "Aircraft performance data · 9",
+      "url": "https://www.risingup.com/planespecs/info/airplane9.shtml"
+    },
+    "RU_328": {
+      "title": "Aircraft performance data · 328",
+      "url": "https://www.risingup.com/planespecs/info/airplane328.shtml"
+    },
+    "RU_327": {
+      "title": "Aircraft performance data · 327",
+      "url": "https://www.risingup.com/planespecs/info/airplane327.shtml"
+    },
+    "AOPA_CIRRUS_SR22": {
+      "title": "Aircraft guide · Cirrus Sr22",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/cirrus-sr22"
+    },
+    "AOPA_DIAMOND_DA40": {
+      "title": "Aircraft guide · Diamond Da40",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/diamond-da40"
+    },
+    "AOPA_ERCO_ERCOUPE": {
+      "title": "Aircraft guide · Erco Ercoupe",
+      "url": "https://www.aopa.org/go-fly/aircraft-and-ownership/aircraft-fact-sheets/erco-ercoupe"
+    },
+    "TR182_POH": {
+      "title": "Model TR182 Pilot’s Operating Handbook, 1980",
+      "url": "https://cessna.org/wp-content/uploads/2021/07/1980-TR182-POH.pdf#page=13"
+    },
+    "J5A": {
+      "title": "Piper J-5 Cub Cruiser",
+      "url": "https://all-aero.com/2025/03/10/piper-j-5-cub-cruiser-he-1-l-4f-l-4g-ae-1/"
+    },
+    "PA12_LATE": {
+      "title": "Piper PA-12 Cruiser",
+      "url": "https://www.aviationconsumer.com/uncategorized/piper-pa-12-cruiser/"
+    },
+    "DESCENT_PA28_161": {
+      "title": "Piper Warrior II · Pilot’s Operating Handbook",
+      "url": "https://www.hanscomaeroclub.com/wp-content/uploads/2024/10/Piper-Warrior-PA28-161-POH.pdf"
+    },
+    "DESCENT_PA28_181": {
+      "title": "Piper Archer II · Pilot’s Operating Handbook",
+      "url": "https://mfgl.lspl.ch/fileadmin/mfgl_content/Download/HB-PKG_POH_Rev_16.pdf#page=88"
+    },
+    "DESCENT_PA28_236": {
+      "title": "Piper Dakota PA-28-236 · Pilot’s Operating Handbook",
+      "url": "https://www.condoraero.com/wp-content/uploads/2025/06/Piper-PA-28-236-POH.pdf#page=94"
+    },
+    "RU_399": {
+      "title": "Piper PA-23-150 Apache specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane399.shtml"
+    },
+    "RU_398": {
+      "title": "Piper PA-23-160 G,-H Apache specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane398.shtml"
+    },
+    "RU_388": {
+      "title": "Piper PA-34-200 C/R Seneca (1972) specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane388.shtml"
+    },
+    "RU_392": {
+      "title": "Piper PA-39 C/R Twin Comanche specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane392.shtml"
+    },
+    "RU_86": {
+      "title": "Beechcraft C55, D55 Baron specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane86.shtml"
+    },
+    "RU_89": {
+      "title": "Beechcraft A 55 Baron specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane89.shtml"
+    },
+    "RU_79": {
+      "title": "Beechcraft 58 TC Baron (325) Turbocharged-non-pressurized specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane79.shtml"
+    },
+    "RU_94": {
+      "title": "Beechcraft 76 Duchess specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane94.shtml"
+    },
+    "RU_63": {
+      "title": "Beechcraft B 60 Duke pressurized (1978 and after) specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane63.shtml"
+    },
+    "RU_93": {
+      "title": "Beechcraft 95, B95 Travel Air specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane93.shtml"
+    },
+    "RU_92": {
+      "title": "Beechcraft B 95A, D 95A Travel Air (fuel inj.) specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane92.shtml"
+    },
+    "RU_180": {
+      "title": "Cessna T303 Crusader specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane180.shtml"
+    },
+    "RU_176": {
+      "title": "Cessna 310 I, J (fuel inj.) specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane176.shtml"
+    },
+    "RU_174": {
+      "title": "Cessna 310 P specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane174.shtml"
+    },
+    "RU_179": {
+      "title": "Cessna 310,-A specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane179.shtml"
+    },
+    "RU_175": {
+      "title": "Cessna 310K,L,N (fuel inj.) specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane175.shtml"
+    },
+    "RU_169": {
+      "title": "Cessna T 310 R, II turbocharged specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane169.shtml"
+    },
+    "RU_164": {
+      "title": "Cessna 340 pressurized/turbocharged specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane164.shtml"
+    },
+    "RU_159": {
+      "title": "Cessna 402C Business Liner II specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane159.shtml"
+    },
+    "RU_187": {
+      "title": "Cessna 337 G, H II Skymaster specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane187.shtml"
+    },
+    "RU_181": {
+      "title": "Cessna T 337 G-P II, H-P, Skymaster pressurized specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane181.shtml"
+    },
+    "RU_193": {
+      "title": "Cessna 337,-A, Skymaster specifications",
+      "url": "https://www.risingup.com/planespecs/info/airplane193.shtml"
+    },
+    "G58_CARD": {
+      "title": "Baron G58 weights and dimensions",
+      "url": "https://beechcraft.txtav.com/-/media/beechcraft/files/product-card/baron_product_card.pdf"
+    },
+    "G58_SPEC": {
+      "title": "Baron G58 fuel and performance",
+      "url": "https://www.aopa.org/news-and-media/all-news/2009/february/pilot/hawker-beechcraft-g58-baron"
+    },
+    "DA62_SPEC": {
+      "title": "DA62 technical specifications",
+      "url": "https://www.diamondaircraft.com/en/private-owners/aircraft/da62/tech-specs/"
+    },
+    "DA42_VI": {
+      "title": "DA42-VI technical specifications",
+      "url": "https://www.diamondaircraft.com/en/private-owners/aircraft/da42/tech-specs/"
+    },
+    "DA42_ORIG": {
+      "title": "Diamond Aircraft DA42 Twin Star",
+      "url": "https://www.aopa.org/news-and-media/all-news/2006/november/pilot/diamond-aircraft-da42-twin-star"
+    },
+    "601P_SERIES": {
+      "title": "Aerostar variant comparison",
+      "url": "https://aerostarowners.com/wp-content/uploads/2026/03/ModelChart.pdf"
+    },
+    "C310_TCDS": {
+      "title": "Cessna 310 series certificate 3A10, revision 63",
+      "url": "https://twincessna.org/wp-content/uploads/attachments/3A10_Rev_63%20cessna%20310%20TCDS.pdf"
+    }
+  }
 }

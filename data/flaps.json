@@ -1,0 +1,1343 @@
+[
+  {
+    "aircraft": [
+      "c120"
+    ],
+    "positions": [],
+    "source": "https://www.cessna120140.com/wp-content/uploads/2019/06/Operation-Manual-for-Cessna-120-140.pdf#page=38"
+  },
+  {
+    "aircraft": [
+      "7eca",
+      "7ec",
+      "7gcaa",
+      "7kcab",
+      "8kcab"
+    ],
+    "positions": [],
+    "source": "https://www.aerodragger.com/_files/ugd/b60596_e89ae4d502044fcfb37f34589aac6892.pdf#page=41"
+  },
+  {
+    "aircraft": [
+      "pa16",
+      "pa11",
+      "pa12",
+      "j3c-65",
+      "j5a",
+      "pa18-95",
+      "pa22-108"
+    ],
+    "positions": [],
+    "source": "https://taildraggers.com/the-piper-pa-16-clipper/"
+  },
+  {
+    "aircraft": [
+      "aeronca7ac",
+      "aeronca11ac",
+      "luscombe8a",
+      "luscombe8e",
+      "erco415",
+      "bc12d",
+      "pt17",
+      "e75",
+      "b75n1"
+    ],
+    "positions": []
+  },
+  {
+    "aircraft": [
+      "c152",
+      "a152"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://www.t-craft.org/documents/fleet/C152-1980_POH.pdf",
+    "vfeKcas": [
+      87,
+      87,
+      87
+    ],
+    "stallKcas": [
+      48,
+      43
+    ]
+  },
+  {
+    "aircraft": [
+      "c172s"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://independentaviation.training/wp-content/uploads/2025/03/Cessna-172S-POH.pdf",
+    "vfeKcas": [
+      107,
+      85,
+      85
+    ],
+    "stallKcas": [
+      53,
+      48
+    ]
+  },
+  {
+    "aircraft": [
+      "c172r"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://storage.googleapis.com/bravosite-assets/POH/Cessna-172R-POH.pdf",
+    "vfeKcas": [
+      108,
+      84,
+      84
+    ],
+    "stallKcas": [
+      51,
+      47
+    ]
+  },
+  {
+    "aircraft": [
+      "c172p"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://data.tmorris.net/aviation/poh/rsv/doc/cessna-maintenance-manuals/Cessna_172_1977-1986_MM_D2065-3-13.pdf#page=13",
+    "vfeKcas": [
+      108,
+      84,
+      84
+    ],
+    "speedSource": "https://www.hodgeflightservices.com/wp-content/uploads/2018/07/N54048-1981-Cessna-172P-POH-version-061718A.pdf#page=20"
+  },
+  {
+    "aircraft": [
+      "c172rg"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://data.tmorris.net/aviation/poh/rsv/doc/cessna-maintenance-manuals/Cessna_172_1977-1986_MM_D2065-3-13.pdf#page=13"
+  },
+  {
+    "aircraft": [
+      "c172n"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://data.tmorris.net/aviation/poh/rsv/doc/cessna-maintenance-manuals/Cessna_172_1977-1986_MM_D2065-3-13.pdf#page=13",
+    "vfeKcas": [
+      110,
+      87,
+      87,
+      87
+    ],
+    "speedSource": "https://static1.squarespace.com/static/66a725f903bd737b9a8d0fc5/t/671f5eb5cc53a83cb90ade4f/1730109183127/Cessna172N-POH%2BSec1-8%2B_1980_.pdf#page=20"
+  },
+  {
+    "aircraft": [
+      "c172",
+      "c172a",
+      "c172b",
+      "c172c",
+      "c172d",
+      "c172e",
+      "c172f",
+      "c172g",
+      "c172h",
+      "c172i",
+      "c172k",
+      "c172l",
+      "c172m",
+      "cr172k"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://data.tmorris.net/aviation/poh/rsv/doc/cessna-maintenance-manuals/Cessna_172_1977-1986_MM_D2065-3-13.pdf#page=13"
+  },
+  {
+    "aircraft": [
+      "a150m",
+      "c150",
+      "c150d",
+      "c150e",
+      "c150f",
+      "c150g",
+      "c150h",
+      "c150j",
+      "c150k",
+      "c150l",
+      "c150m"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://klingaviation.com/uploads/3/4/4/9/34495827/cessna_150_poh.pdf#page=106"
+  },
+  {
+    "aircraft": [
+      "c170",
+      "c170a",
+      "c170b",
+      "c175",
+      "c175a"
+    ],
+    "positions": [
+      20,
+      30,
+      40
+    ],
+    "source": "https://www.aeroresourcesinc.com/uploads/198511-1948-56%20Cessna%20170.pdf#page=4"
+  },
+  {
+    "aircraft": [
+      "c177",
+      "c177b",
+      "c177rg"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Excerpts+From+Cessna+177RG+POH-Rel.pdf&ID=18960148#page=10"
+  },
+  {
+    "aircraft": [
+      "c182t"
+    ],
+    "positions": [
+      10,
+      20,
+      38
+    ],
+    "source": "https://txwg.cap.gov/media/cms/TXWG_CAP_Cessna_182T_Introduction_V_A1B9EF3951799.pdf#page=28",
+    "labels": [
+      "",
+      "",
+      "Full"
+    ],
+    "vfeKcas": [
+      136,
+      117,
+      99
+    ],
+    "speedSource": "https://spartanflightacademy.com/wp-content/uploads/2025/10/C182T-PIM-NAV-III.pdf#page=52"
+  },
+  {
+    "aircraft": [
+      "c182s",
+      "t182t",
+      "c182r"
+    ],
+    "positions": [
+      10,
+      20,
+      38
+    ],
+    "source": "https://txwg.cap.gov/media/cms/TXWG_CAP_Cessna_182T_Introduction_V_A1B9EF3951799.pdf#page=28",
+    "labels": [
+      "",
+      "",
+      "Full"
+    ]
+  },
+  {
+    "aircraft": [
+      "c182",
+      "c182a",
+      "c182b",
+      "c182c",
+      "c182d",
+      "c182e",
+      "c182f",
+      "c182g",
+      "c182h",
+      "c182j",
+      "c182k",
+      "c182l",
+      "c182m",
+      "c182n",
+      "c182p",
+      "c182q"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://www.clubaereo.cl/wp-content/uploads/2019/10/POH-Cessna-182Q-1979.pdf#page=47"
+  },
+  {
+    "aircraft": [
+      "r182",
+      "ctr182"
+    ],
+    "positions": [
+      10,
+      20,
+      "Full"
+    ],
+    "source": "https://calgaryflyingclub.com/cfc-assets/uploads/2021/11/Cessna-182T-Aircraft-Operating-Manual-Final-.pdf#page=5"
+  },
+  {
+    "aircraft": [
+      "c180",
+      "c180a",
+      "c180h",
+      "c180j",
+      "c180k",
+      "c185",
+      "c185f",
+      "ca185e"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://cdn1.site-media.eu/images/document/7932383/POH1959CESSNA180B.pdf#page=15"
+  },
+  {
+    "aircraft": [
+      "c206h",
+      "cu206f",
+      "t206h",
+      "u206g"
+    ],
+    "positions": [
+      10,
+      20,
+      40
+    ],
+    "source": "https://txwg.cap.gov/media/cms/TXWG_CAP_Cessna_T206H_Introduction__A02434B63C386.pdf#page=47"
+  },
+  {
+    "aircraft": [
+      "t210n"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://data.tmorris.net/aviation/poh/rsv/doc/cessna-poh/Cessna_210_T210N-1982-POH_scanned.pdf#page=21",
+    "vfeKcas": [
+      158,
+      130,
+      116
+    ]
+  },
+  {
+    "aircraft": [
+      "c210l",
+      "c210n",
+      "ct210l",
+      "ct210m",
+      "p210n"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://data.tmorris.net/aviation/poh/rsv/doc/cessna-poh/Cessna_210_T210N-1982-POH_scanned.pdf#page=73"
+  },
+  {
+    "aircraft": [
+      "c310",
+      "c310c",
+      "c310d",
+      "c310i",
+      "c310j",
+      "c310k",
+      "c310l",
+      "c310n",
+      "c310p",
+      "c310q",
+      "c310r",
+      "ct310r"
+    ],
+    "positions": [
+      15,
+      35
+    ],
+    "source": "https://twincessna.org/wp-content/uploads/attachments/3A10_Rev_63%20cessna%20310%20TCDS.pdf#page=39"
+  },
+  {
+    "aircraft": [
+      "c337a",
+      "c337g",
+      "ct337g"
+    ],
+    "positions": [
+      "Takeoff",
+      25
+    ],
+    "source": "https://jasonblair.net/wp-content/uploads/2015/06/Cessna-1971-Super-Skymaster-337-POH.pdf#page=15"
+  },
+  {
+    "aircraft": [
+      "c340",
+      "c340a",
+      "c402c",
+      "c414",
+      "c414a",
+      "c421b",
+      "c421c"
+    ],
+    "positions": [
+      15,
+      30,
+      45
+    ],
+    "source": "https://mxdocs.thrustinstitute.com/wp-content/uploads/2025/06/Cessna-421C-Rev-23-Maint_Part2.pdf#page=72"
+  },
+  {
+    "aircraft": [
+      "pa28-181"
+    ],
+    "positions": [
+      10,
+      25,
+      40
+    ],
+    "source": "https://prcfi.com/wp-content/uploads/2025/01/Piper-Archer-III-PA-28-181-POH.pdf#page=38",
+    "vfeKcas": [
+      100,
+      100,
+      100
+    ]
+  },
+  {
+    "aircraft": [
+      "pa28-140",
+      "pa28-151",
+      "pa28-160",
+      "pa28-161",
+      "pa28-180",
+      "pa28-235",
+      "pa28-236",
+      "pa28r-180",
+      "pa28r-200",
+      "pa28r-201",
+      "pa28r-201t",
+      "pa28rt-201",
+      "pa28rt-201t"
+    ],
+    "positions": [
+      10,
+      25,
+      40
+    ],
+    "source": "https://clipperaviation.com/wp-content/uploads/2024/09/PA28-POH.pdf#page=148"
+  },
+  {
+    "aircraft": [
+      "pa32-260",
+      "pa32-300",
+      "pa32-301",
+      "pa32r-300",
+      "pa32r-301",
+      "pa32r-301t",
+      "pa32rt-300",
+      "pa32rt-300t"
+    ],
+    "positions": [
+      10,
+      25,
+      40
+    ],
+    "source": "https://intaerotechamt.com/Piper/PA32R%20POH.pdf#page=171"
+  },
+  {
+    "aircraft": [
+      "pa34-200",
+      "pa34-200t",
+      "pa34-220t"
+    ],
+    "positions": [
+      10,
+      25,
+      40
+    ],
+    "source": "https://www.skyservices-flightacademy.com/wp-content/uploads/2018/08/PA_34_220T_AFM.pdf#page=247"
+  },
+  {
+    "aircraft": [
+      "pa44-180"
+    ],
+    "positions": [
+      10,
+      25,
+      40
+    ],
+    "source": "https://www.mattbeyer.com/checklists/Checklist_PA44-Seminole.pdf#page=2",
+    "vfeKcas": [
+      109,
+      109,
+      109
+    ],
+    "speedSource": "https://www.lanierflightcenter.com/wp-content/uploads/2023/03/PA-44-180-Pilot-Information-Manual.pdf#page=42"
+  },
+  {
+    "aircraft": [
+      "pa46-310p",
+      "pa46-350p",
+      "pa46-500tp",
+      "pa46-600tp",
+      "pa46-700tp"
+    ],
+    "positions": [
+      10,
+      20,
+      36
+    ],
+    "source": "https://data.tmorris.net/aviation/poh/rsv/doc/other-poh/PiperMalibu_PA46-310_SN4608008-140.pdf#page=187"
+  },
+  {
+    "aircraft": [
+      "pa38-112"
+    ],
+    "positions": [
+      21,
+      34
+    ],
+    "source": "https://downloads.justflight.com/products/JFF003602/PA-38_Tomahawk_MSFS_Operations_Manual.pdf#page=14"
+  },
+  {
+    "aircraft": [
+      "pa24-180",
+      "pa24-250"
+    ],
+    "positions": [
+      9,
+      18,
+      27
+    ],
+    "source": "https://e23028d3f7.clvaw-cdnwnd.com/d4bb0b57adca708997a87d8572e19841/200026848-05b7505b78/Piper%20PA-24-180%20Owners%20Handbook-compressed.pdf?ph=e23028d3f7#page=15"
+  },
+  {
+    "aircraft": [
+      "pa30",
+      "pa39"
+    ],
+    "positions": [
+      "Takeoff",
+      27
+    ],
+    "source": "https://pipercomanche.info/piper/753_773-aoh_pa_30_c-rev_197311.pdf#page=56"
+  },
+  {
+    "aircraft": [
+      "pa23",
+      "pa23-160",
+      "pa23-250"
+    ],
+    "positions": [
+      "Takeoff",
+      50
+    ],
+    "source": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Piper+Aztec+Information+Manual+Excerpts-Master.PDF&ID=40243090#page=14"
+  },
+  {
+    "aircraft": [
+      "pa18-135",
+      "pa18-150",
+      "pa18a-150",
+      "pa18s-150"
+    ],
+    "positions": [
+      "First notch",
+      50
+    ],
+    "source": "https://www.cumulus-soaring.com/soarmn/msc/files/SuperCub-POH.pdf#page=35"
+  },
+  {
+    "aircraft": [
+      "pa20",
+      "pa22-125",
+      "pa22-135",
+      "pa22-150",
+      "pa22-160"
+    ],
+    "positions": [
+      20,
+      40
+    ],
+    "source": "https://jasonblair.net/wp-content/uploads/2021/10/Piper-Tri-Pacer-PA22-150-Owners-Manual.pdf#page=41"
+  },
+  {
+    "aircraft": [
+      "m20j"
+    ],
+    "positions": [
+      15,
+      33
+    ],
+    "source": "https://studylib.net/doc/27628295/mooney-service-manual-m20j-vol.-1-of-2",
+    "vfeKcas": [
+      126,
+      109
+    ],
+    "speedSource": "https://www.mattbeyer.com/poh/Mooney-M20J-POH.pdf#page=27"
+  },
+  {
+    "aircraft": [
+      "m20a",
+      "m20b",
+      "m20c",
+      "m20d",
+      "m20e",
+      "m20f",
+      "m20g"
+    ],
+    "positions": [
+      15,
+      33
+    ],
+    "source": "https://mxdocs.thrustinstitute.com/wp-content/uploads/2025/06/M20_Series_MM.pdf#page=85"
+  },
+  {
+    "aircraft": [
+      "m20",
+      "m20k",
+      "m20l",
+      "m20m",
+      "m20r",
+      "m20s",
+      "m20tn",
+      "m20u",
+      "m20v"
+    ],
+    "positions": [
+      15,
+      33
+    ],
+    "source": "https://intaerotechamt.com/Mooney/m20r.pdf#page=118"
+  },
+  {
+    "aircraft": [
+      "g58"
+    ],
+    "positions": [
+      15,
+      30
+    ],
+    "source": "https://www.redcliffeaeroclub.com.au/files/aircraft/BE58_POH.pdf#page=131",
+    "vfeKcas": [
+      152,
+      122
+    ],
+    "speedSource": "https://abul.org.br/biblioteca-digital/182/download#page=17"
+  },
+  {
+    "aircraft": [
+      "baron58",
+      "baron58p",
+      "baron58tc"
+    ],
+    "positions": [
+      15,
+      30
+    ],
+    "source": "https://www.redcliffeaeroclub.com.au/files/aircraft/BE58_POH.pdf#page=131"
+  },
+  {
+    "aircraft": [
+      "b55",
+      "a55",
+      "c55",
+      "d55",
+      "barone55"
+    ],
+    "positions": [
+      15,
+      30
+    ],
+    "source": "https://www.csobeech.com/files/Baron-ShopManual.pdf#page=75"
+  },
+  {
+    "aircraft": [
+      "bonanza-33",
+      "bonanza-35",
+      "bonanza-36",
+      "bonanza-a33",
+      "bonanza-a35",
+      "bonanza-a36",
+      "bonanza-a36tc",
+      "bonanza-b33",
+      "bonanza-b35",
+      "bonanza-b36tc",
+      "bonanza-c33",
+      "bonanza-c35",
+      "bonanza-d35",
+      "bonanza-e33",
+      "bonanza-e35",
+      "bonanza-f33",
+      "bonanza-f35",
+      "bonanza-g33",
+      "bonanza-g35",
+      "bonanza-g36",
+      "bonanza-h35",
+      "bonanza-j35",
+      "bonanza-k35",
+      "bonanza-m35",
+      "bonanza-n35",
+      "bonanza-p35",
+      "bonanza-s35",
+      "bonanza-v35",
+      "bonanza-v35a",
+      "f33a",
+      "v35b"
+    ],
+    "positions": [
+      15,
+      30
+    ],
+    "source": "https://www.aeroelectric.com/Reference_Docs/Beech/beech_v35b_f33a_f33c_a36_a36tc_b36tc_g36_mm_v2005.pdf#page=310"
+  },
+  {
+    "aircraft": [
+      "rv-3",
+      "rv-3b",
+      "rv-4",
+      "rv-6",
+      "rv-6a",
+      "rv-7",
+      "rv-7a",
+      "rv-8",
+      "rv-8a"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://vansairforce.net/threads/flap-overspeed-rv7a.207135/",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "rv-9",
+      "rv-9a"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://vansairforce.net/threads/rv9-flap-extension-positions.227115/",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "rv-10",
+      "rv-14",
+      "rv-14a"
+    ],
+    "positions": [
+      0,
+      15,
+      30
+    ],
+    "source": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV-14_Control_Deflections_Letter.pdf#page=1",
+    "reflex": -3,
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "rv-12",
+      "rv-12is",
+      "rv-12m"
+    ],
+    "positions": [
+      "Half",
+      "Full"
+    ],
+    "source": "https://www.vansaircraft.com/wp-content/uploads/2021/01/RV-12-FTS-Rev-7-1.pdf#page=47"
+  },
+  {
+    "aircraft": [
+      "sr22"
+    ],
+    "positions": [
+      16,
+      32
+    ],
+    "source": "https://tampabayaviation.com/wp-content/uploads/2023/01/SR22-POH.pdf#page=40",
+    "vfeKcas": [
+      120,
+      104
+    ],
+    "labels": [
+      "50%",
+      "100%"
+    ]
+  },
+  {
+    "aircraft": [
+      "sr20",
+      "sr22t"
+    ],
+    "positions": [
+      16,
+      32
+    ],
+    "source": "https://www.cirrus-sr22-net.com/wp-content/uploads/2013/06/Online-SR22-POH-13772-002.pdf#page=202",
+    "labels": [
+      "50%",
+      "100%"
+    ]
+  },
+  {
+    "aircraft": [
+      "da20c1",
+      "da40",
+      "da40ng",
+      "da42",
+      "da42ng",
+      "da62"
+    ],
+    "positions": [
+      "T/O",
+      "LDG"
+    ],
+    "source": "https://seagle.aero/docs/diamond-da40d-afm.pdf#page=219"
+  },
+  {
+    "aircraft": [
+      "p-mentor",
+      "p2002",
+      "p2006t",
+      "p2006t-ng",
+      "p2008",
+      "p2010",
+      "p2010-tdi",
+      "p2012",
+      "p2012-continental",
+      "p92"
+    ],
+    "positions": [
+      "T/O",
+      "Full"
+    ],
+    "source": "https://www.skyservices.it/fbo/documents/webnews/articles/505671c4-4403-44f0-9d3b-4d957fac0267/files/p2006tafmanalog-ed4r0.pdf-download.ashx#page=188"
+  },
+  {
+    "aircraft": [
+      "sling-hw",
+      "sling-hw-tw",
+      "sling-lsa",
+      "sling-tsi",
+      "sling2",
+      "sling4"
+    ],
+    "positions": [
+      10,
+      20,
+      34
+    ],
+    "source": "https://fcrs.co.za/documents/5/Sling-TSi-Pilot-Operating-Handbook-Rev-3.1.pdf#page=110",
+    "labels": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "aircraft": [
+      "mxt7-180",
+      "mt7-235"
+    ],
+    "positions": [
+      0,
+      24,
+      40
+    ],
+    "source": "https://mauleairinc.com/wp-content/uploads/2025/02/Maule-Brochure-2025-SMALL-NEW.pdf#page=28",
+    "reflex": -7
+  },
+  {
+    "aircraft": [
+      "m4-210c",
+      "m5-235c"
+    ],
+    "positions": [
+      15,
+      35
+    ],
+    "source": "https://www.sensenich.com/wp-content/uploads/2018/01/Aircraft_Type_Certificates_Maule_1302111281.pdf#page=43"
+  },
+  {
+    "aircraft": [
+      "m6-235",
+      "m7-235",
+      "m7-260",
+      "m8-235",
+      "m9-235",
+      "mx7-160",
+      "mx7-180c"
+    ],
+    "positions": [
+      0,
+      24,
+      40,
+      48
+    ],
+    "source": "https://mauleairinc.com/wp-content/uploads/2025/02/Maule-Brochure-2025-SMALL-NEW.pdf#page=28",
+    "reflex": -7
+  },
+  {
+    "aircraft": [
+      "onex",
+      "sonex",
+      "sonex-b",
+      "sonex-phoenix",
+      "subsonex",
+      "waiex",
+      "waiex-b"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://www.ansoneng.com/sample-page/products-summary/adjustable-flap-stops/"
+  },
+  {
+    "aircraft": [
+      "cc11"
+    ],
+    "positions": [
+      15,
+      30,
+      50
+    ],
+    "source": "https://cubcrafters.com/c/2017/02/g-series-flaps-and-ailerons-faqs/"
+  },
+  {
+    "aircraft": [
+      "aa5",
+      "aa5a",
+      "aa5b",
+      "ag5b"
+    ],
+    "positions": [
+      15,
+      30,
+      45
+    ],
+    "source": "https://grumman.net/cgrcc/a16ea.pdf#page=5",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "kitfox-speedster",
+      "kitfox-sti",
+      "kitfox1",
+      "kitfox2",
+      "kitfox3",
+      "kitfox4",
+      "kitfox5",
+      "kitfox6",
+      "kitfox7"
+    ],
+    "positions": [
+      "Half",
+      "Full"
+    ],
+    "source": "https://cfisher.com/kitfox/kitfox2poh.pdf#page=6",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "commander112",
+      "commander112b",
+      "commander112tc",
+      "commander112tca",
+      "commander114",
+      "commander114a",
+      "commander114b",
+      "commander114tc"
+    ],
+    "positions": [
+      10,
+      20,
+      "Full"
+    ],
+    "source": "https://d-emhl.nathorst.net/wp-content/uploads/2025/07/Commander-114-POH.pdf#page=47"
+  },
+  {
+    "aircraft": [
+      "legacy"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://documents.lancair.com/aircraft_documents/Legacy/Chapter-27-GeneralWiring.pdf#page=16",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "7gcbc",
+      "8gcbc"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      35
+    ],
+    "source": "https://www.ggc.aero/assets/Citabria_Manual.pdf#page=28"
+  },
+  {
+    "aircraft": [
+      "aa1",
+      "aa1a",
+      "aa1b",
+      "aa1c"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://grumman.net/cgrcc/a11ea.pdf#page=5",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "b60"
+    ],
+    "positions": [
+      15,
+      30
+    ],
+    "source": "https://royalairinc.com/wp-content/uploads/2019/10/6-flt-controls-1.pdf#page=7"
+  },
+  {
+    "aircraft": [
+      "be76"
+    ],
+    "positions": [
+      10,
+      20,
+      35
+    ],
+    "source": "https://www.aiaviationacademy.com/wp-content/uploads/2020/01/BE76-Pilots-Operating-Handbook-POH.pdf#page=26",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "be95",
+      "d95a"
+    ],
+    "positions": [
+      10,
+      20,
+      "Full"
+    ],
+    "source": "https://prayaviation.com/wp-content/uploads/2022/10/Beechcraft-Travelair-Pilot-Information-Manual.pdf#page=59",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "c23"
+    ],
+    "positions": [
+      10,
+      20,
+      "Full"
+    ],
+    "source": "https://airhawks.org/wp-content/uploads/2023/06/Sundowner-C23-POH-1.pdf#page=148"
+  },
+  {
+    "aircraft": [
+      "c140",
+      "c140a"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://www.john2031.com/cessna/120_140_140a/A-768.pdf#page=1",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "c195"
+    ],
+    "positions": [
+      15,
+      30,
+      45
+    ],
+    "source": "https://openairdocs.org/tcds/A-790",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "ca188b"
+    ],
+    "positions": [
+      10,
+      20
+    ],
+    "source": "https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/FAA-CT-8080-8D.pdf#page=537",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "ct303"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://openairdocs.org/tcds/A34CE"
+  },
+  {
+    "aircraft": [
+      "gc1b"
+    ],
+    "positions": [
+      "Full"
+    ],
+    "source": "https://openairdocs.org/tcds/A-766"
+  },
+  {
+    "aircraft": [
+      "glasair-i",
+      "glasair-ii-ft",
+      "glasair-ii-rg",
+      "glasair-iii"
+    ],
+    "positions": [
+      15,
+      30,
+      "Full"
+    ],
+    "source": "https://glasair-owners.com/wp-content/uploads/dlm_uploads/2017/01/632-0195-009-Glasair-II-and-III-Electric-Flap-Installation.pdf#page=8",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "glastar",
+      "sportsman"
+    ],
+    "positions": [
+      "Takeoff",
+      35
+    ],
+    "source": "https://glasair-owners.com/wp-content/uploads/dlm_uploads/2017/03/063-03003-01-sportsman-owners-manual.pdf#page=92",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "husky-a-1b",
+      "husky-a-1c-180"
+    ],
+    "positions": [
+      10,
+      20,
+      30
+    ],
+    "source": "https://janes.migavia.com/usa/aviat/husky-a-1.html"
+  },
+  {
+    "aircraft": [
+      "lancair320",
+      "lancair360"
+    ],
+    "positions": [
+      0,
+      15,
+      30,
+      45
+    ],
+    "source": "https://www.n91cz.com/Interesting_Technical_Reports/1988%20Lancair%20Brochure-small.pdf#page=9",
+    "travel": true,
+    "reflex": -7
+  },
+  {
+    "aircraft": [
+      "lancair200",
+      "lancair235"
+    ],
+    "positions": [
+      0,
+      10,
+      25
+    ],
+    "source": "https://www.n91cz.com/Interesting_Technical_Reports/1988%20Lancair%20Brochure-small.pdf#page=9",
+    "travel": true,
+    "reflex": -7
+  },
+  {
+    "aircraft": [
+      "lancair-es",
+      "lancair-esp",
+      "lancair-iv",
+      "lancair-ivp",
+      "lancair-ivpt"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "source": "https://www.eaa.org/~/media/files/eaa/aviationinterests/pilot%20resources/lancair_iv_and_ivp_training_manual.pdf#page=46",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "lc41"
+    ],
+    "positions": [
+      "Takeoff",
+      "Landing"
+    ],
+    "source": "https://studylib.net/doc/27939412/c400-poh"
+  },
+  {
+    "aircraft": [
+      "pa25-235"
+    ],
+    "positions": [
+      "Takeoff",
+      57
+    ],
+    "source": "https://www.psgc.co.uk/pdf/Piper_PA25-PawneeC-POH.pdf#page=53",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "pa601p"
+    ],
+    "positions": [
+      10,
+      20,
+      30,
+      45
+    ],
+    "source": "https://openairdocs.org/files/sha256/d4/67/d4673d93aa328a8410baaedc4cd2e9ae51e5b19cc45c19d6356e6abc893a5bbc#page=6",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "rans-s21",
+      "rans-s20"
+    ],
+    "positions": [
+      "Notch 1",
+      "Notch 2",
+      "Notch 3",
+      "Notch 4"
+    ],
+    "source": "https://www.rans.com/_files/ugd/6e941e_1878fd001a6147939b60fc086590bb61.pdf#page=150",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "rans-s7s"
+    ],
+    "positions": [
+      "Notch 1",
+      "Notch 2"
+    ],
+    "source": "https://www.planeimpressions.com/post/rans-s-7s-courier"
+  },
+  {
+    "aircraft": [
+      "rans-s19"
+    ],
+    "positions": [
+      "Takeoff",
+      "Landing"
+    ],
+    "travel": true,
+    "source": "https://www.rans.com/_files/ugd/6e941e_f605559a7e0f482f8e3bc533b2fa07a2.pdf#page=24"
+  },
+  {
+    "aircraft": [
+      "rv-15"
+    ],
+    "positions": [
+      "Notch 1",
+      "Notch 2",
+      "Notch 3",
+      "Notch 4"
+    ],
+    "source": "https://www.globalair.com/articles/its-an-rv-15-grin-an-interview-with-vans-test-pilot-axel-alvarez/6225",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "stinson108",
+      "stinson108-1",
+      "stinson108-2",
+      "stinson108-3"
+    ],
+    "positions": [
+      "Notch 1",
+      "Notch 2",
+      "Full"
+    ],
+    "source": "https://jasonblair.net/wp-content/uploads/2017/11/Stinson-Model-108-Series-Airplanes-General-Service-Manual.pdf#page=7",
+    "travel": true
+  },
+  {
+    "aircraft": [
+      "viking"
+    ],
+    "positions": [
+      23,
+      45
+    ],
+    "source": "https://aeroresourcesinc.com/uploads/197910-1979%20Bellanca%2017-30A%20Super%20Viking.pdf#page=5"
+  },
+  {
+    "aircraft": [
+      "xenos",
+      "xenos-b"
+    ],
+    "positions": [],
+    "source": "https://sonexflight.com/33/index.html"
+  }
+]

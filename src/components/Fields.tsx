@@ -1,5 +1,5 @@
 import type { Scenario } from "../core/types";
-import { U } from "../core/units";
+import { safeNumericInput, U } from "../core/units";
 import { CRUISE_ALTITUDE_MAX_M } from "../core/displayUnits";
 import { useId } from "react";
 import type { ReactNode } from "react";
@@ -74,9 +74,10 @@ export function NumberField({
               ? Number(value.toFixed(automatic ? 2 : 5))
               : ""
           }
-          onChange={(e) =>
-            onChange(e.target.value === "" ? NaN : Number(e.target.value))
-          }
+          onChange={(e) => {
+            const n = e.currentTarget.valueAsNumber;
+            onChange(safeNumericInput(n) ? n : NaN);
+          }}
           step={step}
           min={min}
           max={max}

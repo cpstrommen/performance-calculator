@@ -56,7 +56,10 @@ export function WeightView({
   }, [a, s, u.arm, u.mass, landingFuel]);
   const minMass = Math.max(
       0,
-      Math.min(s.emptyMassKg * 0.85, a.maxMassKg * 0.95),
+      Math.min(
+        Number.isFinite(s.emptyMassKg) ? s.emptyMassKg * 0.85 : 0,
+        a.maxMassKg * 0.95,
+      ),
     ),
     maxMass = Math.max(a.maxMassKg, current?.massKg || 0) * 1.08;
   const bounds = a.cgEnvelope.filter((v) => v.massKg >= minMass);
@@ -90,13 +93,6 @@ export function WeightView({
     ...(current ? [current.cgM] : []),
     ...trace.map((p) => p.x * u.arm),
   );
-  if (!current)
-    return (
-      <div className="notice error" role="alert">
-        Complete the loading inputs in the scenario panel before plotting weight
-        and balance.
-      </div>
-    );
   return (
     <>
       <div className="section-heading">
@@ -116,20 +112,22 @@ export function WeightView({
               : "attention")
           }
         >
-          {!current.inCG
-            ? current.withinWeight
-              ? "Outside CG limits"
-              : "Outside CG and weight limits"
-            : !current.withinWeight
-              ? "Above maximum weight"
-              : trace.some((p) => p.outsideCG)
-                ? "Fuel-burn CG leaves limits"
-                : current.stationIssues.length
-                  ? "Review loading"
-                  : "Within reference envelope"}
+          {!current
+            ? "Complete loading inputs"
+            : !current.inCG
+              ? current.withinWeight
+                ? "Outside CG limits"
+                : "Outside CG and weight limits"
+              : !current.withinWeight
+                ? "Above maximum weight"
+                : trace.some((p) => p.outsideCG)
+                  ? "Fuel-burn CG leaves limits"
+                  : current.stationIssues.length
+                    ? "Review loading"
+                    : "Within reference envelope"}
         </span>
       </div>
-      {current.stationIssues.length > 0 && (
+      {current && current.stationIssues.length > 0 && (
         <div className="notice error" role="alert">
           {current.stationIssues.join(" ")}
         </div>
@@ -187,11 +185,18 @@ export function WeightView({
               name: "Maximum takeoff weight",
               color: "var(--chart-reference)",
               points: [
-                { x: maximumBounds.forwardM / u.arm, y: a.maxMassKg / u.mass },
+                {
+                  x: maximumBounds.forwardM / u.arm,
+                  y: a.maxMassKg / u.mass,
+                },
                 { x: maximumBounds.aftM / u.arm, y: a.maxMassKg / u.mass },
               ],
             },
-            { name: "Fuel-burn trace", color: "var(--accent)", points: trace },
+            {
+              name: "Fuel-burn trace",
+              color: "var(--accent)",
+              points: trace,
+            },
           ]}
           xLabel={`CG aft of datum (${u.armName})`}
           yLabel={`Weight (${u.massName})`}
@@ -238,7 +243,7 @@ export function WeightView({
             </thead>
             <tbody>
               {a.stations.map((st) => {
-                const m = s.stationMasses[st.id] || 0,
+                const m = s.stationMasses[st.id] ?? 0,
                   arm = s.stationArms[st.id] ?? st.armM;
                 return (
                   <tr key={st.id}>
@@ -253,6 +258,7 @@ export function WeightView({
                     <td>
                       <NumberField
                         label={`${st.name} weight`}
+                        min={0}
                         value={m / u.mass}
                         onChange={(n) =>
                           set({

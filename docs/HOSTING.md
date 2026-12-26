@@ -1,13 +1,13 @@
 # GitHub Pages behind the AERFEC reverse proxy
 
-The production artifact is `dist/`: HTML, JavaScript, CSS, font, logo and favicon. All calculations and bundled data run in the browser. Hash navigation (`#envelope`, `#icing`, `#calculator`, `#propulsion`, `#performance`, `#mission`, `#loading`, `#data`) needs no server-side route fallback.
+The production artifact is `dist/`: HTML, JavaScript, CSS, font, logo and favicon. All calculations and bundled data run in the browser. Hash navigation (`#envelope`, `#icing`, `#calculator`, `#propulsion`, `#performance`, `#aerodynamics`, `#mission`, `#loading`, `#data`) needs no server-side route fallback.
 
 The default Vite asset base is `./`. This makes the **same build** usable at both locations:
 
 - Public: `https://aerfec.strommen.ch/`
 - Origin: `https://cpstrommen.github.io/performance-calculator/`
 
-Relative asset paths follow the directory that served `index.html`, including imported fonts and the logo/favicon. Keep the trailing slash on the project URL. `APP_BASE=/specific-prefix/` remains available for a deliberately fixed-prefix build, but is unnecessary for this architecture. See [Vite's relative-base support](https://vite.dev/guide/build.html#relative-base).
+Relative asset paths follow the directory that served `index.html`, including imported fonts, the logo, favicon, Datasets chunk and planning workers. After an asset-path change, open Datasets and run both Cruise Optimization and Payload–Range. They load JavaScript on demand and must receive JavaScript responses from the same origin. A restrictive Content Security Policy must permit these same-origin workers. Keep the trailing slash on the project URL. `APP_BASE=/specific-prefix/` remains available for a deliberately fixed-prefix build, but is unnecessary for this architecture. See [Vite's relative-base support](https://vite.dev/guide/build.html#relative-base).
 
 ## Automatic Publication
 
@@ -15,7 +15,7 @@ The entry point is [CI and Pages](../.github/workflows/pages.yml). A push to any
 
 1. In repository **Settings → Pages**, choose **GitHub Actions** as the publishing source. Check that the `github-pages` environment permits deployment from `main`. Environment approvals, if configured, still apply.
 2. The verification job installs Node 24, Python 3.12 and locked npm dependencies on Ubuntu. It checks formatting, rebuilds the catalog, runs numerical tests and verifies the full descent report. It then type-checks and builds the production site.
-3. Playwright uses a strict static server and desktop and mobile Chromium profiles. It runs the complete suite at the root and selected asset, navigation and saved-trip tests under `/performance-calculator/`. The public-file check inspects both the output tree and tracked paths before artifact upload.
+3. Playwright uses a strict static server and desktop and mobile Chromium profiles. It runs the complete suite at the root and selected asset, navigation, Datasets, cruise optimization, payload, flap, numeric input and saved-trip tests under `/performance-calculator/`. The public-file check inspects both the output tree and tracked paths before artifact upload.
 4. On eligible runs the workflow uploads only `dist/`. The dependent deploy job receives Pages write and OIDC token permissions. It publishes that same artifact with the official GitHub Pages action. A failed verification leaves the last deployed artifact in place.
 5. Review the [workflow runs](https://github.com/cpstrommen/performance-calculator/actions/workflows/pages.yml) and the [Pages deployments](https://github.com/cpstrommen/performance-calculator/deployments/github-pages). The README badges reflect the main-branch workflow result and the most recent deployment status. The two can differ when verification fails before deployment.
 
@@ -49,4 +49,4 @@ Ensure HTTP redirects to the public HTTPS hostname and that root requests reach 
 
 Use the [release checklist](DEPLOYMENT_REVIEW.md) to reproduce the pipeline. When checking routing after publication, inspect the project URL first. Its HTML, generated script, CSS, favicon and logo should return successful responses with the correct content types. Then test the same assets through the custom domain and refresh a hash route. A successful HTML response with a missing hashed bundle usually points to a stale HTML cache or a missing project-directory prefix.
 
-A local build cannot check account permissions, the proxy configuration, DNS propagation or public TLS. Keep private research and the draft paper outside `public/`. The artifact guard rejects unexpected output paths, PDFs and symbolic links.
+A local build cannot check account permissions, the proxy configuration, DNS propagation or public TLS. Keep private research and the draft paper outside `public/`. The artifact guard rejects unexpected output paths, PDFs and symbolic links. The local Vite server also denies access to draft paper files, their build tools, planning notes and private references. Only files in the production artifact belong on the origin.

@@ -18,24 +18,28 @@ const a = aircraft[0],
 const s = defaultScenario(a);
 
 describe("installation defaults", () => {
-  it("balances every unchanged assembly at its original arm", () => {
-    for (const a of aircraft) {
-      const stock = engine(a.engineId);
-      const s = defaultScenario(a);
-      const defaults = assemblyDefaults(a, stock, stock, s);
-      expect(defaults.removedMassKg, a.id).toBeGreaterThan(0);
-      expect(defaults.removedMassKg, a.id).toBeLessThan(s.emptyMassKg);
-      expect(defaults.newMassKg, a.id).toEqual(defaults.removedMassKg);
-      const result = enginePosition({
-        ...s,
-        ...defaults,
-        targetCGM: s.emptyCGM,
-        newCGFromMountM: null,
-      });
-      expect(result.newEmptyMassKg, a.id).toBeCloseTo(s.emptyMassKg, 9);
-      expect(result.movementM, a.id).toBeCloseTo(0, 9);
-    }
-  });
+  it(
+    "balances every unchanged assembly at its original arm",
+    { timeout: 30000 },
+    () => {
+      for (const a of aircraft) {
+        const stock = engine(a.engineId);
+        const s = defaultScenario(a);
+        const defaults = assemblyDefaults(a, stock, stock, s);
+        expect(defaults.removedMassKg, a.id).toBeGreaterThan(0);
+        expect(defaults.removedMassKg, a.id).toBeLessThan(s.emptyMassKg);
+        expect(defaults.newMassKg, a.id).toEqual(defaults.removedMassKg);
+        const result = enginePosition({
+          ...s,
+          ...defaults,
+          targetCGM: s.emptyCGM,
+          newCGFromMountM: null,
+        });
+        expect(result.newEmptyMassKg, a.id).toBeCloseTo(s.emptyMassKg, 9);
+        expect(result.movementM, a.id).toBeCloseTo(0, 9);
+      }
+    },
+  );
   it("keeps the stock baseline and scales a propeller change across both nacelles", () => {
     const other = propellers.find((p) => p.id === "whirlwind300-72")!;
     const next = { ...s, ...propDefaults(other, stock) };

@@ -1,14 +1,16 @@
 # Flight envelope, icing and air-data tools
 
-The Envelope, Icing and Calculator tabs share an independent aircraft selection and air-data state. Changing these tools leaves the general-aviation scenario intact. All calculations run in the browser. Relative asset paths and hash routes work at both a domain root and a GitHub Pages project path.
+The Envelope, Icing and Calculators tabs share an independent aircraft selection and air-data state. Changing these tools leaves the general-aviation scenario intact. All calculations run in the browser. Relative asset paths and hash routes work at both a domain root and a GitHub Pages project path.
 
-**View in Envelope** and **View in Icing** copy the Performance aircraft, loaded weight, lift settings and cruise point labeled **Flight Condition** into the selected chart. The marker uses the scenario’s air density and speed of sound. Static pressure determines pressure altitude. The icing overlay uses the ISA temperature offset at cruise.
+**View in Envelope** and **View in Icing** copy the Performance aircraft, loaded weight, lift settings and cruise point labeled **Flight Condition** into the selected chart. The marker uses the scenario’s air density and speed of sound. Static pressure determines pressure altitude. The icing overlay uses the ISA temperature offset at cruise. A fixed [flap position](ADVANCED_PERFORMANCE.md#flap-position) supplies the configured maximum lift coefficient at both low and high altitude. When the profile includes a VFE, the summary shows it and the chart clips the upper speed at its local Mach equivalent. Selecting another aircraft clears that scenario-specific constraint.
 
 **View in Envelope** from Climb & Trip plots the trip at its cruise-start reference weight. Each checkpoint uses the scenario atmosphere at its elevation. Climb holds selected EAS and cruise updates speed as fuel burns. Automatic descent follows a calibrated-speed schedule with terminal deceleration. A manual TAS gives a vertical descent on the KTAS axis. The chart joins the speeds at cruise altitude with zero time, distance or fuel attributed to acceleration. See [Descent Models](DESCENT.md) for the calculation, controls and differences from the generic arrival lines.
 
-**Dep Elev** and **Dest Elev** are independent MSL elevations. Departure elevation is shared with Atmosphere. Each begins at zero in a new scenario. The atmosphere uses the departure weather throughout, including below departure elevation. The trip chart shows MSL elevations, whereas the transferred trace uses pressure altitude. On Weight & Balance the green dot shows takeoff after taxi and the red dot shows landing with remaining fuel. Trips without a solution have no landing marker.
+**Dep Elev** and **Dest Elev** are independent MSL elevations. Departure elevation is shared with Atmosphere. Each begins at zero in a new scenario. The departure conditions anchor the optional [weather levels](ADVANCED_PERFORMANCE.md#weather-aloft). Below the departure field the entered lapse rate and departure wind apply. The trip chart shows MSL elevations, whereas the transferred trace uses pressure altitude. On Weight & Balance the green dot shows takeoff after taxi and the red dot shows landing with remaining fuel. Trips without a solution have no landing marker.
 
-Local development: `npm install`, then `npm run dev`. Open the displayed local URL with `#envelope`, `#icing` or `#calculator`. Build with `npm run build`; numerical checks use `npm test`, and static-site browser checks use `npm run test:e2e` after building.
+For local development, run `npm ci` followed by `npm run dev`. Open the displayed local URL with `#envelope`, `#icing` or `#calculator`. Build with `npm run build`; numerical checks use `npm test`, and static-site browser checks use `npm run test:e2e` after building.
+
+See [Advanced E6B](ADVANCED_PERFORMANCE.md#advanced-e6b) for the navigation, vertical planning, diversion and flow calculators below the air-data solver.
 
 ## Sources and data boundaries
 
@@ -16,7 +18,7 @@ The separate [explorer catalog](../data/explorer/README.md) lists all aircraft v
 
 Published VMO/MMO, VNE and altitude limits define the high-speed and upper boundaries where available. Undigitized fields use explicit family references. A reference mass is not necessarily the precise approved mass of every weight, engine or modification variant: several variants intentionally share the same geometry or mass model. Where a source lists IAS without a calibration table, this version uses its numerical value as CAS; the source note identifies that choice.
 
-The displayed lower boundary is a **reference 1g lift model**, not a digitized aircraft buffet or thrust-limited envelope. Clean/landing lift coefficients are editable and generally use class reference values. The Rocket values are fitted to the catalog's reference stall speeds. The chart does not include thrust availability, buffet, maneuver-load margins, flap placards, tail-specific modifications, RVSM restrictions or a complete AFM configuration envelope.
+The displayed lower boundary is a **reference 1g lift model**, not a digitized aircraft buffet or thrust-limited envelope. Clean/landing lift coefficients are editable and generally use class reference values. The Rocket values are fitted to the catalog's reference stall speeds. The chart does not include thrust availability, buffet, maneuver-load margins, a scheduled change of flap setting, tail-specific modifications, RVSM restrictions or a complete AFM configuration envelope.
 
 ## Atmosphere and air data
 
@@ -31,7 +33,7 @@ For static pressure `p`, absolute static temperature `T` and Mach `M`:
 - Through Mach 1, the impact pressure is `qc = p [(1 + (gamma−1) M²/2)^(gamma/(gamma−1)) − 1]`.
 - Above Mach 1, the Rayleigh pitot relation gives `qc = p [(1.2 M²)^3.5 × (6 / (7 M² − 1))^2.5 − 1]`. This accounts for total-pressure loss across a [normal shock](https://www.grc.nasa.gov/www/BGH/normal.html). The inverse uses bisection on the supersonic branch.
 - CAS is the sea-level standard-temperature speed producing the same impact pressure. It includes compressibility and is not obtained by multiplying TAS by the square root of density ratio.
-- Total air temperature with recovery factor `r`: `TAT_K = T [1 + r (gamma−1) M²/2]`. The default recovery factor is 1.0 and can be edited in the Calculator. Temperatures are converted to kelvin before this calculation.
+- Total air temperature with recovery factor `r`: `TAT_K = T [1 + r (gamma−1) M²/2]`. The default recovery factor is 1.0 and can be edited in the air-data calculator. Temperatures are converted to kelvin before this calculation.
 - Freestream mass flux: `G = rho V`. The requested “mass flow” has units of mass per area per time; total mass flow through an inlet would additionally require its effective area. `1 lb/(in²·s) = 703.06958 kg/(m²·s)`.
 
 The compressible-flow relations are described in [NASA's isentropic-flow reference](https://www.grc.nasa.gov/www/BGH/isentrop.html). The model omits humidity corrections, probe position errors and variation in the specific-heat ratio.
@@ -62,13 +64,13 @@ Inputs remain editable; calculated fields become additional inputs if edited. Cl
 
 ### Editing a chart point
 
-Both charts use the Calculator’s eight fields, unit conversion, ISA constraint, TAT recovery and solver. Selecting a profile or clicking the plot seeds the editor with the current axis speed, pressure altitude and, for a nonstandard atmosphere, SAT. On a solved point, a new speed or mass flux replaces the prior speed input. A new altitude replaces the other altitude and entering SAT or TAT releases ISA and replaces the other temperature. Use **Clear inputs** to enter a different independent combination. Changing axis preserves the point and selects the new speed coordinate for editing.
+Both charts use the air-data calculator’s eight fields, unit conversion, ISA constraint, TAT recovery and solver. Selecting a profile or clicking the plot seeds the editor with the current axis speed, pressure altitude and, for a nonstandard atmosphere, SAT. On a solved point, a new speed or mass flux replaces the prior speed input. A new altitude replaces the other altitude and entering SAT or TAT releases ISA and replaces the other temperature. Use **Clear inputs** to enter a different independent combination. Changing axis preserves the point and selects the new speed coordinate for editing.
 
-A solved edit updates the plotted point, temperature profile and icing results. For a point sent from Calculator, a direct edit updates the Calculator inputs too. Clicking a separate point leaves the original marker available for comparison. An incomplete or conflicting edit hides the corresponding selection and its results until the inputs solve again.
+A solved edit updates the plotted point, temperature profile and icing results. For a point sent from **Calculators**, a direct edit also updates the air-data inputs. Clicking a separate point leaves the original marker available for comparison. An incomplete or conflicting edit hides the corresponding selection and its results until the inputs solve again.
 
 ## Envelope and speed schedules
 
-Envelope and Icing share a saved horizontal axis. Mach is the default. KCAS and KTAS always use knots, regardless of the display units for other fields. The chart converts each boundary, profile and test region at its local altitude. KCAS uses static pressure, while KTAS uses the local speed of sound for the selected ISA offset. Calculator and scenario markers and trip checkpoints retain their own air data. Chart clicks invert the selected speed at the clicked altitude. Changing axes preserves the selected flight condition.
+Envelope and Icing share a saved horizontal axis. Mach is the default. KCAS and KTAS always use knots, regardless of the display units for other fields. The chart converts each boundary, profile and test region at its local altitude. KCAS uses static pressure, while KTAS uses the local speed of sound for the selected ISA offset. Air-data and scenario markers and trip checkpoints retain their own air data. Chart clicks invert the selected speed at the clicked altitude. Changing axes preserves the selected flight condition.
 
 At a specified pressure altitude, the upper speed is `min(M_from_VMO(p), MMO)`. The Rocket uses its VNE CAS branch without a separate MMO. Recorded low-altitude speed branches are applied where present, including the ERJ transition from 250 knots at 8,000 feet to 320 knots at 10,000 feet.
 

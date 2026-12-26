@@ -1209,5 +1209,96 @@
       "RU_41"
     ],
     "notes": "Installed rating class. RPM, fuel and power lapse are comparison inputs."
+  },
+  {
+    "id": "ae330",
+    "name": "Austro AE330 output shaft",
+    "hp": 180,
+    "rpm": 2300,
+    "kind": "turbo",
+    "sources": [
+      "DA62_SPEC"
+    ],
+    "criticalAltitudeM": 3048,
+    "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons.",
+    "automaticFuelControl": true,
+    "fuelDensityKgM3": 800,
+    "defaultBSFC": 0.38,
+    "category": "Electronic Ignition (Rotax et al)"
+  },
+  {
+    "id": "tae135",
+    "name": "Thielert Centurion output shaft",
+    "hp": 135,
+    "rpm": 2300,
+    "kind": "turbo",
+    "sources": [
+      "DA42_ORIG"
+    ],
+    "criticalAltitudeM": 3048,
+    "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons.",
+    "automaticFuelControl": true,
+    "fuelDensityKgM3": 800,
+    "defaultBSFC": 0.38,
+    "category": "Electronic Ignition (Rotax et al)"
+  },
+  {
+    "id": "tio541-380",
+    "name": "Lycoming TIO-541 Duke",
+    "hp": 380,
+    "rpm": 2900,
+    "kind": "turbo",
+    "sources": [
+      "RU_63"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons."
+  },
+  {
+    "id": "tsio520-250",
+    "name": "Continental TSIO-520 Crusader",
+    "hp": 250,
+    "rpm": 2400,
+    "kind": "turbo",
+    "sources": [
+      "RU_180"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons."
+  },
+  {
+    "id": "tsio360-225",
+    "name": "Continental TSIO-360 Skymaster",
+    "hp": 225,
+    "rpm": 2800,
+    "kind": "turbo",
+    "sources": [
+      "RU_181"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "notes": "Installed rating reference. Generic RPM, power plateau and fuel model for comparisons."
+  },
+  {
+    "id": "io540-s1a5",
+    "name": "Lycoming IO-540-S1A5 · Aerostar turbo",
+    "hp": 290,
+    "rpm": 2575,
+    "kind": "turbo",
+    "sources": [
+      "601P_SERIES"
+    ],
+    "criticalAltitudeM": 4876.8,
+    "notes": "Turbo-normalized installation. Critical altitude and fuel consumption use a class model."
+  },
+  {
+    "id": "io320-160",
+    "name": "Lycoming IO-320 Twin Comanche",
+    "hp": 160,
+    "rpm": 2700,
+    "kind": "na",
+    "sources": [
+      "RU_392"
+    ],
+    "notes": "Installed power class with representative shaft speed."
   }
 ]

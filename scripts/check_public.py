@@ -26,13 +26,18 @@ for url in re.findall(r'(?:src|href)="([^"]+)"', html):
         continue
     if not url.startswith('./') or '..' in url or not (DIST / url).is_file():
         raise SystemExit(f'Broken or non-relative asset: {url}')
-tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
-for name in tracked:
-    if not name or not (ROOT / name).is_file():
+# Include untracked candidates during local review so a missing ignore rule
+# fails before staging. CI checks the same paths in the clean checkout.
+paths = subprocess.check_output(
+    ['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=ROOT,
+).decode().split('\0')
+for name in paths:
+    if not name:
         continue
     lower = name.casefold()
-    if (lower.startswith(('docs/paper/', 'private-references/', 'output/pdf/'))
-            or Path(lower).name == 'plan.md'
+    if (lower.startswith(('docs/paper/', 'private-references/', 'output/pdf/', 'tmp/pdfs/'))
+            or lower in ('scripts/build_paper.py', 'scripts/paper_data.ts')
+            or Path(lower).name in ('plan.md', 'roadmap.md')
             or ('as5562' in lower and lower.endswith('.pdf'))):
-        raise SystemExit(f'Private file is tracked: {name}')
+        raise SystemExit(f'Private file in public Git paths: {name}')
 print('Pages asset, project path and private-file checks passed.')

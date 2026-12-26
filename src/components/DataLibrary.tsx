@@ -1,16 +1,13 @@
 import { useMemo, useState } from "react";
 import gapRegister from "../../data/gap-resolutions.json";
-import {
-  aircraft,
-  coverage,
-  engines,
-  research as rawResearch,
-  sources,
-} from "../data";
+import { aircraft, engines, sources } from "../data";
 import { uiText } from "../uiText";
 import { BenchmarkTable, ClimbBenchmarkTable } from "./PerformanceView";
 
-const research = rawResearch.map((r) => ({
+import catalog from "../../data/catalog.json";
+import type { ResearchRow } from "../core/types";
+const { coverage } = catalog;
+const research = (catalog.records as ResearchRow[]).map((r) => ({
   ...r,
   point: uiText(r.point),
   value: uiText(r.value),
@@ -23,7 +20,7 @@ const gaps = gapRegister.items.map((g) => ({
   action: uiText(g.action),
   remaining: uiText(g.remaining),
 }));
-export function DataLibrary() {
+export default function DataLibrary() {
   const [query, setQuery] = useState(""),
     [status, setStatus] = useState("All statuses"),
     [page, setPage] = useState(0),
@@ -100,9 +97,8 @@ export function DataLibrary() {
       ) : view === "gaps" ? (
         <>
           <div className="notice">
-            Every known gap has a treatment. Required aircraft records, missing
-            operating maps and independent test evidence are still identified
-            below; they have not been replaced by fabricated values.
+            Each entry describes the current calculation and the aircraft
+            records, operating maps or test results still needed to verify it.
           </div>
           <div className="gap-list">
             {gaps.map((g) => (

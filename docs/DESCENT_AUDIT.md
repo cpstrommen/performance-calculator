@@ -1,5 +1,7 @@
 # Descent Audit by Aircraft
 
+**360 stock profiles completed.** Of these, 343 require additional drag during at least one descent step.
+
 This report runs the [trip model](DESCENT.md) with the stock installation, default loading, sea-level departure and destination, standard atmosphere, no wind and an 8,000 ft cruise. It uses 300 NM unless the default fuel load runs out. In that case it retries 80 NM at the same altitude. The SubSonex requires a jet thrust model and has no trip solution.
 
 The reference column gives a published power-on target in KIAS where one is used. All other targets come from the performance model. Top KCAS and KTAS reflect speed and power constraints. End KTAS is the modeled terminal speed at destination elevation. Distance and fuel cover only descent. The drag column flags a segment where the clean model would need additional drag at the assumed minimum power. The report checks numerical behavior. Individual aircraft still need independent flight or handbook comparisons.
@@ -18,10 +20,18 @@ Recreate with `node scripts/descent_report.mjs` from the repository root. Use `-
 | American General AG-5B Tiger | 300 | 500 | — | 110.4 | 124.3 | 72.1 | 29.3 | 0.90 | Yes |
 | Aviat Husky A-1B | 300 | 500 | — | 94.1 | 106.0 | 61.9 | 25.0 | 1.07 | Yes |
 | Aviat Husky A-1C-180 | 300 | 500 | — | 94.1 | 106.0 | 61.9 | 25.0 | 1.07 | Yes |
+| Beechcraft 76 Duchess | 300 | 500 | — | 126.0 | 141.9 | 81.8 | 33.4 | 2.14 | Yes |
+| Beechcraft 95 Travel Air | 300 | 500 | — | 121.0 | 136.3 | 78.6 | 32.1 | 2.10 | Yes |
+| Beechcraft B60 Duke | 300 | 500 | — | 155.2 | 174.7 | 97.2 | 41.0 | 5.15 | Yes |
 | Beechcraft Baron 58 | 300 | 500 | — | 148.0 | 166.5 | 89.9 | 38.9 | 3.66 | Yes |
 | Beechcraft Baron 58P | 300 | 500 | — | 154.8 | 174.2 | 97.9 | 40.9 | 4.30 | Yes |
+| Beechcraft Baron 58TC | 300 | 500 | — | 155.3 | 174.8 | 95.7 | 40.9 | 4.32 | Yes |
 | Beechcraft Baron 95-B55 (T42A) | 300 | 500 | — | 144.0 | 162.1 | 85.5 | 37.8 | 3.33 | Yes |
+| Beechcraft Baron A55 | 300 | 500 | — | 144.3 | 162.4 | 84.3 | 37.8 | 3.35 | Yes |
+| Beechcraft Baron C55 | 300 | 500 | — | 148.9 | 167.6 | 85.5 | 38.9 | 3.71 | Yes |
+| Beechcraft Baron D55 | 300 | 500 | — | 148.9 | 167.6 | 85.5 | 38.9 | 3.71 | Yes |
 | Beechcraft Baron E-55 | 300 | 500 | — | 148.6 | 167.2 | 87.0 | 38.9 | 3.70 | Yes |
+| Beechcraft Baron G58 | 300 | 500 | — | 148.8 | 167.5 | 98.7 | 39.5 | 3.84 | No |
 | Beechcraft Bonanza 35 | 300 | 500 | — | 115.1 | 129.6 | 67.0 | 30.1 | 1.12 | Yes |
 | Beechcraft Bonanza 36 | 300 | 500 | — | 128.7 | 145.0 | 76.6 | 33.8 | 1.78 | Yes |
 | Beechcraft Bonanza A35 | 300 | 500 | — | 115.1 | 129.6 | 67.0 | 30.1 | 1.12 | Yes |
@@ -47,6 +57,7 @@ Recreate with `node scripts/descent_report.mjs` from the repository root. Use `-
 | Beechcraft Bonanza V35A | 300 | 500 | — | 130.9 | 147.4 | 76.0 | 34.2 | 1.79 | Yes |
 | Beechcraft Bonanza V35B · 74-gal tanks | 300 | 500 | — | 133.0 | 149.7 | 76.0 | 34.7 | 1.79 | Yes |
 | Beechcraft C23 Sundowner | 300 | 500 | — | 106.9 | 120.4 | 72.3 | 28.5 | 0.98 | Yes |
+| Beechcraft D95A Travel Air | 300 | 500 | — | 121.0 | 136.3 | 78.6 | 32.1 | 2.10 | Yes |
 | Beechcraft Debonair / Bonanza 33 | 300 | 500 | — | 119.3 | 134.4 | 72.7 | 31.4 | 1.36 | Yes |
 | Beechcraft Debonair / Bonanza A33 | 300 | 500 | — | 119.3 | 134.4 | 72.7 | 31.4 | 1.36 | Yes |
 | Beechcraft Debonair / Bonanza B33 | 300 | 500 | — | 119.3 | 134.4 | 72.7 | 31.4 | 1.36 | Yes |
@@ -127,9 +138,22 @@ Recreate with `node scripts/descent_report.mjs` from the repository root. Use `-
 | Cessna 206H | 300 | 500 | — | 119.5 | 134.6 | 78.9 | 31.7 | 1.88 | Yes |
 | Cessna 210L | 300 | 500 | — | 133.8 | 150.7 | 76.0 | 34.9 | 1.78 | Yes |
 | Cessna 210N Centurion | 300 | 500 | — | 128.2 | 144.4 | 79.2 | 33.8 | 1.77 | Yes |
+| Cessna 310 | 300 | 500 | — | 141.0 | 158.8 | 88.0 | 37.2 | 3.07 | Yes |
+| Cessna 310C | 300 | 500 | — | 145.1 | 163.3 | 91.1 | 38.3 | 3.38 | Yes |
+| Cessna 310D | 300 | 500 | — | 145.1 | 163.3 | 91.1 | 38.3 | 3.38 | Yes |
+| Cessna 310I | 300 | 500 | — | 145.6 | 163.9 | 90.8 | 38.4 | 3.38 | Yes |
+| Cessna 310J | 300 | 500 | — | 145.6 | 163.9 | 90.8 | 38.4 | 3.38 | Yes |
+| Cessna 310K | 300 | 500 | — | 145.5 | 163.8 | 91.1 | 38.4 | 3.38 | Yes |
+| Cessna 310L | 300 | 500 | — | 145.5 | 163.8 | 91.1 | 38.4 | 3.38 | Yes |
+| Cessna 310N | 300 | 500 | — | 145.5 | 163.8 | 91.1 | 38.4 | 3.38 | Yes |
+| Cessna 310P | 300 | 500 | — | 145.4 | 163.7 | 91.6 | 38.4 | 3.37 | Yes |
 | Cessna 310Q | 300 | 500 | — | 145.3 | 163.6 | 92.1 | 38.4 | 3.37 | Yes |
 | Cessna 310R | 300 | 500 | — | 149.3 | 168.1 | 96.3 | 39.5 | 3.71 | Yes |
+| Cessna 337A Skymaster | 300 | 500 | — | 129.2 | 145.4 | 78.9 | 34.0 | 2.63 | Yes |
+| Cessna 337G Skymaster | 300 | 500 | — | 128.6 | 144.8 | 82.1 | 34.0 | 2.60 | Yes |
+| Cessna 340 | 300 | 500 | — | 146.7 | 165.2 | 95.2 | 38.9 | 3.67 | Yes |
 | Cessna 340A | 300 | 500 | — | 151.1 | 170.1 | 99.7 | 40.1 | 4.08 | No |
+| Cessna 402C | 300 | 500 | — | 144.1 | 162.2 | 96.1 | 38.3 | 4.17 | Yes |
 | Cessna 414 | 300 | 500 | — | 148.8 | 167.5 | 95.3 | 39.4 | 4.06 | Yes |
 | Cessna 414A | 300 | 500 | — | 143.3 | 161.3 | 101.1 | 38.4 | 3.91 | No |
 | Cessna 421B | 300 | 500 | — | 160.9 | 181.0 | 102.8 | 42.5 | 5.18 | Yes |
@@ -147,6 +171,9 @@ Recreate with `node scripts/descent_report.mjs` from the repository root. Use `-
 | Cessna T210L | 300 | 500 | — | 133.4 | 150.2 | 78.9 | 35.0 | 1.75 | Yes |
 | Cessna T210M | 300 | 500 | — | 133.1 | 149.9 | 80.5 | 35.0 | 1.73 | Yes |
 | Cessna T210N Turbo Centurion | 300 | 500 | — | 127.9 | 144.0 | 80.5 | 33.8 | 1.76 | Yes |
+| Cessna T303 Crusader | 300 | 500 | — | 140.6 | 158.3 | 92.7 | 37.3 | 3.27 | Yes |
+| Cessna T310R | 300 | 500 | — | 149.0 | 167.7 | 97.6 | 39.5 | 3.70 | Yes |
+| Cessna T337G Skymaster | 300 | 500 | — | 130.2 | 146.7 | 88.6 | 34.7 | 2.76 | Yes |
 | Cessna TR182 | 300 | 500 | — | 120.3 | 135.5 | 74.9 | 31.7 | 1.42 | Yes |
 | Cessna U206F | 300 | 500 | — | 119.5 | 134.6 | 77.0 | 31.6 | 1.80 | Yes |
 | Cessna U206G Stationair | 300 | 500 | — | 118.2 | 133.1 | 76.7 | 31.3 | 1.81 | Yes |
@@ -168,6 +195,9 @@ Recreate with `node scripts/descent_report.mjs` from the repository root. Use `-
 | Diamond DA20-C1 Eclipse | 300 | 500 | — | 110.8 | 124.8 | 68.8 | 29.2 | 0.59 | Yes |
 | Diamond DA40 | 300 | 500 | — | 126.5 | 142.4 | 76.5 | 33.2 | 1.06 | Yes |
 | Diamond DA40 NG | 300 | 500 | — | 136.3 | 153.5 | 79.8 | 35.7 | 0.99 | Yes |
+| Diamond DA42 NG | 300 | 500 | — | 158.1 | 177.9 | 89.5 | 41.2 | 2.15 | Yes |
+| Diamond DA42 Twin Star | 300 | 500 | — | 147.5 | 166.0 | 83.0 | 38.4 | 1.70 | Yes |
+| Diamond DA62 | 300 | 500 | — | 156.8 | 176.4 | 91.7 | 41.0 | 2.29 | Yes |
 | Ercoupe 415-C | 300 | 500 | — | 79.9 | 90.1 | 57.8 | 21.5 | 0.38 | Yes |
 | GlaStar | 300 | 500 | — | 114.3 | 128.8 | 71.5 | 30.2 | 0.99 | Yes |
 | Glasair I | 300 | 500 | — | 145.9 | 164.2 | 83.6 | 38.1 | 1.03 | Yes |
@@ -231,6 +261,7 @@ Recreate with `node scripts/descent_report.mjs` from the repository root. Use `-
 | Mooney M20U Ovation Ultra | 300 | 500 | — | 145.3 | 163.6 | 81.2 | 37.8 | 1.95 | Yes |
 | Mooney M20V Acclaim Ultra | 300 | 500 | — | 140.1 | 157.8 | 81.8 | 36.7 | 1.71 | Yes |
 | Onex | 300 | 500 | — | 100.5 | 113.2 | 58.5 | 26.3 | 0.41 | Yes |
+| Piper Aerostar 601P | 300 | 500 | — | 161.1 | 181.3 | 103.3 | 42.6 | 3.67 | Yes |
 | Piper Archer II | 300 | 500 | 122 | 122.0 | 137.4 | 66.8 | 31.7 | 1.68 | Yes |
 | Piper Arrow II PA-28R-200 | 300 | 500 | — | 119.2 | 134.3 | 69.0 | 31.2 | 1.25 | Yes |
 | Piper Arrow III PA-28R-201 | 300 | 500 | — | 117.3 | 132.1 | 70.9 | 30.8 | 1.21 | Yes |
@@ -262,15 +293,19 @@ Recreate with `node scripts/descent_report.mjs` from the repository root. Use `-
 | Piper PA-22-135 Tri-Pacer | 300 | 500 | — | 89.3 | 100.6 | 62.4 | 23.9 | 0.58 | Yes |
 | Piper PA-22-150 Tri-Pacer | 300 | 500 | — | 92.7 | 104.5 | 62.4 | 24.7 | 0.67 | Yes |
 | Piper PA-22-160 Tri-Pacer | 300 | 500 | — | 92.6 | 104.3 | 63.4 | 24.7 | 0.67 | Yes |
+| Piper PA-23 Apache 150 | 300 | 500 | — | 113.9 | 128.3 | 71.1 | 30.0 | 1.95 | Yes |
+| Piper PA-23-160 Apache | 300 | 500 | — | 116.6 | 131.3 | 71.7 | 30.7 | 2.10 | Yes |
 | Piper PA-23-250 Aztec | 300 | 500 | — | 130.4 | 146.9 | 85.5 | 34.6 | 3.44 | No |
 | Piper PA-24-180 Comanche | 300 | 500 | — | 118.7 | 133.7 | 66.8 | 30.9 | 1.07 | Yes |
 | Piper PA-24-250 Comanche | 300 | 500 | — | 132.4 | 149.1 | 69.1 | 34.2 | 1.60 | Yes |
 | Piper PA-25-235 Pawnee | 300 | 500 | — | 96.0 | 108.2 | 62.3 | 25.4 | 1.53 | Yes |
 | Piper PA-28-151 Warrior | 300 | 500 | — | 99.3 | 111.9 | 64.1 | 26.3 | 0.84 | Yes |
 | Piper PA-30 Twin Comanche | 300 | 500 | — | 135.2 | 152.2 | 78.6 | 35.4 | 2.09 | Yes |
+| Piper PA-34-200 Seneca | 300 | 500 | — | 125.8 | 141.7 | 77.6 | 33.1 | 2.69 | Yes |
 | Piper PA-34-200T Seneca II | 300 | 500 | — | 125.5 | 141.4 | 79.9 | 33.2 | 2.67 | Yes |
 | Piper PA-34-220T Seneca III | 300 | 500 | — | 129.4 | 145.7 | 81.9 | 34.2 | 2.96 | Yes |
 | Piper PA-38-112 Tomahawk | 300 | 500 | — | 87.1 | 98.1 | 68.6 | 23.7 | 0.34 | Yes |
+| Piper PA-39 Twin Comanche | 300 | 500 | — | 135.0 | 152.0 | 79.4 | 35.4 | 2.08 | Yes |
 | Piper PA-44-180 Seminole | 300 | 500 | — | 129.9 | 146.3 | 81.1 | 34.3 | 2.39 | Yes |
 | Piper Saratoga SP | 300 | 500 | — | 127.4 | 143.5 | 79.1 | 33.6 | 1.87 | Yes |
 | Piper Saratoga fixed gear | 300 | 500 | — | 120.1 | 135.2 | 77.2 | 31.8 | 1.88 | Yes |

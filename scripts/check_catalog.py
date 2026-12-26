@@ -28,6 +28,14 @@ def main():
             or any(r['id'] not in eligible & required or r['count'] <= 0 for r in fleet)
             or sorted(fleet, key=lambda r: (-r['count'], r['model'])) != fleet):
         raise SystemExit('Expected 200 unique ranked piston models with selectable aircraft.')
+    from rank_pistons import twin_report
+    twins = read('piston-twins.json')['ranking']
+    ranks = [(row['model'], row['count']) for row in twins]
+    if (len(twins) != 50 or len({r['model'] for r in twins}) != 50
+            or any(r['id'] not in eligible & required or r['count'] <= 0 for r in twins)
+            or sorted(ranks, key=lambda x: (-x[1], x[0])) != ranks
+            or twin_report(ranks, read('piston-fleet.json')) != (ROOT / 'docs/PISTON-TWINS.md').read_text()):
+        raise SystemExit('Check piston twin ranking, mappings and coverage report.')
     catalog = read('catalog.json')
     sources = set(catalog['sources'])
     for item in models['aircraft'] + models['engines'] + read('propellers.json'):

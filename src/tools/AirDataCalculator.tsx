@@ -1,3 +1,4 @@
+import { E6B } from "./E6B";
 import type { Units } from "../core/types";
 import { U } from "../core/units";
 import { toolUnits } from "./toolUnits";
@@ -135,6 +136,7 @@ export function AirDataCalculator({
           default.
         </p>
       </details>
+      <E6B point={point} units={units} />
     </section>
   );
 }
