@@ -30,7 +30,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Check GitHub Pages project path
-        run: npm run test:e2e -- --grep 'identity|static hosting|Datasets|independent field elevations'
+        run: npm run test:e2e -- --grep 'identity|static hosting|Datasets|searches the full catalog|independent field elevations|cruise cell|payload preview|airframe flap positions|numeric drafts'
         env:
           STATIC_MOUNT_PATH: /performance-calculator/
       - run: npm run check:public

@@ -8,9 +8,10 @@ import {
   sweepControls,
 } from "../core/propulsion";
 import type { propellerSolutions } from "../core/selection";
-import { propellers } from "../core/propeller";
+import { powerRequest, propellers } from "../core/propeller";
 import { clamp, U } from "../core/units";
 import { CRUISE_ALTITUDE_MAX_M } from "../core/displayUnits";
+import { AdvancedPropeller } from "./AdvancedPropeller";
 import { Chart } from "./Chart";
 import { CruiseAltitudeSlider, Metric, NumberField } from "./Fields";
 import { displayUnits, fmt, SourceLinks } from "./PerformanceView";
@@ -369,23 +370,22 @@ function Powerplant({
               step=".5"
               value={sliderValue}
               onChange={(ev) =>
-                set({
-                  powerFraction: Number(ev.target.value) / 100,
-                  objective: powerMode ? "optimized" : "selected",
-                })
+                set(powerRequest(s, Number(ev.target.value) / 100))
               }
             />
             <div className="segmented">
               <button
                 className={s.objective === "fast" ? "active" : ""}
-                onClick={() => set({ objective: "fast" })}
+                onClick={() =>
+                  set({ objective: "fast", propControl: controls.propControl })
+                }
               >
                 Max cruise
               </button>
               <button
-                disabled={s.propControl === "fixed"}
+                disabled={controls.propControl === "fixed"}
                 title={
-                  s.propControl === "fixed"
+                  controls.propControl === "fixed"
                     ? "Choose adjustable blades to optimize thrust"
                     : "Find the highest thrust at the requested power"
                 }
@@ -394,6 +394,7 @@ function Powerplant({
                 onClick={() =>
                   set({
                     objective: powerMode ? "selected" : "optimized",
+                    propControl: controls.propControl,
                     powerFraction: sliderValue / 100,
                   })
                 }
@@ -583,6 +584,16 @@ function Powerplant({
           )}
         </div>
       )}
+      {!single && sample && (
+        <AdvancedPropeller
+          engine={engine}
+          s={controls}
+          at={r.at}
+          curve={curve}
+          sample={sample}
+          units={units}
+        />
+      )}
       <details className="card method-details">
         <summary>
           Model and References <span>+</span>
@@ -624,7 +635,8 @@ function PropellerComparison({
   const u = displayUnits(units);
   const [sort, setSort] = useState("speed");
   const ranked = [...solutions].sort(({ point: a }, { point: b }) => {
-    if (a.aboveVne !== b.aboveVne) return a.aboveVne ? 1 : -1;
+    if ((a.aboveVne || a.aboveVfe) !== (b.aboveVne || b.aboveVfe))
+      return a.aboveVne || a.aboveVfe ? 1 : -1;
     if (sort === "flow") return a.fuelM3s - b.fuelM3s;
     if (sort === "tip") return a.propeller.tipMach - b.propeller.tipMach;
     if (sort === "efficiency")
@@ -652,7 +664,7 @@ function PropellerComparison({
           <option value="flow">Lowest fuel flow</option>
           <option value="tip">Lowest tip Mach</option>
         </select>
-        {best && !best.point.aboveVne && (
+        {best && !best.point.aboveVne && !best.point.aboveVfe && (
           <>
             <span className="best-prop">{best.propeller.name}</span>
             <button
@@ -667,7 +679,7 @@ function PropellerComparison({
       </div>
       <p>
         Ranked at catalog settings for this cruise condition. Results above VNE
-        appear last. Check installation compatibility separately.
+        or VFE appear last. Check installation compatibility separately.
       </p>
       {ranked.length === 0 ? (
         <p>No level-flight solutions at this setting.</p>
@@ -699,6 +711,7 @@ function PropellerComparison({
                     </td>
                     <td>
                       {fmt(point.speedMs / u.speed, 1)}
+                      {point.aboveVfe && <small>Above VFE</small>}
                       {point.aboveVne && <small>Above VNE</small>}
                     </td>
                     <td>{fmt(point.fuelM3s / u.flow, 2)}</td>

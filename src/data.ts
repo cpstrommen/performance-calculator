@@ -2,14 +2,8 @@ import { referenceEmptyCG } from "./core/loading";
 import { tripDefaults } from "./core/mission";
 import { propDefaults, propellers } from "./core/propeller";
 import rawModels from "../data/models.json";
-import rawResearch from "../data/catalog.json";
-import type {
-  Aircraft,
-  Engine,
-  ResearchRow,
-  Scenario,
-  Source,
-} from "./core/types";
+
+import type { Aircraft, Engine, Scenario, Source } from "./core/types";
 import { U } from "./core/units";
 import {
   aeroModel,
@@ -20,9 +14,11 @@ import {
 } from "./core/performance";
 
 export const MODEL_VERSION = rawModels.version;
-export const sources = rawResearch.sources as Record<string, Source>;
-export const research = rawResearch.records as ResearchRow[];
-export const coverage = rawResearch.coverage;
+export const sources = rawModels.sources as Record<
+  string,
+  Pick<Source, "title" | "url">
+>;
+
 export const aircraft = rawModels.aircraft as Aircraft[];
 export const engines = rawModels.engines as Engine[];
 export const benchmarks = rawModels.benchmarks;
@@ -180,6 +176,7 @@ export function defaultScenario(a: Aircraft): Scenario {
     descentSpeedMs: a.reference?.tasMs ?? 100 * U.knot,
     manualPowerW: null,
     manualFuelM3s: null,
+    flapPosition: "auto",
     gearDown: false,
     gearDragDelta: 0.02,
     bankDeg: 30,
@@ -229,9 +226,13 @@ export function decodeScenario(value: unknown): SavedScenario {
   }
   if (
     candidate.schemaVersion === 2 &&
-    ["2026.12.12.3", "2026.12.12.4", "2026.12.12.5", "2026.12.12.6"].includes(
-      String(candidate.modelVersion),
-    )
+    [
+      "2026.12.12.3",
+      "2026.12.12.4",
+      "2026.12.12.5",
+      "2026.12.12.6",
+      "2026.12.24.1",
+    ].includes(String(candidate.modelVersion))
   )
     candidate = { ...candidate, modelVersion: MODEL_VERSION };
   if (candidate.schemaVersion !== 2 || candidate.modelVersion !== MODEL_VERSION)
@@ -258,6 +259,10 @@ export function decodeScenario(value: unknown): SavedScenario {
   const selected = engines.find((x) => x.id === s.engineId);
   if (!a || !selected) throw new Error("Unknown aircraft or engine.");
   const sample = defaultScenario(a);
+  if (!Object.hasOwn(s, "flapPosition")) {
+    s = { ...s, flapPosition: "auto" };
+    candidate = { ...candidate, scenario: s };
+  }
   if (!Object.hasOwn(s, "appliedSwap")) {
     s = { ...s, appliedSwap: null };
     candidate = { ...candidate, scenario: s };
@@ -341,7 +346,9 @@ export function decodeScenario(value: unknown): SavedScenario {
     !s.atmosphere ||
     typeof s.atmosphere !== "object" ||
     Object.keys(sample.atmosphere).some((k) => !(k in s.atmosphere)) ||
-    Object.keys(s.atmosphere).some((k) => !(k in sample.atmosphere))
+    Object.keys(s.atmosphere).some(
+      (k) => k !== "layers" && !(k in sample.atmosphere),
+    )
   )
     throw new Error("Weather inputs are incomplete.");
   if (

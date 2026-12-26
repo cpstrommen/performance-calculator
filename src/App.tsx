@@ -1,4 +1,14 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flapProfile, flapEffects } from "./core/flaps";
+import { Planning } from "./components/Planning";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   aircraft,
   decodeScenario,
@@ -17,6 +27,7 @@ import {
   analyze,
   validateScenario,
   hasMixtureControl,
+  mixtureSettings,
   piston,
 } from "./core/performance";
 import { U } from "./core/units";
@@ -28,20 +39,24 @@ import {
   PerformanceView,
   MissionView,
 } from "./components/PerformanceView";
+import { WeatherLayers } from "./components/WeatherLayers";
+import { AerodynamicsView } from "./components/AerodynamicsView";
 import { PropulsionView } from "./components/PropulsionView";
 import { EngineSwap, WeightView } from "./components/WeightView";
-import { DataLibrary } from "./components/DataLibrary";
+
 import { planTrip, tripDefaults } from "./core/mission";
 import type { FlightToolsHandle } from "./tools/FlightTools";
 import { FlightTools } from "./tools/FlightTools";
+const DataLibrary = lazy(() => import("./components/DataLibrary"));
 
 const STORAGE = "aerfec.scenario.v2";
 const viewTabs = [
   ["envelope", "Envelope", "tools"],
   ["icing", "Icing", "tools"],
-  ["calculator", "Calculator", "tools"],
+  ["calculator", "Calculators", "tools"],
   ["propulsion", "Propulsion", "scenario"],
   ["performance", "Performance", "scenario"],
+  ["aerodynamics", "Aerodynamics", "scenario"],
   ["mission", "Climb & Trip", "scenario"],
   ["loading", "Weight & Balance", "scenario"],
 ] as const;
@@ -152,6 +167,8 @@ export default function App() {
     () => tripDefaults(a, stock, engine, inputs),
     [a, stock, engine, inputs],
   );
+  const schedule = flapProfile(a.id),
+    flaps = flapEffects(s);
   const controls = s.objective === "controls";
   const optimizing = s.objective === "optimized" && s.propControl !== "fixed";
   const u = displayUnits(units),
@@ -604,6 +621,7 @@ export default function App() {
                             15 - 0.0065 * s.atmosphere.fieldElevationM,
                           qnhPa: 101325,
                           lapseKPerM: 0.0065,
+                          layers: [],
                           dewPointC: null,
                         })
                       }
@@ -709,6 +727,7 @@ export default function App() {
                       hint="Positive is tailwind; negative is headwind."
                     />
                   </details>
+                  <WeatherLayers s={s} units={units} weather={weather} />
                   <div className="weather-readout">
                     <span>
                       Density altitude
@@ -815,15 +834,7 @@ export default function App() {
                           onChange={(e) => {
                             const mixture = e.target
                               .value as Scenario["mixture"];
-                            set({
-                              mixture,
-                              bsfcLbHpHr:
-                                mixture === "rich"
-                                  ? 0.6
-                                  : mixture === "power"
-                                    ? 0.5
-                                    : 0.46,
-                            });
+                            set(mixtureSettings(mixture));
                           }}
                         >
                           <option value="economy">Economy · ≤75% rated</option>
@@ -848,6 +859,76 @@ export default function App() {
                       Landing gear extended
                     </label>
                   )}
+                  <Field label="Flap position">
+                    <select
+                      aria-label="Flap position"
+                      value={s.flapPosition}
+                      disabled={schedule.positions.length === 1}
+                      onChange={(event) =>
+                        set({ flapPosition: event.target.value })
+                      }
+                    >
+                      <option value="auto">
+                        {schedule.positions.length === 1
+                          ? "No flaps"
+                          : "Auto · " + schedule.positions[0].label}
+                      </option>
+                      {schedule.positions.length > 1 &&
+                        schedule.positions.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.label}
+                          </option>
+                        ))}
+                    </select>
+                    {schedule.positions.length > 1 && (
+                      <small>
+                        {s.flapPosition === "auto" ? (
+                          "Auto uses phase settings on the runway."
+                        ) : (
+                          <>
+                            Fixed throughout · CLmax {fmt(flaps.clMax, 2)} ·
+                            ΔCD₀ {fmt(flaps.drag, 4)}
+                            {flaps.vfeKcas
+                              ? " · VFE " +
+                                fmt((flaps.vfeKcas * U.knot) / u.speed, 1) +
+                                " " +
+                                u.speedName +
+                                " CAS"
+                              : flaps.drag > 0
+                                ? " · VFE unavailable"
+                                : ""}
+                          </>
+                        )}
+                        {schedule.representative
+                          ? " Representative positions."
+                          : ""}
+                        {schedule.source && (
+                          <>
+                            {" "}
+                            <a
+                              href={schedule.source}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Flap reference ↗
+                            </a>
+                          </>
+                        )}
+                        {schedule.speedSource && (
+                          <>
+                            {" "}
+                            <a
+                              href={schedule.speedSource}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              VFE reference ↗
+                            </a>
+                          </>
+                        )}
+                      </small>
+                    )}
+                  </Field>
                 </section>
                 <section className="input-section">
                   <div className="input-section-heading">
@@ -1110,6 +1191,18 @@ export default function App() {
               units={units}
             />
           )}
+          {tab === "aerodynamics" && (
+            <AerodynamicsView
+              key={a.id + ":" + revision}
+              stock={stock}
+              a={a}
+              engine={engine}
+              analysis={analysis}
+              s={s}
+              set={set}
+              units={units}
+            />
+          )}
           {tab === "mission" && trip && (
             <MissionView
               result={trip}
@@ -1141,6 +1234,11 @@ export default function App() {
               units={units}
             />
           )}
+          <Planning
+            key={"planning:" + a.id + ":" + revision}
+            {...{ a, s, stock, engine, units, set, tab, navigate }}
+            arrival={trip?.summary?.landing.massKg}
+          />
           <EngineSwap
             key={`swap:${a.id}:${revision}`}
             visible={tab === "loading"}
@@ -1151,7 +1249,11 @@ export default function App() {
             engine={engine}
             stock={stock}
           />
-          {tab === "data" && <DataLibrary />}
+          {tab === "data" && (
+            <Suspense fallback={<p role="status">Loading datasets…</p>}>
+              <DataLibrary />
+            </Suspense>
+          )}
           <FlightTools
             ref={toolsRef}
             units={units}

@@ -44,7 +44,7 @@ def render():
         "",
         "The JSON is a research register, not a ready-to-run aircraft model. It preserves observations and gaps; full maps, applicability checks, and normalized model data still require work.",
         "",
-        "The initial application uses separately normalized [models.json](models.json). Read [METHODS.md](METHODS.md) for implemented estimates and [GAPS.md](GAPS.md) for every gap's treatment and remaining evidence. A required user input or a blocked unsupported calculation is not a claim that missing measurements were acquired.",
+        "The application uses [normalized models](models.json), [flap schedules](flaps.json) and [runway tables](runway-tables.json). See [methods](METHODS.md), [advanced analyses](../docs/ADVANCED_PERFORMANCE.md) and [remaining evidence](GAPS.md) for calculation details and model limits.",
         "",
         "## Contents",
         "",
@@ -109,7 +109,7 @@ def render_gaps(catalog):
     ids = [item["recordId"] for item in gaps["items"]]
     if len(ids) != len(set(ids)) or set(ids) != missing:
         raise ValueError("Every missing research row must have exactly one gap treatment")
-    lines = ["# Gap treatments and remaining evidence", "", "[Calculator overview](../README.md) · [Methods](METHODS.md) · [Research table](README.md)", "", gaps["note"], "", "Sourcing, an explicit estimate, a required input and an unsupported result are different outcomes. Full-catalog data acquisition is still incomplete. Actual aircraft weighing records, installation measurements, manufacturer compatibility findings and validated spin/flutter evidence cannot be created by the calculator.", "", f"The register assigns treatments to **{len(ids)} missing-data topics**. Scope: the initial local calculator and its ten reference profiles. Broader model/serial coverage remains open.", "", "| Subject / data point | Treatment | Action / implemented method | Remaining input or evidence |", "| --- | --- | --- | --- |"]
+    lines = ["# Gap treatments and remaining evidence", "", "[Calculator overview](../README.md) · [Methods](METHODS.md) · [Research table](README.md)", "", gaps["note"], "", "Sourcing, an explicit estimate, a required input and an unsupported result are different outcomes. Full-catalog data acquisition is still incomplete. Actual aircraft weighing records, installation measurements, manufacturer compatibility findings and validated spin/flutter evidence cannot be created by the calculator.", "", f"The register assigns treatments to **{len(ids)} missing-data topics**. See [catalog coverage](../docs/CATALOG_COVERAGE.md) for the available configurations and [advanced analyses](../docs/ADVANCED_PERFORMANCE.md) for their assumptions.", "", "| Subject / data point | Treatment | Action / implemented method | Remaining input or evidence |", "| --- | --- | --- | --- |"]
     for item in gaps["items"]:
         for path in item["implementedBy"]:
             if not (ROOT / path).exists():
@@ -118,7 +118,7 @@ def render_gaps(catalog):
         action = item["action"] + (" " + files if files else "")
         values = [item["subject"] + " — " + item["point"], item["treatment"], action, item["remaining"]]
         lines.append("| " + " | ".join(cell(value) for value in values) + " |")
-    lines += ["", "## Next acquisition priorities", "", "1. Exact engine-suffix power/fuel maps and commercial propeller operating data, with supported domains and compatibility findings.", "2. Remaining model/serial loading, fuel options, usable quantities, airspeed calibrations and operating limits; preserve historical/prototype records separately.", "3. Actual installation component weights, CGs and mount/firewall/flange drawings; actual empty aircraft weight/moment comes from the owner’s records.", "4. Independent cruise/climb/fuel/glide points across weight, altitude, temperature, power and configuration.", "5. Published takeoff/landing chart extraction and a separately validated model for modified installations.", "", "Edit [gap-resolutions.json](gap-resolutions.json) and the research register, then run `python3 scripts/render_data_readme.py` from the repository root to regenerate both reports.", ""]
+    lines += ["", "## Next acquisition priorities", "", "1. Exact engine-suffix power/fuel maps and commercial propeller operating data, with supported domains and compatibility findings.", "2. Remaining model/serial loading, fuel options, usable quantities, airspeed calibrations and operating limits; preserve historical/prototype records separately.", "3. Actual installation component weights, CGs and mount/firewall/flange drawings; actual empty aircraft weight/moment comes from the owner’s records.", "4. Independent cruise/climb/fuel/glide points across weight, altitude, temperature, power and configuration.", "5. Extend handbook coverage beyond the Cessna 152, 172R and 172S. Check the runway force model against independent results for modified installations.", "", "Edit [gap-resolutions.json](gap-resolutions.json) and the research register, then run `python3 scripts/render_data_readme.py` from the repository root to regenerate both reports.", ""]
     (ROOT / "data" / "GAPS.md").write_text("\n".join(lines), encoding="utf-8")
 
 

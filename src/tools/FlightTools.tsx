@@ -1,3 +1,4 @@
+import { flapEffects } from "../core/flaps";
 import type { Ref, ComponentProps } from "react";
 import { useEffect, useMemo, useState, useImperativeHandle } from "react";
 import { scenarioPoint, tripTrace, temperatureOffset } from "./scenario";
@@ -142,6 +143,7 @@ export function FlightTools({
           : 1,
       );
       const trace = points ? tripTrace(s, points) : [];
+      const flaps = flapEffects(s);
       setSnapshot({ point, trace });
       setShowTrace(!!points);
       setCalculatorPoint(null);
@@ -150,8 +152,12 @@ export function FlightTools({
       setSettings({
         ...settingsForAircraft(aircraft, settings),
         weightFraction: massKg / aircraft.mtowKg,
-        clMaxClean: s.cleanCLMax,
-        clMaxLanding: Math.max(aircraft.clMaxLanding, s.cleanCLMax),
+        clMaxClean: flaps.clMax,
+        flapLimitKcas: flaps.vfeKcas,
+        clMaxLanding:
+          s.flapPosition === "auto"
+            ? Math.max(aircraft.clMaxLanding, s.cleanCLMax)
+            : flaps.clMax,
         isaOffsetC: temperatureOffset(point),
       });
       onNavigate(target);
@@ -484,6 +490,15 @@ export function FlightTools({
               : u.speedName + " " + (a.basis ?? "CAS")}
           </strong>
         </span>
+        {settings.flapLimitKcas && (
+          <span>
+            VFE{" "}
+            <strong>
+              {number(settings.flapLimitKcas * u.speedFactor, 1)}{" "}
+              {units === "aviation" ? "KCAS" : u.speedName + " CAS"}
+            </strong>
+          </span>
+        )}
         {a.mmo !== null && (
           <span>
             MMO <strong>{a.mmo.toFixed(3)}</strong>

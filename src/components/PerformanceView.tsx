@@ -1,3 +1,4 @@
+import { TwinAnalysis } from "./TwinAnalysis";
 import { useMemo, useState } from "react";
 import type { Aircraft, Engine, Scenario, Units } from "../core/types";
 import {
@@ -5,10 +6,9 @@ import {
   manifoldModel,
   piston,
   bestClimb,
+  cruiseAtAltitude,
   solveCruise,
-  stallEAS,
   speedLimit,
-  turn,
 } from "../core/performance";
 import { atmosphereAt } from "../core/atmosphere";
 import type { planTrip, ProfilePoint } from "../core/mission";
@@ -16,7 +16,8 @@ import { climbProfile } from "../core/climbProfile";
 import { U } from "../core/units";
 import { benchmarks, climbBenchmarks, defaultScenario, sources } from "../data";
 import { uiText } from "../uiText";
-import { propellers } from "../core/propeller";
+import { powerRequest, propellers } from "../core/propeller";
+import { CruiseOptimizer } from "./CruiseOptimizer";
 import { Chart } from "./Chart";
 import { Metric, NumberField } from "./Fields";
 
@@ -86,14 +87,11 @@ export function PerformanceView({
         for (let percent = 20; percent <= 100; percent += 2) {
           const point = solveCruise(a, engine, r.model, r.load.massKg, r.at, {
             ...s,
-            objective: s.objective === "optimized" ? "optimized" : "selected",
-            propControl:
-              s.objective === "controls" ? "constant-speed" : s.propControl,
-            powerFraction: percent / 100,
+            ...powerRequest(s, percent / 100),
           });
           if (point) data.push({ x: percent, y: point.speedMs / u.speed });
         }
-      const limit = speedLimit(a, r.at);
+      const limit = speedLimit(a, r.at, s);
       return [
         {
           name: "TAS at requested power",
@@ -103,7 +101,10 @@ export function PerformanceView({
         ...(Number.isFinite(limit)
           ? [
               {
-                name: "VNE reference",
+                name:
+                  limit < speedLimit(a, r.at)
+                    ? "VFE reference"
+                    : "VNE reference",
                 color: "var(--chart-limit)",
                 dashed: true,
                 points: [
@@ -124,8 +125,7 @@ export function PerformanceView({
     for (let i = 0; i <= intervals; i++) {
       const h = Math.min(start + i * step, top);
       try {
-        const at = atmosphereAt(s.atmosphere, h),
-          point = solveCruise(a, engine, r.model, r.load.massKg, at, s);
+        const point = cruiseAtAltitude(a, engine, r.model, r.load.massKg, s, h);
         if (point) data.push({ x: h / u.altitude, y: point.speedMs / u.speed });
       } catch {
         break;
@@ -143,12 +143,6 @@ export function PerformanceView({
     r && p
       ? bestClimb(a, engine, r.model, r.load.massKg, r.at, s, stock)
       : null;
-  const turning = p ? turn(p.speedMs, s.bankDeg) : null;
-  const bankStall =
-    r && turning
-      ? stallEAS(r.load.massKg, a, r.model, turning.loadFactor)
-      : null;
-
   return (
     <>
       <div className="section-heading">
@@ -197,6 +191,16 @@ export function PerformanceView({
             label="Fuel Flow"
             value={fmt(p ? p.fuelM3s / u.flow : null, 1)}
             unit={u.flowName}
+          />
+          <Metric
+            label="Fuel per NM"
+            value={fmt(
+              p && p.specificRange > 0
+                ? U.nm / (p.specificRange * u.volume)
+                : null,
+              3,
+            )}
+            unit={u.volumeName + "/nm"}
           />
           <Metric
             label="Still-Air Range"
@@ -266,7 +270,7 @@ export function PerformanceView({
           />
           <span className="badge neutral">
             {p.propeller.state}
-            {p.aboveVne ? " · Above VNE" : ""}
+            {p.aboveVfe ? " · Above VFE" : p.aboveVne ? " · Above VNE" : ""}
           </span>
         </div>
       )}
@@ -356,69 +360,15 @@ export function PerformanceView({
           <p>Usable planning fuel with reserves</p>
         </div>
       </div>
-      <div className="two-cards">
-        <div className="card">
-          <div className="card-heading">
-            <div>
-              <div className="eyebrow">Aerodynamics</div>
-              <h3>Glide & Minimum Power</h3>
-            </div>
-          </div>
-          <div className="inline-metrics">
-            <Metric
-              label="Clean Polar L/D Max"
-              value={fmt(r?.glide.ratio, 1)}
-              unit=": 1"
-            />
-            <Metric
-              label="Speed at L/D Max"
-              value={fmt(r ? r.glide.speedMs / u.speed : null)}
-              unit={u.speedName}
-            />
-          </div>
-          <p className="muted">
-            Stopped/windmilling propeller drag is excluded.
-          </p>
-          {a.id === "m20e" && (
-            <p className="reference-note">
-              M20E manual reference: 10.3:1 windmilling at 105 mph IAS; 12.7:1
-              stopped at 100 mph IAS, 2575 lb.
-            </p>
-          )}
-        </div>
-        <div className="card">
-          <div className="card-heading">
-            <div>
-              <h3>Turn Performance</h3>
-            </div>
-          </div>
-          <NumberField
-            label="Bank angle"
-            value={s.bankDeg}
-            onChange={(bankDeg) => set({ bankDeg })}
-            unit="deg"
-            min={0}
-            max={60}
-          />
-          <div className="inline-metrics">
-            <Metric
-              label="Load Factor"
-              value={fmt(turning?.loadFactor, 2)}
-              unit="g"
-            />
-            <Metric
-              label="Turn Radius"
-              value={fmt(turning ? turning.radiusM : null)}
-              unit="m"
-            />
-            <Metric
-              label="Stall EAS at Bank"
-              value={fmt(bankStall ? bankStall / u.speed : null)}
-              unit={u.speedName}
-            />
-          </div>
-        </div>
-      </div>
+      {r && r.power !== null && (
+        <CruiseOptimizer
+          {...{ a, stock, engine, s, set, units }}
+          current={p?.requestedFraction ?? s.powerFraction}
+        />
+      )}
+      {a.engineCount === 2 && r && (
+        <TwinAnalysis key={a.id} {...{ a, stock, engine, s, units, r }} />
+      )}
       {analysis.warnings.length > 0 && (
         <div className="notice">
           <strong>Scenario notes</strong>
@@ -458,25 +408,23 @@ export function PerformanceView({
           Methods, Assumptions & Source Documents <span>+</span>
         </summary>
         <p>
-          {r?.model.method || "A supported model is needed."}. Normally
-          aspirated power uses the Gagg–Ferrar density correction; fuel flow
-          uses the entered BSFC coefficient. Propeller thrust uses a
-          blade-element model; RPM and blade pitch are solved with engine power.
-          CAS/TAS limit conversion uses subsonic pitot relations; IAS needs
-          aircraft calibration.
+          {r?.model.method || "A supported model is needed"}. Normally aspirated
+          power uses the Gagg–Ferrar density correction. The fuel schedule uses
+          the entered BSFC coefficient. The blade-element model solves propeller
+          RPM and pitch against engine power. CAS/TAS limits use subsonic pitot
+          relations. IAS requires aircraft calibration.
         </p>
         <p>
-          Model constants: stock propeller calibration; span efficiency{" "}
-          {fmt(s.oswald, 2)}; CD₀ {fmt(r?.model.cd0, 4)}; induced factor k{" "}
-          {fmt(r?.model.inducedK, 4)}. Clean CLmax {fmt(s.cleanCLMax, 2)}{" "}
-          {a.cleanStallCASMs
-            ? "is derived from the documented clean stall CAS."
-            : "is editable."}{" "}
-          Climb effective-power factor {fmt(s.climbPowerFactor, 3)} is{" "}
+          The active polar uses span efficiency {fmt(s.oswald, 2)}, CD₀{" "}
+          {fmt(r?.model.cd0, 4)}, induced factor k {fmt(r?.model.inducedK, 4)}{" "}
+          and CLmax {fmt(r?.model.clMax, 2)}. Gear and flap increments are
+          included where selected. Clean CLmax is {fmt(s.cleanCLMax, 2)}. The
+          climb factor of {fmt(s.climbPowerFactor, 3)} combines propeller, RPM
+          and installation effects. Its default is{" "}
           {a.climbReference
             ? "fitted to a separate published best-rate reference"
-            : "an editable preliminary assumption"}{" "}
-          and combines propeller, RPM and installation effects.
+            : "an editable preliminary assumption"}
+          .
         </p>
         <SourceLinks
           ids={[

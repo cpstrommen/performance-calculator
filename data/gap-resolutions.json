@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-12",
-  "note": "Every recorded gap has a treatment. This does not claim every missing source/measurement or full-catalog operating map has been obtained.",
+  "date": "2026-12-26",
+  "note": "Each row links a missing research observation to the method currently used in AERFEC and identifies the evidence needed to improve it.",
   "items": [
     {
       "recordId": "R0051",
@@ -9,7 +9,7 @@
       "point": "Full power/altitude and BSFC/mixture maps",
       "treatment": "Implemented estimate",
       "action": "Normally aspirated engines use Gagg–Ferrar lapse; turbo engines have source-critical-altitude plateaus and modeled lapse; turboprops have generic density/fuel curves and defaults. Full manufacturer maps remain separate missing evidence.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/core/performance.ts"
       ],
@@ -20,71 +20,76 @@
       "subject": "RV-1 / RV-2 / RV-5 / RV-6 legacy designs",
       "point": "Historical applicability and missing specifications",
       "treatment": "Remaining research",
-      "action": "Historic/prototype designs remain in the searchable research catalog; no modern-model performance or loading values are assigned to them.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
-      "implementedBy": [],
+      "action": "RV-6 and RV-6A use their own scenario profiles and loading stations. Historical designs without a runtime model remain in the research register.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
+      "implementedBy": [
+        "data/models.json"
+      ],
       "remaining": "Original design-specific documents or measurements remain necessary."
     },
     {
       "recordId": "R0694",
       "subject": "Hartzell / McCauley / Sensenich / MT / DUC candidates",
       "point": "Full CT/CP/efficiency maps",
-      "treatment": "Implemented estimate",
-      "action": "Editable effective propeller efficiency in cruise and quasi-steady climb. No exact CT/CP map, static thrust, fixed-pitch RPM or windmilling drag is claimed.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Calculated model",
+      "action": "A blade-element model computes thrust, shaft absorption, RPM and pitch. It also supplies static thrust, radial contributions and operating sweeps. The twin analysis uses separate failed-propeller drag areas.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "src/core/performance.ts"
+        "src/core/propeller.ts",
+        "src/core/propulsion.ts",
+        "src/core/twin.ts"
       ],
-      "remaining": "Exact propeller maps/blade geometry and independent installation testing still required."
+      "remaining": "Measured thrust, power and windmilling data across pitch, advance ratio and RPM for each installation."
     },
     {
       "recordId": "R0697",
       "subject": "Every exact installation",
       "point": "Installed engine-package weight and CG",
-      "treatment": "Required user input",
-      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Editable defaults",
+      "action": "The swap tool starts with engine and propeller masses, an installation allowance and a datum arm derived from the stock configuration. Editing the assembly mass and arm updates the proposed empty CG. Applying the change updates the shared loading.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "src/components/WeightView.tsx",
-        "src/core/loading.ts"
+        "src/core/installation.ts",
+        "src/core/loading.ts",
+        "src/components/WeightView.tsx"
       ],
-      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+      "remaining": "Measured assembly weights and CG arms, including accessories and fluids on the same basis."
     },
     {
       "recordId": "R0698",
       "subject": "Every exact installation",
       "point": "Mount-plane/firewall/flange geometry",
-      "treatment": "Required user input",
-      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Requires drawings",
+      "action": "The mounting arm locates the assembly CG relative to the aircraft datum. The side view shows the moment change. It cannot determine engine mount dimensions or clearances.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "src/components/WeightView.tsx",
-        "src/core/loading.ts"
+        "src/components/WeightView.tsx"
       ],
-      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+      "remaining": "Airframe datum, mounting-plane offsets, component geometry and drawings for the actual installation."
     },
     {
       "recordId": "R0699",
       "subject": "Every aircraft",
       "point": "Aircraft-specific empty weight and moment",
       "treatment": "Required user input",
-      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "action": "Empty mass and datum arm are editable. The starting CG uses a fraction of the reference envelope. Fuel and station moments update loaded CG and the trip supplies the landing condition.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "src/components/WeightView.tsx",
-        "src/core/loading.ts"
+        "src/core/loading.ts",
+        "src/components/WeightView.tsx"
       ],
-      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+      "remaining": "Current weighing record, equipment list and fluid convention for the aircraft."
     },
     {
       "recordId": "R0700",
       "subject": "Every aircraft",
       "point": "Complete tank options, unusable fuel, fuel moment curves",
       "treatment": "Sourced for initial profiles",
-      "action": "Initial profiles retain capacity-versus-usable distinctions, tank arms and constant-arm loading. Actual fuel quantity and density are entered; unknown usable capacity is flagged.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "action": "Fuel uses a single tank arm and an editable density. The airframe profile distinguishes capacity from usable fuel. Planning fuel is limited initially by capacity and the default loading.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "data/models.json",
+        "src/data.ts",
         "src/core/loading.ts"
       ],
       "remaining": "Optional/auxiliary tank configurations, quantity-dependent curves and remaining catalog variants need their own sources."
@@ -95,7 +100,7 @@
       "point": "Power versus altitude/RPM/MAP/temperature maps",
       "treatment": "Implemented estimate",
       "action": "Normally aspirated engines use Gagg–Ferrar lapse; turbo engines have source-critical-altitude plateaus and modeled lapse; turboprops have generic density/fuel curves and defaults. Full manufacturer maps remain separate missing evidence.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/core/performance.ts"
       ],
@@ -107,7 +112,7 @@
       "point": "BSFC and mixture dependence",
       "treatment": "Implemented estimate",
       "action": "Editable BSFC coefficient. Initial C172S/M20C/M20E coefficients are calculated from scoped published cruise points; other choices use a declared provisional coefficient.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/data.ts",
         "src/core/performance.ts"
@@ -120,7 +125,7 @@
       "point": "Critical altitude and boost/control schedule",
       "treatment": "Requires operating maps",
       "action": "All shaft engines now have condition-dependent power/fuel defaults. Measured single-point overrides remain optional; those overrides cannot define an altitude mission map. Turbojet propulsion remains unsupported.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/core/performance.ts",
         "src/core/mission.ts"
@@ -133,7 +138,7 @@
       "point": "Full off-design power/thrust and fuel maps",
       "treatment": "Requires operating maps",
       "action": "All shaft engines now have condition-dependent power/fuel defaults. Measured single-point overrides remain optional; those overrides cannot define an altitude mission map. Turbojet propulsion remains unsupported.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/core/performance.ts",
         "src/core/mission.ts"
@@ -144,37 +149,41 @@
       "recordId": "R0705",
       "subject": "Propeller variants",
       "point": "CT/CP/efficiency and static/windmilling data",
-      "treatment": "Implemented estimate",
-      "action": "Editable effective propeller efficiency in cruise and quasi-steady climb. No exact CT/CP map, static thrust, fixed-pitch RPM or windmilling drag is claimed.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Calculated model",
+      "action": "A blade-element model computes thrust, shaft absorption, RPM and pitch. It also supplies static thrust, radial contributions and operating sweeps. The twin analysis uses separate failed-propeller drag areas.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "src/core/performance.ts"
+        "src/core/propeller.ts",
+        "src/core/propulsion.ts",
+        "src/core/twin.ts"
       ],
-      "remaining": "Exact propeller maps/blade geometry and independent installation testing still required."
+      "remaining": "Measured thrust, power and windmilling data across pitch, advance ratio and RPM for each installation."
     },
     {
       "recordId": "R0706",
       "subject": "Propeller variants",
       "point": "Hub/blade/spinner/governor mass and CG",
-      "treatment": "Required user input",
-      "action": "Assembly weight, CG arm and optional mounting-plane offset are entered explicitly. Aircraft empty weight/CG and adjustable loading stations are editable; example values are labelled.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Editable defaults",
+      "action": "The swap tool starts with engine and propeller masses, an installation allowance and a datum arm derived from the stock configuration. Editing the assembly mass and arm updates the proposed empty CG. Applying the change updates the shared loading.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "src/components/WeightView.tsx",
-        "src/core/loading.ts"
+        "src/core/installation.ts",
+        "src/core/loading.ts",
+        "src/components/WeightView.tsx"
       ],
-      "remaining": "Actual weighing records, component measurements or manufacturer installation drawings are still required; the calculator cannot acquire them from a model name."
+      "remaining": "Measured assembly weights and CG arms, including accessories and fluids on the same basis."
     },
     {
       "recordId": "R0707",
       "subject": "Airframe configurations",
       "point": "Parasite and induced drag parameters",
       "treatment": "Implemented estimate",
-      "action": "Fit CD0 to a scoped cruise benchmark with separately declared span/propeller-efficiency assumptions; allow direct CD0 override. Five separate holdout points are retained.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "action": "Eleven cruise references fit parasite drag at the stock operating point. Other profiles use class defaults. The polar and drag tools compare lift, drag, power and changes in equivalent drag area.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/core/performance.ts",
-        "data/models.json"
+        "src/core/polar.ts",
+        "src/core/drag.ts"
       ],
       "remaining": "One-point fits do not uniquely identify efficiency and drag or validate the whole envelope."
     },
@@ -183,10 +192,12 @@
       "subject": "Airframe configurations",
       "point": "Maximum lift coefficient",
       "treatment": "Implemented estimate",
-      "action": "C172S effective clean CLmax derived from documented clean stall CAS. Other profiles use an editable explicitly estimated clean CLmax, not uncorrected stall IAS.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "action": "The model derives clean maximum lift from available reference stall speeds, approximating selected owner IAS observations as EAS. Otherwise it uses 1.4. Flaps increase maximum lift using paired stall references where available or a generic gain.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "src/data.ts"
+        "src/data.ts",
+        "src/core/flaps.ts",
+        "data/flaps.json"
       ],
       "remaining": "Configuration-specific lift data for the rest of the catalog is still required."
     },
@@ -195,9 +206,11 @@
       "subject": "Airframe configurations",
       "point": "Gear/flap/cowl/induction and modification deltas",
       "treatment": "Implemented estimate",
-      "action": "Clean-flight model plus an editable gear-down CD0 increment for retractable Mooney profiles; no generic flap or installation-change correction is presented as measured.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "action": "Retractable gear and flap extension add separate drag increments. Configuration Drag accepts further user changes in drag counts and solves the change needed for a target TAS.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
+        "src/core/flaps.ts",
+        "src/core/drag.ts",
         "src/core/performance.ts"
       ],
       "remaining": "Paired tests/AFM supplements for actual installation and flap/modification effects."
@@ -208,7 +221,7 @@
       "point": "IAS/CAS calibration",
       "treatment": "Remaining research",
       "action": "TAS/EAS outputs and subsonic compressible CAS/TAS limit conversions are implemented. IAS is not manufactured without instrument/position calibration.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/core/performance.ts"
       ],
@@ -218,35 +231,41 @@
       "recordId": "R0711",
       "subject": "Airframe variants",
       "point": "Operating/V-speed/load-factor limits",
-      "treatment": "Sourced for initial profiles",
-      "action": "Normal/design CG envelopes and loading arms normalized for ten profiles. C172S and early M20C/E speed limits retain their source basis. Mooney gear retraction moment is sourced. Missing limits are explicitly identified.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Partial references",
+      "action": "The solver applies known VNE and selected-position VFE limits. The maneuver and gust plots combine lift boundaries with editable load limits, gust speed and design speeds.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "scripts/build_models.py",
-        "src/core/loading.ts"
+        "src/core/maneuver.ts",
+        "src/core/flaps.ts"
       ],
-      "remaining": "Additional variants, later serial blocks, category limits and Van speed-limit extraction remain incomplete; no limits are estimated."
+      "remaining": "Applicable category, serial-specific design and control speeds, load limits and approved flap schedules."
     },
     {
       "recordId": "R0712",
       "subject": "Airframe variants",
       "point": "Takeoff/landing corrected performance",
-      "treatment": "Requires charts or validated model",
-      "action": "Runway performance is not calculated from the cruise drag model. Located POH charts remain separate evidence for a future runway implementation.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
-      "implementedBy": [],
-      "remaining": "Exact POH chart extraction and installation-specific low-speed/ground/transition inputs remain open."
+      "treatment": "Tables and force model",
+      "action": "Matching Cessna 152, 172R and 172S configurations use short-field handbook tables. Other configurations use integrated ground forces and a separate obstacle segment. Each end has its own weather, mass and runway margin.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
+      "implementedBy": [
+        "data/runway-tables.json",
+        "src/core/runway.ts",
+        "src/core/payload.ts"
+      ],
+      "remaining": "More handbook tables and independent measurements of rolling resistance, braking, thrust, lift and obstacle clearance."
     },
     {
       "recordId": "R0713",
       "subject": "Airframe variants",
       "point": "Climb/descent/glide reference curves",
       "treatment": "Implemented estimate",
-      "action": "Climb uses a separately calibrated effective-power factor for nine profiles, with changing fuel weight/CG. Descent rate/flow remain entered inputs. Clean-polar glide excludes propeller drag; published M20E glide references are acquired separately.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "action": "Ten climb references calibrate installed useful power. Automatic descent uses a handbook speed or energy balance with terminal deceleration. The glide polar includes selected gear and flap drag. Twin performance separately models failed-propeller drag.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
+        "src/core/performance.ts",
         "src/core/mission.ts",
-        "src/core/performance.ts"
+        "src/core/descent.ts",
+        "src/core/twin.ts"
       ],
       "remaining": "Measured climb/descent and propeller-state curves across the wider catalog remain necessary for validation."
     },
@@ -254,27 +273,27 @@
       "recordId": "R0714",
       "subject": "Airframe variants",
       "point": "Full loading envelopes and seat adjustment",
-      "treatment": "Sourced for initial profiles",
-      "action": "Normal/design CG envelopes and loading arms normalized for ten profiles. C172S and early M20C/E speed limits retain their source basis. Mooney gear retraction moment is sourced. Missing limits are explicitly identified.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Partial references",
+      "action": "Digitized limits and adjustable station ranges are used where available. Other profiles use a chord-based loading reference. The payload search checks CG along the full fuel path, including interior extrema.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "scripts/build_models.py",
-        "src/core/loading.ts"
+        "src/core/loading.ts",
+        "src/core/payload.ts"
       ],
-      "remaining": "Additional variants, later serial blocks, category limits and Van speed-limit extraction remain incomplete; no limits are estimated."
+      "remaining": "Variant-specific envelopes, station limits, tank moments and adjustable seat ranges."
     },
     {
       "recordId": "R0715",
       "subject": "Airframe variants",
       "point": "Gear retraction moment change",
-      "treatment": "Sourced for initial profiles",
-      "action": "Normal/design CG envelopes and loading arms normalized for ten profiles. C172S and early M20C/E speed limits retain their source basis. Mooney gear retraction moment is sourced. Missing limits are explicitly identified.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Partial references",
+      "action": "Early Mooney M20C and M20E profiles include a gear-retraction moment. Where a gear moment is unavailable, retracting the gear can change drag without moving the calculated CG.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "scripts/build_models.py",
-        "src/core/loading.ts"
+        "src/core/loading.ts",
+        "data/models.json"
       ],
-      "remaining": "Additional variants, later serial blocks, category limits and Van speed-limit extraction remain incomplete; no limits are estimated."
+      "remaining": "Gear travel and retraction moments for the remaining retractable configurations."
     },
     {
       "recordId": "R0716",
@@ -282,7 +301,7 @@
       "point": "Nonlinear post-stall coefficients and inertia",
       "treatment": "Requires evidence",
       "action": "No numerical spin-recovery or flutter-margin estimate is generated. Only sourced limits/reference evidence may be displayed.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [],
       "remaining": "Aircraft-specific nonlinear aerodynamics, structural/inertia models and validated analysis/testing cannot be replaced by invented values."
     },
@@ -292,7 +311,7 @@
       "point": "Licensed scaled outlines and reference points",
       "treatment": "Original schematic",
       "action": "An original generic side schematic displays assembly positions on a shared datum scale. No licensed aircraft drawing is copied or claimed as dimensionally accurate.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/components/WeightView.tsx"
       ],
@@ -302,12 +321,12 @@
       "recordId": "R0718",
       "subject": "Every fitted model",
       "point": "Independent validation points and error bounds",
-      "treatment": "Partially validated",
-      "action": "Five held-out published cruise/fuel points and two C172S altitude/climb points compare estimates with published results. Cruise and sea-level climb fitting points are tested separately.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "treatment": "Reference checks",
+      "action": "Datasets compares six withheld cruise speeds and two higher-altitude Cessna 172S climb rates with the stock model at the published mass and altitude.",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
-        "data/models.json",
-        "src/components/PerformanceView.tsx"
+        "src/components/PerformanceView.tsx",
+        "data/models.json"
       ],
       "remaining": "These few samples cannot establish error bounds across weights, temperatures, altitude and configuration."
     },
@@ -317,7 +336,7 @@
       "point": "Reuse permission and latest applicable revision",
       "treatment": "Requires source review",
       "action": "Source documents are linked; original plots and schematics are generated from calculation results. Source identity, acquisition date and retrieved PDF hashes are preserved.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [],
       "remaining": "Permissions for any future copied charts/illustrations and current controlling revisions require individual review."
     },
@@ -327,7 +346,7 @@
       "point": "Reference density, temperature correction, fuel energy and oil mass",
       "treatment": "User-entered property",
       "action": "FAA approximate avgas reference of 6 lb/US gal is used as an editable starting density. Core calculations use kg/m³. No unsupported fuel-grade/temperature correction is claimed.",
-      "scope": "Initial local calculator and ten explicitly scoped reference profiles",
+      "scope": "Shared aircraft scenarios, subject to the configuration and evidence listed for each method",
       "implementedBy": [
         "src/data.ts"
       ],

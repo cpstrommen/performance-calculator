@@ -21,7 +21,13 @@ export interface ResearchRow {
   status: string;
   note: string;
 }
+export interface WeatherLayer {
+  altitudeM: number;
+  temperatureC: number;
+  windMs: number;
+}
 export interface AtmosphereInput {
+  layers?: WeatherLayer[];
   fieldElevationM: number;
   surfaceTempC: number;
   qnhPa: number;
@@ -183,6 +189,7 @@ export interface Scenario {
   climbSpeedEASMs: number;
   manualPowerW: number | null;
   manualFuelM3s: number | null;
+  flapPosition: string;
   gearDown: boolean;
   gearDragDelta: number;
   bankDeg: number;
@@ -227,6 +234,7 @@ export interface FlightPoint {
   fraction: number;
   requestedFraction: number;
   aboveVne: boolean;
+  aboveVfe: boolean;
   propeller: PropellerPoint;
 }
 

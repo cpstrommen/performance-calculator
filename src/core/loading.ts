@@ -1,5 +1,5 @@
 import type { Aircraft, LoadingPoint, Scenario } from "./types";
-import { clamp, interpolate } from "./units";
+import { clamp, interpolate, safeNumericInput } from "./units";
 
 export function referenceEmptyCG(a: Aircraft) {
   const cg = a.cgEnvelope[0];
@@ -37,7 +37,7 @@ export function loading(
       fuelM3,
       ...Object.values(scenario.stationMasses),
       ...Object.values(scenario.stationArms),
-    ].every(Number.isFinite)
+    ].every(safeNumericInput)
   )
     throw new Error("Enter finite loading values.");
   if (
@@ -114,7 +114,7 @@ export function enginePosition(input: SwapInput) {
       removedArmM,
       newMassKg,
       targetCGM,
-    ].every(Number.isFinite)
+    ].every(safeNumericInput)
   )
     throw new Error(
       "Enter the original and replacement assembly weights and positions.",

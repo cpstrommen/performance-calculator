@@ -7667,5 +7667,833 @@
     ],
     "dataBasis": "Model or series mass and tank reference. Geometry, drag, propeller and nearest engine rating are comparison inputs.",
     "dataScope": "Early 125 hp comparison based on the 135 hp series."
+  },
+  {
+    "id": "c310",
+    "name": "Cessna 310",
+    "family": "Cessna",
+    "engineId": "o470-g",
+    "wingAreaFt2": 175,
+    "spanFt": 36.0,
+    "grossLb": 4600,
+    "emptyLb": 2850,
+    "fuelGal": 102,
+    "sources": [
+      "RU_179",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 5,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310c",
+    "name": "Cessna 310C",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.0,
+    "grossLb": 4830,
+    "emptyLb": 3125,
+    "fuelGal": 102,
+    "sources": [
+      "C310_TCDS",
+      "RU_175",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 5,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. 310K series empty mass proxy."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. 310K series empty mass proxy.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310d",
+    "name": "Cessna 310D",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.0,
+    "grossLb": 4830,
+    "emptyLb": 3125,
+    "fuelGal": 102,
+    "sources": [
+      "C310_TCDS",
+      "RU_175",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 5,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. 310K series empty mass proxy."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. 310K series empty mass proxy.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310i",
+    "name": "Cessna 310I",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5100,
+    "emptyLb": 3094,
+    "fuelGal": 102,
+    "sources": [
+      "RU_176",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310j",
+    "name": "Cessna 310J",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5100,
+    "emptyLb": 3094,
+    "fuelGal": 102,
+    "sources": [
+      "RU_176",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310k",
+    "name": "Cessna 310K",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5200,
+    "emptyLb": 3125,
+    "fuelGal": 102,
+    "sources": [
+      "RU_175",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310l",
+    "name": "Cessna 310L",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5200,
+    "emptyLb": 3125,
+    "fuelGal": 102,
+    "sources": [
+      "RU_175",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310n",
+    "name": "Cessna 310N",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5200,
+    "emptyLb": 3125,
+    "fuelGal": 102,
+    "sources": [
+      "RU_175",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c310p",
+    "name": "Cessna 310P",
+    "family": "Cessna",
+    "engineId": "io470-n",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5200,
+    "emptyLb": 3170,
+    "fuelGal": 102,
+    "sources": [
+      "RU_174",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c340",
+    "name": "Cessna 340",
+    "family": "Cessna",
+    "engineId": "tsio520-p",
+    "wingAreaFt2": 184,
+    "spanFt": 38.08,
+    "grossLb": 5975,
+    "emptyLb": 3730,
+    "fuelGal": 102,
+    "sources": [
+      "RU_164",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "ct310r",
+    "name": "Cessna T310R",
+    "family": "Cessna",
+    "engineId": "tsio520-r",
+    "wingAreaFt2": 175,
+    "spanFt": 36.92,
+    "grossLb": 5500,
+    "emptyLb": 3723,
+    "fuelGal": 102,
+    "sources": [
+      "RU_169",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c402c",
+    "name": "Cessna 402C",
+    "family": "Cessna",
+    "engineId": "tsio520-325",
+    "wingAreaFt2": 225.8,
+    "spanFt": 44.13,
+    "grossLb": 6850,
+    "emptyLb": 4238,
+    "fuelGal": 213,
+    "sources": [
+      "RU_159",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 10,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "ct337g",
+    "name": "Cessna T337G Skymaster",
+    "family": "Cessna",
+    "engineId": "tsio360-225",
+    "wingAreaFt2": 201,
+    "spanFt": 38.2,
+    "grossLb": 4700,
+    "emptyLb": 3184,
+    "fuelGal": 150,
+    "sources": [
+      "RU_181",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. Centerline thrust. Uses the pressurized G-P series reference."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. Centerline thrust. Uses the pressurized G-P series reference.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c337g",
+    "name": "Cessna 337G Skymaster",
+    "family": "Cessna",
+    "engineId": "io360-cb",
+    "wingAreaFt2": 201,
+    "spanFt": 38.2,
+    "grossLb": 4630,
+    "emptyLb": 2925,
+    "fuelGal": 90,
+    "sources": [
+      "RU_187",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c337a",
+    "name": "Cessna 337A Skymaster",
+    "family": "Cessna",
+    "engineId": "io360-cb",
+    "wingAreaFt2": 201,
+    "spanFt": 38.2,
+    "grossLb": 4200,
+    "emptyLb": 2615,
+    "fuelGal": 93,
+    "sources": [
+      "RU_193",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "ct303",
+    "name": "Cessna T303 Crusader",
+    "family": "Cessna",
+    "engineId": "tsio520-250",
+    "wingAreaFt2": 189.8,
+    "spanFt": 39.1,
+    "grossLb": 5000,
+    "emptyLb": 3305,
+    "fuelGal": 155,
+    "sources": [
+      "RU_180",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "b60",
+    "name": "Beechcraft B60 Duke",
+    "family": "Beechcraft",
+    "engineId": "tio541-380",
+    "wingAreaFt2": 212,
+    "spanFt": 39.25,
+    "grossLb": 6775,
+    "emptyLb": 4425,
+    "fuelGal": 142,
+    "sources": [
+      "RU_63",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "c55",
+    "name": "Beechcraft Baron C55",
+    "family": "Beechcraft",
+    "engineId": "io520-bb",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 5300,
+    "emptyLb": 3075,
+    "fuelGal": 112,
+    "sources": [
+      "RU_86",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "d55",
+    "name": "Beechcraft Baron D55",
+    "family": "Beechcraft",
+    "engineId": "io520-bb",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 5300,
+    "emptyLb": 3075,
+    "fuelGal": 112,
+    "sources": [
+      "RU_86",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "a55",
+    "name": "Beechcraft Baron A55",
+    "family": "Beechcraft",
+    "engineId": "io470-n",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 4880,
+    "emptyLb": 2960,
+    "fuelGal": 112,
+    "sources": [
+      "RU_89",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "baron58tc",
+    "name": "Beechcraft Baron 58TC",
+    "family": "Beechcraft",
+    "engineId": "tsio520-325",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 6200,
+    "emptyLb": 3788,
+    "fuelGal": 166,
+    "sources": [
+      "RU_79",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "be76",
+    "name": "Beechcraft 76 Duchess",
+    "family": "Beechcraft",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 181,
+    "spanFt": 38,
+    "grossLb": 3900,
+    "emptyLb": 2460,
+    "fuelGal": 100,
+    "sources": [
+      "RU_94",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 4,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "be95",
+    "name": "Beechcraft 95 Travel Air",
+    "family": "Beechcraft",
+    "engineId": "o360-a1a",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 4100,
+    "emptyLb": 2635,
+    "fuelGal": 80,
+    "sources": [
+      "RU_93",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 4,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "d95a",
+    "name": "Beechcraft D95A Travel Air",
+    "family": "Beechcraft",
+    "engineId": "io360-b1e",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 4200,
+    "emptyLb": 2635,
+    "fuelGal": 80,
+    "sources": [
+      "RU_92",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 4,
+    "cd0": 0.033,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "g58",
+    "name": "Beechcraft Baron G58",
+    "family": "Beechcraft",
+    "engineId": "io550-b",
+    "wingAreaFt2": 199.2,
+    "spanFt": 37.83,
+    "grossLb": 5500,
+    "emptyLb": 3965,
+    "fuelGal": 194,
+    "sources": [
+      "G58_CARD",
+      "G58_SPEC",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.03,
+    "fuelBasis": "usable",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa23",
+    "name": "Piper PA-23 Apache 150",
+    "family": "Piper",
+    "engineId": "o320-a1a",
+    "wingAreaFt2": 208,
+    "spanFt": 37,
+    "grossLb": 3500,
+    "emptyLb": 2180,
+    "fuelGal": 72,
+    "sources": [
+      "RU_399",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa23-160",
+    "name": "Piper PA-23-160 Apache",
+    "family": "Piper",
+    "engineId": "o320-b2b",
+    "wingAreaFt2": 208,
+    "spanFt": 37,
+    "grossLb": 3800,
+    "emptyLb": 2230,
+    "fuelGal": 72,
+    "sources": [
+      "RU_398",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa34-200",
+    "name": "Piper PA-34-200 Seneca",
+    "family": "Piper",
+    "engineId": "io360-a1a",
+    "wingAreaFt2": 208.7,
+    "spanFt": 38.92,
+    "grossLb": 4000,
+    "emptyLb": 2586,
+    "fuelGal": 100,
+    "sources": [
+      "RU_388",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 6,
+    "cd0": 0.035,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa39",
+    "name": "Piper PA-39 Twin Comanche",
+    "family": "Piper",
+    "engineId": "io320-160",
+    "wingAreaFt2": 178,
+    "spanFt": 36,
+    "grossLb": 3600,
+    "emptyLb": 2270,
+    "fuelGal": 90,
+    "sources": [
+      "RU_392",
+      "FAA_FLEET"
+    ],
+    "propellerId": "hartzell-blended",
+    "seats": 4,
+    "cd0": 0.027,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "pa601p",
+    "name": "Piper Aerostar 601P",
+    "family": "Piper",
+    "engineId": "io540-s1a5",
+    "wingAreaFt2": 178,
+    "spanFt": 36.67,
+    "grossLb": 6000,
+    "emptyLb": 4000,
+    "fuelGal": 165.5,
+    "sources": [
+      "601P_SERIES",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv14-195-4",
+    "seats": 6,
+    "cd0": 0.026,
+    "fuelBasis": "usable",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "da42",
+    "name": "Diamond DA42 Twin Star",
+    "family": "Diamond",
+    "engineId": "tae135",
+    "wingAreaFt2": 177.2,
+    "spanFt": 44.5,
+    "grossLb": 3935,
+    "emptyLb": 2750,
+    "fuelGal": 50,
+    "sources": [
+      "DA42_ORIG",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv9-188",
+    "seats": 4,
+    "cd0": 0.025,
+    "fuelBasis": "usable",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "da42ng",
+    "name": "Diamond DA42 NG",
+    "family": "Diamond",
+    "engineId": "ae300",
+    "wingAreaFt2": 177.2,
+    "spanFt": 44.5,
+    "grossLb": 4407,
+    "emptyLb": 3131,
+    "fuelGal": 76.4,
+    "sources": [
+      "DA42_VI",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv9-188",
+    "seats": 4,
+    "cd0": 0.025,
+    "fuelBasis": "capacity",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. DA42-VI mass and extended tank basis."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs. DA42-VI mass and extended tank basis.",
+    "engineCount": 2,
+    "retractable": true
+  },
+  {
+    "id": "da62",
+    "name": "Diamond DA62",
+    "family": "Diamond",
+    "engineId": "ae330",
+    "wingAreaFt2": 188.3,
+    "spanFt": 47.8,
+    "grossLb": 5071,
+    "emptyLb": 3523,
+    "fuelGal": 86.4,
+    "sources": [
+      "DA62_SPEC",
+      "FAA_FLEET"
+    ],
+    "propellerId": "mtv9-188",
+    "seats": 7,
+    "cd0": 0.026,
+    "fuelBasis": "usable",
+    "notes": [
+      "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs."
+    ],
+    "dataBasis": "Registration comparison. Mass and tank inputs follow the linked model or series. Geometry, seating, engine rating match, propeller and drag are comparison inputs.",
+    "engineCount": 2,
+    "retractable": true
   }
 ]

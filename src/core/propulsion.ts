@@ -1,6 +1,6 @@
 import { atmosphereAt } from "./atmosphere";
 import { fuelFlow, manifoldModel, piston, shaftSchedule } from "./performance";
-import { propellerPoint } from "./propeller";
+import { activeControls, propellerPoint } from "./propeller";
 import type { Atmosphere, Engine, FlightPoint, Scenario } from "./types";
 import { U } from "./units";
 
@@ -59,7 +59,7 @@ export function sweepControls(
 ): Scenario {
   return point && (s.objective === "range" || s.objective === "endurance")
     ? { ...s, objective: "selected", powerFraction: point.requestedFraction }
-    : s;
+    : activeControls(s);
 }
 
 export function altitudeSweep(e: Engine, s: Scenario, upperM: number) {

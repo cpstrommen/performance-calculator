@@ -15,12 +15,8 @@ import {
   bestClimb,
   validateScenario,
 } from "./performance";
-import {
-  propellers,
-  propDefaults,
-  propellerPoint,
-  rankedPropellers,
-} from "./propeller";
+import { propellers, propDefaults, propellerPoint } from "./propeller";
+import { rankedPropellers } from "./selection";
 import { U } from "./units";
 const a = aircraft[0],
   e = engines.find((e) => e.id === a.engineId)!,

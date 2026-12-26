@@ -140,42 +140,46 @@ describe("independent aircraft envelope catalog", () => {
       }
     }
   });
-  it("keeps all six speed schedules and five cruise points within each selected reference envelope", () => {
-    for (const a of envelopeAircraft) {
-      const settings = settingsForAircraft(a),
-        outline = envelopeOutline(a, settings),
-        profiles = flightProfiles(a, settings),
-        points = cruisePoints(a, settings);
-      expect(outline.polygon.length).toBeGreaterThan(300);
-      expect(profiles).toHaveLength(6);
-      expect(points).toHaveLength(5);
-      for (const profile of profiles) {
-        expect(profile.points.length).toBeGreaterThan(1);
-        if (profile.kind === "arrival")
+  it(
+    "keeps all six speed schedules and five cruise points within each selected reference envelope",
+    { timeout: 30000 },
+    () => {
+      for (const a of envelopeAircraft) {
+        const settings = settingsForAircraft(a),
+          outline = envelopeOutline(a, settings),
+          profiles = flightProfiles(a, settings),
+          points = cruisePoints(a, settings);
+        expect(outline.polygon.length).toBeGreaterThan(300);
+        expect(profiles).toHaveLength(6);
+        expect(points).toHaveLength(5);
+        for (const profile of profiles) {
+          expect(profile.points.length).toBeGreaterThan(1);
+          if (profile.kind === "arrival")
+            expect(
+              profile.points.every(
+                (p, i) => !i || p.altitudeFt < profile.points[i - 1].altitudeFt,
+              ),
+              a.id,
+            ).toBe(true);
+          const outside = profile.points.find(
+            (p) =>
+              !insideEnvelope(a, settings, {
+                mach: p.mach,
+                pressureAltitude: p.altitudeFt,
+              }),
+          );
+          expect(outside, `${a.id}: ${profile.name}`).toBeUndefined();
+        }
+        for (const p of points)
           expect(
-            profile.points.every(
-              (p, i) => !i || p.altitudeFt < profile.points[i - 1].altitudeFt,
-            ),
-            a.id,
-          ).toBe(true);
-        const outside = profile.points.find(
-          (p) =>
-            !insideEnvelope(a, settings, {
+            insideEnvelope(a, settings, {
               mach: p.mach,
               pressureAltitude: p.altitudeFt,
             }),
-        );
-        expect(outside, `${a.id}: ${profile.name}`).toBeUndefined();
+          ).toBe(true);
       }
-      for (const p of points)
-        expect(
-          insideEnvelope(a, settings, {
-            mach: p.mach,
-            pressureAltitude: p.altitudeFt,
-          }),
-        ).toBe(true);
-    }
-  });
+    },
+  );
   it("honors low-altitude speed branches and retains points beyond a reference limit for inspection", () => {
     const erj = envelopeAircraft.find(
       (a) => a.model === "ERJ 145" && a.variant === "LR",

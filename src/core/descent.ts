@@ -1,4 +1,4 @@
-import { atmosphereAt, casToTas, tasToCas } from "./atmosphere";
+import { windAt, atmosphereAt, casToTas, tasToCas } from "./atmosphere";
 import type { Aircraft, Engine, Scenario } from "./types";
 import {
   aeroModel,
@@ -45,7 +45,7 @@ export function descentSchedule(
         ? s.destinationElevationM
         : s.altitudeM - (height * i) / count;
     const at = atmosphereAt(s.atmosphere, altitudeM);
-    const limit = Math.min(modelSpeedBound(at), speedLimit(a, at));
+    const limit = Math.min(modelSpeedBound(at), speedLimit(a, at, s));
     const minimum = (1.2 * stall) / Math.sqrt(at.densityRatio);
     // A short descent starts at the selected top speed. Only the available
     // fraction of terminal deceleration fits between the two elevations.
@@ -76,7 +76,8 @@ export function descentSchedule(
     const dt = (start.altitudeM - end.altitudeM) / s.descentRateMs;
     const tas = (start.tasMs + end.tasMs) / 2;
     const horizontal = Math.sqrt(tas ** 2 - s.descentRateMs ** 2);
-    const distanceM = (horizontal + s.windMs) * dt;
+    const distanceM =
+      (horizontal + windAt(s, (start.altitudeM + end.altitudeM) / 2)) * dt;
     if (!(distanceM > 0))
       throw new Error(
         "Check descent speed, rate and wind for forward progress.",

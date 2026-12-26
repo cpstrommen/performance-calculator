@@ -14,8 +14,9 @@ def render():
     names = {a['id']: a['name'] for a in m['aircraft']}
     fleet = json.loads((ROOT / 'data/piston-fleet.json').read_text())
     lines = ['# Requested catalog coverage', '',
-             f"Reviewed 24 December 2026: **{len(names)} aircraft references, {len(m['engines'])} engines, {len(props)} propellers**.", '',
+             f"Reviewed 25 December 2026: **{len(names)} aircraft references, {len(m['engines'])} engines, {len(props)} propellers**.", '',
              'The finite [requirements manifest](../data/catalog-requirements.json) covers the named production/kit models and variants in the performance selector. `npm run data:check` fails if a named option disappears. This is model-option coverage, not a claim that every serial, STC, tank choice or operating map has been digitized.', '',
+             'The [top 50 piston twins](PISTON-TWINS.md) have separate coverage checks against the same registry snapshot.', '',
              '| Family | Count | Selectable reference configurations |', '| --- | ---: | --- |']
     for group, ids in sorted(req['aircraft'].items()):
         lines.append(f"| {group} | {len(ids)} | "+'; '.join(names[id].replace('|','/') for id in ids)+' |')

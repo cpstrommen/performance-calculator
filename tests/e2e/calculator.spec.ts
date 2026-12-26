@@ -77,9 +77,10 @@ test("keeps Datasets at the right edge of the ordered view tabs", async ({
   await expect(buttons).toHaveText([
     "Envelope",
     "Icing",
-    "Calculator",
+    "Calculators",
     "Propulsion",
     "Performance",
+    "Aerodynamics",
     "Climb & Trip",
     "Weight & Balance",
     "Datasets",
@@ -91,7 +92,7 @@ test("keeps Datasets at the right edge of the ordered view tabs", async ({
   expect(first!.y).toBe(last!.y);
   expect(first!.x - bounds!.x).toBeLessThan(24);
   expect(bounds!.x + bounds!.width - last!.x - last!.width).toBeLessThan(24);
-  await view(page, "Calculator");
+  await view(page, "Calculators");
   await expect(datasets).toBeInViewport({ ratio: 1 });
   await datasets.click();
   await expect(page).toHaveURL(/#data$/);
@@ -116,6 +117,12 @@ test("searches the full catalog, exposes gap treatments, and reports held-out re
     .getByRole("button", { name: "Gap treatments", exact: true })
     .click();
   await expect(page.locator(".gap-list > details")).toHaveCount(27);
+  const runwayGap = page
+    .locator(".gap-list > details")
+    .filter({ hasText: "Takeoff/landing corrected performance" });
+  await runwayGap.locator("summary").click();
+  await expect(runwayGap).toContainText("152, 172R and 172S");
+  await expect(runwayGap).toContainText("ground forces");
   await page.locator(".gap-list summary").first().click();
   await expect(page.locator(".gap-list > details").first()).toContainText(
     "Still needed:",
@@ -391,6 +398,7 @@ test("plots TAS against power setting and uses the AERFEC identity", async ({
   expect((await icon.body()).subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]));
   for (const name of [
     "Performance",
+    "Aerodynamics",
     "Climb & Trip",
     "Weight & Balance",
     "Datasets",
@@ -774,9 +782,10 @@ test("keeps only the active view after opening Propulsion repeatedly", async ({
   const nav = page.getByRole("navigation", { name: "Calculator views" });
   for (const name of [
     "Performance",
+    "Aerodynamics",
     "Climb & Trip",
     "Weight & Balance",
-    "Calculator",
+    "Calculators",
     "Icing",
     "Envelope",
     "Datasets",
@@ -804,7 +813,7 @@ test("distinguishes the three tab categories in both themes", async ({
     );
     expect(new Set(colors).size).toBe(3);
     expect(new Set(colors.slice(0, 3)).size).toBe(1);
-    expect(new Set(colors.slice(3, 7)).size).toBe(1);
+    expect(new Set(colors.slice(3, 8)).size).toBe(1);
     await page.locator(".theme-toggle").click();
   }
 });

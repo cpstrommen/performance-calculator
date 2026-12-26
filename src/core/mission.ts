@@ -1,5 +1,5 @@
 import { descentSchedule, descentReference } from "./descent";
-import { atmosphereAt, casToTas, tasToCas } from "./atmosphere";
+import { windAt, atmosphereAt, casToTas, tasToCas } from "./atmosphere";
 import { loading } from "./loading";
 import {
   aeroModel,
@@ -16,6 +16,11 @@ import {
 } from "./performance";
 import type { Aircraft, Engine, Scenario } from "./types";
 import { U, clamp } from "./units";
+
+// Keep the trajectory visible in Climb & Trip, but never recommend a trip
+// whose descent fuel calculation had to cap shaft demand at available power.
+export const DESCENT_POWER_LIMIT =
+  "Descent requires more than available power.";
 
 // Defaults are independent. A manual descent speed still drives automatic flow.
 export function tripDefaults(
@@ -60,7 +65,7 @@ export function tripDefaults(
       const at = atmosphereAt(s.atmosphere, (departure + s.altitudeM) / 2);
       const best = bestClimb(a, e, m, mass, at, installed, stock);
       const upper =
-        Math.min(speedLimit(a, cruiseAt), modelSpeedBound(cruiseAt)) *
+        Math.min(speedLimit(a, cruiseAt, s), modelSpeedBound(cruiseAt)) *
         Math.sqrt(cruiseAt.densityRatio);
       next.climbSpeedEASMs = Math.max(
         margin + 0.01,
@@ -88,13 +93,17 @@ export function tripDefaults(
       const target =
         0.65 * (cruise?.powerW ?? available * count) * eta + 0.5 * gravity;
       let lo = margin / Math.sqrt(at.densityRatio),
-        hi = 0.98 * Math.min(modelSpeedBound(at), speedLimit(a, at));
+        hi = 0.98 * Math.min(modelSpeedBound(at), speedLimit(a, at, s));
       for (let i = 0; i < 32 && hi > lo; i++) {
         const v = (lo + hi) / 2;
         if (dragPower(v) < target) lo = v;
         else hi = v;
       }
-      const reference = e.id === stock.id ? descentReference(a.id) : undefined;
+      const reference =
+        e.id === stock.id &&
+        (s.flapPosition === "auto" || s.flapPosition === "up")
+          ? descentReference(a.id)
+          : undefined;
       const targetCas = reference ? reference * U.knot : tasToCas(lo, at);
       // The handbook speed can require more power than is available for
       // this height, weight and requested sink rate. Bound the fast branch
@@ -106,7 +115,7 @@ export function tripDefaults(
       lo = (margin + 0.01) / Math.sqrt(cruiseAt.densityRatio);
       hi = Math.min(
         casToTas(targetCas, cruiseAt),
-        0.98 * speedLimit(a, cruiseAt),
+        0.98 * speedLimit(a, cruiseAt, s),
         0.98 * modelSpeedBound(cruiseAt),
       );
       // Allow for fuel consumed before descent, reducing available potential energy.
@@ -154,7 +163,13 @@ export interface ProfilePoint {
   massKg: number;
   phase: string;
 }
-export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
+export function mission(
+  a: Aircraft,
+  stock: Engine,
+  e: Engine,
+  s: Scenario,
+  solveRange = false,
+) {
   const points: ProfilePoint[] = [];
   let time = 0,
     distance = 0,
@@ -221,7 +236,7 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
           "The entered climb speed is below the model’s 1.2 × stall margin.",
         summary: null,
       };
-    if (speed >= speedLimit(a, at))
+    if (speed >= Math.min(speedLimit(a, at, s), modelSpeedBound(at)))
       return {
         points,
         error: "The entered climb speed reaches the speed/model limit.",
@@ -239,7 +254,7 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
         summary: null,
       };
     const dt = dh / rate,
-      gs = speed + s.windMs;
+      gs = speed + windAt(s, h + dh / 2);
     if (gs <= 0)
       return {
         points,
@@ -273,13 +288,16 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
       error: "No supported cruise equilibrium at the selected altitude.",
       summary: null,
     };
-  if (cruise.aboveVne)
+  if (cruise.aboveVne || cruise.aboveVfe)
     return {
       points,
-      error: "Cruise exceeds the VNE reference. Reduce requested power.",
+      error: cruise.aboveVfe
+        ? "Cruise exceeds VFE for the selected flap position."
+        : "Cruise exceeds the VNE reference. Reduce requested power.",
       summary: null,
     };
-  const groundSpeed = cruise.speedMs + s.windMs;
+  const cruiseWind = windAt(s, s.altitudeM);
+  const groundSpeed = cruise.speedMs + cruiseWind;
   if (groundSpeed <= 0)
     return {
       points,
@@ -302,47 +320,89 @@ export function mission(a: Aircraft, stock: Engine, e: Engine, s: Scenario) {
   }
   const descentDistance = descent.reduce((sum, leg) => sum + leg.distanceM, 0);
   const cruiseDistance = s.missionDistanceM - distance - descentDistance;
-  if (cruiseDistance < 0)
+  // Invert descent fuel at a reserve-only landing to get the maximum
+  // permissible burn at top of descent. Cruise then integrates distance
+  // over the available fuel instead of prescribing a route length.
+  let burnLimit = 0;
+  if (solveRange) {
+    const reserved = cruise.fuelM3s * s.reserveSeconds;
+    let needed = reserved;
+    for (let pass = 0; pass < 8; pass++) {
+      let used = s.fuelM3 - needed;
+      for (const leg of descent)
+        used += leg.fuel(initial.massKg - used * s.fuelDensityKgM3).volume;
+      const delta = used - s.fuelM3 + reserved;
+      needed += delta;
+      if (Math.abs(delta) < 1e-10) break;
+    }
+    burnLimit = s.fuelM3 - needed - 1e-8;
+    if (burnLimit <= burn)
+      return {
+        points,
+        error: "Insufficient fuel for climb, descent and reserve.",
+        summary: null,
+      };
+  }
+  if (!solveRange && cruiseDistance < 0)
     return {
       points,
       error:
         "The trip is too short for the selected climb and descent profile. Choose a lower cruise altitude.",
       summary: null,
     };
-  const cruiseSeconds = cruiseDistance / groundSpeed;
+  const cruiseSeconds = solveRange
+    ? (burnLimit - burn) / cruise.fuelM3s
+    : cruiseDistance / groundSpeed;
+  if (!Number.isFinite(cruiseSeconds) || cruiseSeconds > 3600 * 240)
+    return {
+      points,
+      error: "Cruise time outside model bounds.",
+      summary: null,
+    };
   // Re-solve with changing weight rather than keeping a fixed starting cruise speed for the whole trip.
   const steps = Math.max(1, Math.ceil(cruiseSeconds / 120));
   addPoint(s.altitudeM, "Cruise", cruise.speedMs);
+  let previousSpeed = cruise.speedMs;
   let covered = 0;
   for (let i = 0; i < steps; i++) {
-    const current = solveCruise(
-      a,
-      e,
-      model,
-      initial.massKg - burn * s.fuelDensityKgM3,
-      at,
-      s,
-    );
+    const current =
+      i === 0
+        ? cruise
+        : solveCruise(
+            a,
+            e,
+            model,
+            initial.massKg - burn * s.fuelDensityKgM3,
+            at,
+            s,
+            previousSpeed,
+          );
     if (!current)
       return {
         points,
         error: "Cruise leaves the supported model domain.",
         summary: null,
       };
-    if (current.aboveVne)
+    previousSpeed = current.speedMs;
+    if (current.aboveVne || current.aboveVfe)
       return {
         points,
-        error: "Cruise exceeds the VNE reference. Reduce requested power.",
+        error: current.aboveVfe
+          ? "Cruise exceeds VFE for the selected flap position."
+          : "Cruise exceeds the VNE reference. Reduce requested power.",
         summary: null,
       };
-    if (current.speedMs + s.windMs <= 0)
+    if (current.speedMs + cruiseWind <= 0)
       return {
         points,
         error: "Wind prevents forward progress in cruise.",
         summary: null,
       };
-    const legM = (cruiseDistance - covered) / (steps - i),
-      dt = legM / (current.speedMs + s.windMs);
+    const legM = solveRange
+        ? ((burnLimit - burn) * (current.speedMs + cruiseWind)) /
+          (current.fuelM3s * (steps - i))
+        : (cruiseDistance - covered) / (steps - i),
+      dt = legM / (current.speedMs + cruiseWind);
     time += dt;
     distance += legM;
     covered += legM;
@@ -413,5 +473,36 @@ export function planTrip(
     return mission(a, stock, engine, s);
   } catch (e) {
     return { points: [], summary: null, error: (e as Error).message };
+  }
+}
+
+// Verify the inverse result through the same fixed-distance mission used by
+// Climb & Trip. Two-minute quadrature intervals can differ by one step.
+export function missionRange(
+  a: Aircraft,
+  stock: Engine,
+  e: Engine,
+  s: Scenario,
+) {
+  try {
+    const proposed = mission(a, stock, e, s, true);
+    if (!proposed.summary) return proposed;
+    let distance = Math.min(proposed.summary.distanceM, 5000 * U.nm);
+    for (let i = 0; i < 5; i++) {
+      const check = planTrip(a, stock, e, { ...s, missionDistanceM: distance });
+      if (check.summary?.reserveMet) {
+        if (check.summary.excessPower)
+          return { points: [], error: DESCENT_POWER_LIMIT, summary: null };
+        return check;
+      }
+      distance -= Math.max(0.01 * U.nm, distance * 0.0001);
+    }
+    return {
+      points: [],
+      error: "Could not verify the range at the selected reserve.",
+      summary: null,
+    };
+  } catch (e) {
+    return { points: [], error: (e as Error).message, summary: null };
   }
 }

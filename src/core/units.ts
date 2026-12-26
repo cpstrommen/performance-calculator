@@ -29,3 +29,8 @@ export function interpolate(
   }
   return points[0][1];
 }
+
+// Exclude extreme exponents before unit conversion, moment products and chart scaling.
+// Physical bounds are checked separately by each calculation.
+export const safeNumericInput = (n: number) =>
+  Number.isFinite(n) && Math.abs(n) <= Number.MAX_SAFE_INTEGER;

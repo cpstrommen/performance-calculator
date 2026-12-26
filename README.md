@@ -9,8 +9,8 @@
 
 **Aircraft Efficiency, Range, and Flight Envelope Calculator**
 
-AERFEC explores general aviation aircraft performance and efficiency across different airframes, engines, propellers, loading and atmospheric conditions.
+AERFEC compares aircraft performance across airframes, engines, propellers, loading, flap settings and weather conditions.
 
-Calculate cruise performance, range and endurance, climb and trip profiles, weight and balance, and glide and turn characteristics. Explore aircraft flight envelopes and icing specification windows, convert air-data values, and rank propellers for your selected aircraft.
+Compare cruise altitude and power, inspect propeller performance, and plan a trip from takeoff to landing. Explore payload versus range, weight and balance, engine-out performance, aerodynamic polars, maneuver and gust limits, flight envelopes and icing conditions. The air-data and E6B calculators also work independently.
 
 **[Use the calculator at aerfec.strommen.ch](https://aerfec.strommen.ch/)**

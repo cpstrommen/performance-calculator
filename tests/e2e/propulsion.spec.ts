@@ -69,7 +69,7 @@ test("propulsion inspection is independent of the shared cruise state", async ({
   await expect(field(page, "Requested power")).toHaveValue("65");
 });
 
-test("uses the best ranked propeller across the four planning tabs", async ({
+test("uses the best ranked propeller across the planning tabs", async ({
   page,
 }) => {
   await scenario(page);
@@ -91,7 +91,12 @@ test("uses the best ranked propeller across the four planning tabs", async ({
   await button(page, "Use best").click();
   await expect(button(page, "Best selected")).toBeDisabled();
   await expect(first.getByRole("button")).toBeDisabled();
-  for (const tab of ["Performance", "Climb & Trip", "Weight & Balance"]) {
+  for (const tab of [
+    "Performance",
+    "Aerodynamics",
+    "Climb & Trip",
+    "Weight & Balance",
+  ]) {
     await button(page, tab).click();
     await expect(field(page, "Propeller").locator("option:checked")).toHaveText(
       name,
@@ -259,6 +264,7 @@ test("shares the 30,000 ft cruise selector across the planning tabs", async ({
   for (const tab of [
     "Propulsion",
     "Performance",
+    "Aerodynamics",
     "Climb & Trip",
     "Weight & Balance",
   ]) {

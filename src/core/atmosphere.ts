@@ -1,4 +1,4 @@
-import type { Atmosphere, AtmosphereInput } from "./types";
+import type { Atmosphere, AtmosphereInput, Scenario } from "./types";
 import { U } from "./units";
 
 const T0 = 288.15,
@@ -17,6 +17,48 @@ export function isa(altitudeM: number) {
 function saturationPa(c: number) {
   return 611.21 * Math.exp(((18.678 - c / 234.5) * c) / (257.14 + c));
 }
+// Each layer reports actual temperature and signed along-track wind at MSL.
+function checkedLayers(input: AtmosphereInput) {
+  const rows = input.layers === undefined ? [] : input.layers;
+  if (!Array.isArray(rows) || rows.length > 12)
+    throw new Error("Use up to 12 weather levels.");
+  let last = input.fieldElevationM;
+  for (const row of rows) {
+    if (
+      !row ||
+      Object.keys(row).some(
+        (k) => !["altitudeM", "temperatureC", "windMs"].includes(k),
+      ) ||
+      ![row.altitudeM, row.temperatureC, row.windMs].every(Number.isFinite) ||
+      row.altitudeM <= last ||
+      row.altitudeM > 11000 ||
+      row.temperatureC < -90 ||
+      row.temperatureC > 60 ||
+      Math.abs(row.windMs) > 100 * U.knot
+    )
+      throw new Error(
+        "Enter increasing weather altitudes above departure, temperatures from −90 to 60 °C and winds within 100 kt.",
+      );
+    last = row.altitudeM;
+  }
+  return rows;
+}
+
+export function windAt(s: Scenario, altitudeM: number) {
+  let wind = s.windMs;
+  let h = s.atmosphere.fieldElevationM;
+  if (altitudeM <= h) return wind;
+  for (const next of checkedLayers(s.atmosphere)) {
+    if (altitudeM <= next.altitudeM)
+      return (
+        wind + ((next.windMs - wind) * (altitudeM - h)) / (next.altitudeM - h)
+      );
+    h = next.altitudeM;
+    wind = next.windMs;
+  }
+  return wind;
+}
+
 export function atmosphereAt(
   input: AtmosphereInput,
   altitudeM: number,
@@ -47,16 +89,31 @@ export function atmosphereAt(
   isa(altitudeM);
   const surfacePressure = (qnhPa * isa(fieldElevationM).pressurePa) / P0;
   const surfaceK = surfaceTempC + 273.15;
-  const temperatureK = surfaceK - lapseKPerM * (altitudeM - fieldElevationM);
-  if (temperatureK < 180 || temperatureK > 340)
-    throw new Error(
-      "The entered profile produces a temperature outside the supported range.",
-    );
-  const pressurePa =
-    lapseKPerM === 0
-      ? surfacePressure *
-        Math.exp((-U.g * (altitudeM - fieldElevationM)) / (R * surfaceK))
-      : surfacePressure * (temperatureK / surfaceK) ** (U.g / (R * lapseKPerM));
+  let temperatureK = surfaceK,
+    pressurePa = surfacePressure,
+    h = fieldElevationM;
+  // Integrate hydrostatic pressure through each linear temperature interval.
+  function advance(to: number, lapse: number) {
+    const dh = to - h;
+    const next = temperatureK - lapse * dh;
+    if (next < 180 || next > 340)
+      throw new Error(
+        "The entered profile produces a temperature outside the supported range.",
+      );
+    pressurePa *=
+      Math.abs(lapse) < 1e-10
+        ? Math.exp((-U.g * dh) / (R * temperatureK))
+        : (next / temperatureK) ** (U.g / (R * lapse));
+    temperatureK = next;
+    h = to;
+  }
+  for (const layer of checkedLayers(input)) {
+    if (altitudeM <= h) break;
+    const lapse =
+      (temperatureK - (layer.temperatureC + 273.15)) / (layer.altitudeM - h);
+    advance(Math.min(altitudeM, layer.altitudeM), lapse);
+  }
+  if (altitudeM !== h) advance(altitudeM, lapseKPerM);
   // Constant water-vapour mole fraction aloft, capped at saturation. This is a manual-profile approximation.
   const vaporPa =
     dewPointC === null
@@ -65,6 +122,22 @@ export function atmosphereAt(
           (saturationPa(dewPointC) / surfacePressure) * pressurePa,
           saturationPa(temperatureK - 273.15),
         );
+  return airProperties(pressurePa, temperatureK, vaporPa);
+}
+
+// A runway OAT override changes density at the field's existing pressure.
+// Only an explicit local QNH replaces the pressure integrated from departure.
+export function dryFieldAtPressure(pressurePa: number, temperatureC: number) {
+  if (!Number.isFinite(temperatureC) || temperatureC < -70 || temperatureC > 60)
+    throw Error("Runway temperature must be between −70 and 60 °C.");
+  return airProperties(pressurePa, temperatureC + 273.15, 0);
+}
+
+function airProperties(
+  pressurePa: number,
+  temperatureK: number,
+  vaporPa: number,
+): Atmosphere {
   const density =
     (pressurePa - vaporPa) / (R * temperatureK) + vaporPa / (RV * temperatureK);
   const pressureAltitudeM =

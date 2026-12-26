@@ -19,6 +19,7 @@ export interface EnvelopeSettings {
   aircraftId: string;
   weightFraction: number;
   isaOffsetC: number;
+  flapLimitKcas?: number;
   clMaxClean: number;
   clMaxLanding: number;
   transitionFt: number;
@@ -71,6 +72,11 @@ export function validateEnvelope(s: EnvelopeSettings) {
     )
   )
     errors.push("Lift coefficients must be between 0.5 and 4.");
+  if (
+    s.flapLimitKcas !== undefined &&
+    !(Number.isFinite(s.flapLimitKcas) && s.flapLimitKcas > 0)
+  )
+    errors.push("Flap speed limit must be positive.");
   if (s.clMaxLanding < s.clMaxClean)
     errors.push("Landing CLmax must be at least the clean CLmax.");
   if (
@@ -129,6 +135,8 @@ export function envelopeBounds(
         ? limit * U.knot * Math.sqrt(1.225 / (AIR.gamma * at.pressurePa))
         : machFromCas(limit, at.pressurePa);
   let high = Math.min(speedMach, a.mmo ?? 0.999);
+  if (s.flapLimitKcas)
+    high = Math.min(high, machFromCas(s.flapLimitKcas, at.pressurePa));
   if (a.model === "Concorde") {
     const satK = Math.max(1, at.temperatureK + s.isaOffsetC);
     const thermalMach = Math.sqrt(Math.max(0, 5 * (400.15 / satK - 1)));

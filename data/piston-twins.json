@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-01",
+  "snapshot": "https://github.com/lazlaru/downwind-data/tree/942e203dd1d9bf8afd141ff81924f08cd0ffc7b2",
+  "sqliteSha256": "351f03d1c6aea778d013051f5826e1c9aef655f47b462fde1051a27d485b083a",
+  "ranking": [
+    {
+      "model": "PIPER PA-30",
+      "count": 858,
+      "id": "pa30"
+    },
+    {
+      "model": "BEECH 95-B55 (T42A)",
+      "count": 827,
+      "id": "b55"
+    },
+    {
+      "model": "BEECH 58",
+      "count": 776,
+      "id": "baron58"
+    },
+    {
+      "model": "PIPER PA-44-180",
+      "count": 538,
+      "id": "pa44-180"
+    },
+    {
+      "model": "PIPER PA-34-200T",
+      "count": 492,
+      "id": "pa34-200t"
+    },
+    {
+      "model": "CESSNA 340A",
+      "count": 447,
+      "id": "c340a"
+    },
+    {
+      "model": "PIPER PA-23-250",
+      "count": 337,
+      "id": "pa23-250"
+    },
+    {
+      "model": "CESSNA 310R",
+      "count": 327,
+      "id": "c310r"
+    },
+    {
+      "model": "CESSNA 414A",
+      "count": 297,
+      "id": "c414a"
+    },
+    {
+      "model": "BEECH 58P",
+      "count": 266,
+      "id": "baron58p"
+    },
+    {
+      "model": "CESSNA 421C",
+      "count": 262,
+      "id": "c421c"
+    },
+    {
+      "model": "CESSNA 310Q",
+      "count": 259,
+      "id": "c310q"
+    },
+    {
+      "model": "PIPER PA-34-220T",
+      "count": 234,
+      "id": "pa34-220t"
+    },
+    {
+      "model": "CESSNA 414",
+      "count": 216,
+      "id": "c414"
+    },
+    {
+      "model": "BEECH E-55",
+      "count": 204,
+      "id": "barone55"
+    },
+    {
+      "model": "CESSNA 421B",
+      "count": 203,
+      "id": "c421b"
+    },
+    {
+      "model": "PIPER PA-23-160",
+      "count": 183,
+      "id": "pa23-160"
+    },
+    {
+      "model": "BEECH G58",
+      "count": 163,
+      "id": "g58"
+    },
+    {
+      "model": "BEECH B-60",
+      "count": 162,
+      "id": "b60"
+    },
+    {
+      "model": "PIPER PA-34-200",
+      "count": 162,
+      "id": "pa34-200"
+    },
+    {
+      "model": "BEECH 95-C55",
+      "count": 156,
+      "id": "c55"
+    },
+    {
+      "model": "DIAMOND DA 62",
+      "count": 153,
+      "id": "da62"
+    },
+    {
+      "model": "PIPER PA-23",
+      "count": 152,
+      "id": "pa23"
+    },
+    {
+      "model": "CESSNA 340",
+      "count": 141,
+      "id": "c340"
+    },
+    {
+      "model": "BEECH 76",
+      "count": 140,
+      "id": "be76"
+    },
+    {
+      "model": "DIAMOND DA 42 NG",
+      "count": 138,
+      "id": "da42ng"
+    },
+    {
+      "model": "PIPER AEROSTAR 601P",
+      "count": 126,
+      "id": "pa601p"
+    },
+    {
+      "model": "CESSNA T310R",
+      "count": 122,
+      "id": "ct310r"
+    },
+    {
+      "model": "BEECH D55",
+      "count": 118,
+      "id": "d55"
+    },
+    {
+      "model": "CESSNA 402C",
+      "count": 108,
+      "id": "c402c"
+    },
+    {
+      "model": "CESSNA T337G",
+      "count": 107,
+      "id": "ct337g"
+    },
+    {
+      "model": "DIAMOND DA 42",
+      "count": 105,
+      "id": "da42"
+    },
+    {
+      "model": "CESSNA 310",
+      "count": 99,
+      "id": "c310"
+    },
+    {
+      "model": "TECNAM P2006T",
+      "count": 99,
+      "id": "p2006t"
+    },
+    {
+      "model": "BEECH 95",
+      "count": 95,
+      "id": "be95"
+    },
+    {
+      "model": "CESSNA 337G",
+      "count": 92,
+      "id": "c337g"
+    },
+    {
+      "model": "BEECH 95-A55",
+      "count": 88,
+      "id": "a55"
+    },
+    {
+      "model": "PIPER PA-39",
+      "count": 79,
+      "id": "pa39"
+    },
+    {
+      "model": "CESSNA 310K",
+      "count": 77,
+      "id": "c310k"
+    },
+    {
+      "model": "BEECH 58TC",
+      "count": 68,
+      "id": "baron58tc"
+    },
+    {
+      "model": "BEECH D95A",
+      "count": 68,
+      "id": "d95a"
+    },
+    {
+      "model": "CESSNA 310P",
+      "count": 59,
+      "id": "c310p"
+    },
+    {
+      "model": "CESSNA 310L",
+      "count": 58,
+      "id": "c310l"
+    },
+    {
+      "model": "CESSNA 310I",
+      "count": 57,
+      "id": "c310i"
+    },
+    {
+      "model": "CESSNA 310J",
+      "count": 57,
+      "id": "c310j"
+    },
+    {
+      "model": "CESSNA T303",
+      "count": 57,
+      "id": "ct303"
+    },
+    {
+      "model": "CESSNA 310C",
+      "count": 56,
+      "id": "c310c"
+    },
+    {
+      "model": "CESSNA 310N",
+      "count": 54,
+      "id": "c310n"
+    },
+    {
+      "model": "CESSNA 310D",
+      "count": 53,
+      "id": "c310d"
+    },
+    {
+      "model": "CESSNA 337A",
+      "count": 53,
+      "id": "c337a"
+    }
+  ]
+}
